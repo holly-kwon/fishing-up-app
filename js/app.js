@@ -25899,7 +25899,7 @@ Error generating stack: ` +
                       v === "pearl" &&
                         !PEARL_ON &&
                         r.jsx("span", {
-                          style: { position: "absolute", top: -6, right: -16, padding: "1px 4px", borderRadius: 6, background: "#64748b", color: "#fff", fontSize: 9, fontWeight: 900, lineHeight: 1.2, whiteSpace: "nowrap" },
+                          style: { position: "absolute", top: -8, left: "50%", transform: "translateX(-50%)", padding: "1px 4px", borderRadius: 6, background: "#64748b", color: "#fff", fontSize: 9, fontWeight: 900, lineHeight: 1.2, whiteSpace: "nowrap" },
                           children: "준비중",
                         }),
                     ],

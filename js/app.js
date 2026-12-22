@@ -27263,7 +27263,10 @@ Error generating stack: ` +
             style: {
               position: "relative",
               zIndex: 5,
-              padding: "calc(env(safe-area-inset-top) + 16px) 12px 0",
+              /* 홈 화면 앱: 메인 화면 상단 바와 같은 높이에서 시작 (상태바 + 10px + 바 위 여백 8px = 상태바 + 18px, 2026-12-22) */
+              padding: (window.navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches)
+                ? "calc(env(safe-area-inset-top) + 18px) 12px 0"
+                : "calc(env(safe-area-inset-top) + 16px) 12px 0",
               display: "flex",
               flexDirection: "column",
               gap: 7,

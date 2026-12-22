@@ -17105,7 +17105,7 @@ Error generating stack: ` +
         pieces: 0,
         pearl: !0,
         fancy: !0,
-        turn: 0.8,
+        turn: 0.92,
         body: "assets/wing/pearl.webp",
         glow: "assets/wing/pearl_glow.webp",
         particle: "assets/wing/particle_pearl.webp",
@@ -26220,9 +26220,10 @@ Error generating stack: ` +
             style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
             children: [
               r.jsx("div", {
-                style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                /* 날개·코디는 조각교환 날개 카드처럼 큰 착용 미리보기 (118x104) */
+                style: p.wing && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
                 children: p.wing && sv
-                  ? r.jsx(id, { char: sv.char, w: 52, h: 52, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
                   : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {

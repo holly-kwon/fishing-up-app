@@ -26126,7 +26126,7 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-                children: r.jsx("img", { src: PEARL_ICON, alt: "", style: { width: 44, height: 44 } }),
+                children: r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : PEARL_ICON, alt: "", style: { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {
                 style: { flex: 1, minWidth: 0 },
@@ -26218,7 +26218,7 @@ Error generating stack: ` +
       );
     if (tab === "pass")
       list = PEARL_SHOP.pass.map((p) =>
-        card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
+        card(p.id, [thumb("assets/design/icon_pass.webp"), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
       ).concat(
         r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "기타" }, "extra-h"),
         PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : p.id === "u_bag10" ? Ot.bag : p.id === "u_trapauto" ? Ot.trap : PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
@@ -26228,7 +26228,7 @@ Error generating stack: ` +
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
-          p.won ? thumb(PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
+          p.won ? thumb(p.id === "noads" ? "assets/design/icon_noads.webp" : PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
           body(fillCoin(p.name, p), p.desc, p.tag),
           p.won ? buy(won(p.won), `${p.name} ${won(p.won)}에 사기`) : buy("▶ 광고 보기", p.name, adSoon),
         ], !!p.won),
@@ -29196,6 +29196,8 @@ Error generating stack: ` +
     frame_hell: { src: "assets/frame/frame_hell.webp", cx: 50, cy: 50, scale: 1.422, glow: "drop-shadow(0 1px 2px rgba(0,0,0,.28))" },
     frame_crown: { src: "assets/frame/frame_crown_v2.webp", cx: 49.9, cy: 50.48, scale: 1.415, glow: "drop-shadow(0 1px 2px rgba(0,0,0,.28))" },
     frame_ny: { src: "assets/frame/frame_ny.webp", cx: 49.9, cy: 48.54, scale: 1.422, glow: "drop-shadow(0 1px 2px rgba(0,0,0,.28))" },
+    /* 진주 프레임 (진주상점 진주템, 2026-12-22 그림). 결제 연결 전이라 아직 얻는 방법 없음 */
+    frame_pearl: { src: "assets/frame/frame_pearl.webp", cx: 49.9, cy: 52.4, scale: 1.37, glow: "drop-shadow(0 1px 2px rgba(0,0,0,.28))" },
     frame_xmas: { src: "assets/frame/frame_xmas.webp?v=117", cx: 49.9, cy: 50.87, scale: 1.422, glow: "drop-shadow(0 1px 2px rgba(0,0,0,.28))" },
   };
   /* 프레임 씌운 동그란 얼굴. size = 바깥 지름(px) */

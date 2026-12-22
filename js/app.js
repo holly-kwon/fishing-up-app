@@ -27973,7 +27973,7 @@ Error generating stack: ` +
               children: [
                 r.jsxs("div", {
                   className: "font-black text-slate-800",
-                  children: ["우리집 수족관 하우스 ", Math.min(UPG_MAX.house, t.house ?? 1), "단계"],
+                  children: ["우리집 수족관 ", Math.min(UPG_MAX.house, t.house ?? 1), "단계"],
                 }),
                 r.jsxs("div", {
                   className: "text-[12px] font-bold text-slate-500",

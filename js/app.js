@@ -17835,7 +17835,7 @@ Error generating stack: ` +
   var isPieceItem = (id) => typeof id === "string" && (id.startsWith("wing_") || id.startsWith("suit_"));
   var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0),
     /* 인어 꼬리 끝이 발보다 내려간 만큼(%) — 발 그림자도 꼬리 끝 아래로 */
-    MERMAID_SHADOW = { jaeyong: 10.2, hayoung: 10.4, yeri: 6.8 } /* 인어슈트2 (2026-12-22): 그림자 가운데가 꼬리 끝에 오게 */;
+    MERMAID_SHADOW = { jaeyong: 12.6, hayoung: 12.8, yeri: 9.2 } /* 인어슈트2 (2026-12-22): 넓은 꼬리 지느러미에 가리지 않게 꼬리 끝 아래로, 진하게 */;
   var Ea = "pointer-events-none absolute max-w-none select-none",
     wg = `${Ea} inset-0 h-full w-full`;
 
@@ -18077,7 +18077,7 @@ Error generating stack: ` +
         Y.jsx("div", {
           className:
             "absolute bottom-[0.5%] z-[2] h-[2.2%] -translate-x-1/2 rounded-full bg-black/30 blur-md",
-          style: { left: `${o}%`, width: c ? "64%" : "52%", ...(i && suitTall(i.img) ? { bottom: `${0.5 - (MERMAID_SHADOW[t] ?? 0)}%` } : {}) },
+          style: { left: `${o}%`, width: c ? "64%" : "52%", ...(i && suitTall(i.img) ? { bottom: `${0.5 - (MERMAID_SHADOW[t] ?? 0)}%`, height: "4.5%", width: "64%", filter: "none", background: "radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,0) 72%)" } : {}) },
         }),
         Y.jsx("img", {
           src: i ? i.img : c ? dg[t] : pg[t],

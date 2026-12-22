@@ -21176,7 +21176,7 @@ Error generating stack: ` +
     bgToy = "assets/bg-toy.webp?v=2",
     bgFood = "assets/bg-food.webp?v=3",
     bgJewel = "assets/bg-jewel.webp?v=3",
-    bgHell = "assets/bg-hell.webp?v=4",
+    bgHell = "assets/bg-hell.webp?v=5",
     bgSanta = "assets/bg-santa.webp",
     bgNewYear = "assets/bg-newyear.webp?v=2",
     O3 = "assets/jaeyong-face.webp",

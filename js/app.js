@@ -16940,9 +16940,9 @@ Error generating stack: ` +
     Hn = {
       /* 인어 슈트 (2026-12-22, 진주템): 꼬리지느러미가 발 아래로 내려가서 그림 칸이 아래로 더 길다(1240px, SUIT_TALL) — 머리 크기를 기본 캐릭터와 맞춤 */
       suit_mermaid: {
-        jaeyong: "assets/suit/mermaid_jaeyong.webp",
-        hayoung: "assets/suit/mermaid_hayoung.webp",
-        yeri: "assets/suit/mermaid_yeri.webp",
+        jaeyong: "assets/suit/mermaid_jaeyong.webp?v=2",
+        hayoung: "assets/suit/mermaid_hayoung.webp?v=2",
+        yeri: "assets/suit/mermaid_yeri.webp?v=2",
       },
       suit_shark: {
         jaeyong: "assets/suit/shark_jaeyong.webp?v=153",

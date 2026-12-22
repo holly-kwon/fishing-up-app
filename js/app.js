@@ -26225,7 +26225,7 @@ Error generating stack: ` +
         card(
           p.id,
           [
-            thumb(`assets/design/pearl_pack${pi + 1}.webp?v=2`) /* 진주 묶음 1~5단계 그림 (2026-12-22) */,
+            thumb(`assets/design/pearl_pack${pi + 1}.webp?v=3`) /* 진주 묶음 1~5단계 그림 (2026-12-22) */,
             body(`진주 ${p.pearl.toLocaleString()}`, p.bonus ? `보너스 ${p.bonus.toLocaleString()} · 첫 구매 2배` : "첫 구매 2배", p.tag),
             buy(won(p.won), `진주 ${p.pearl}개 ${won(p.won)}에 사기`),
           ],

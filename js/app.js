@@ -17835,7 +17835,7 @@ Error generating stack: ` +
   var isPieceItem = (id) => typeof id === "string" && (id.startsWith("wing_") || id.startsWith("suit_"));
   var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0),
     /* 인어 꼬리 끝이 발보다 내려간 만큼(%) — 발 그림자도 꼬리 끝 아래로 */
-    MERMAID_SHADOW = { jaeyong: 19, hayoung: 17.5, yeri: 12 };
+    MERMAID_SHADOW = { jaeyong: 8.4, hayoung: 8.7, yeri: 5 } /* 인어슈트2 (2026-12-22): 꼬리가 짧아져 그만큼 올림 */;
   var Ea = "pointer-events-none absolute max-w-none select-none",
     wg = `${Ea} inset-0 h-full w-full`;
 

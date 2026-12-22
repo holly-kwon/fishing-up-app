@@ -26204,11 +26204,11 @@ Error generating stack: ` +
       buy = (label, aria, fn) => r.jsx(Qt, { tone: "amber", ariaLabel: aria, onClick: fn ?? soon, style: { minWidth: 92, padding: "8px 10px", fontSize: 14 }, children: label }),
       list = [];
     if (tab === "charge")
-      list = PEARL_SHOP.charge.map((p) =>
+      list = PEARL_SHOP.charge.map((p, pi) =>
         card(
           p.id,
           [
-            thumb(PEARL_ICON),
+            thumb(`assets/design/pearl_pack${pi + 1}.webp`) /* 진주 묶음 1~5단계 그림 (2026-12-22) */,
             body(`진주 ${p.pearl.toLocaleString()}`, p.bonus ? `보너스 ${p.bonus.toLocaleString()} · 첫 구매 2배` : "첫 구매 2배", p.tag),
             buy(won(p.won), `진주 ${p.pearl}개 ${won(p.won)}에 사기`),
           ],

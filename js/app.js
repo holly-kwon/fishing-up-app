@@ -21860,7 +21860,7 @@ Error generating stack: ` +
                     "5콤보부터 피버 타임이 열린대!",
                     "핫타임 낚시터로 가볼까?",
                     "펫·수족관에서 귀여운 펫을 만나볼까?",
-                    "칭호 모으면 능력치도 올라간다던데!",
+                    "칭호를 장착하면 능력치가 올라간다던데!",
                   ].filter((s) => s !== xs.current);
                   return lines[Math.floor(Math.random() * lines.length)];
                 })();
@@ -25543,7 +25543,7 @@ Error generating stack: ` +
                       r.jsx("div", {
                         className: "mx-auto mt-2 w-max rounded-full px-3 py-1 text-[13px] font-black",
                         style: { background: "#e0f2fe", color: "#0369a1" },
-                        children: `보유 효과 · ${titlePop.label}`,
+                        children: `장착 효과 · ${titlePop.label}`,
                       }),
                     r.jsxs("div", {
                       className: "mt-4 flex gap-2",

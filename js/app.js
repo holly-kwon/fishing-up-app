@@ -17105,7 +17105,7 @@ Error generating stack: ` +
         pieces: 0,
         pearl: !0,
         fancy: !0,
-        turn: 0.92,
+        /* turn(먼 쪽 날개 좁히기)은 사용자 판단으로 뺌 (2026-12-22) */
         body: "assets/wing/pearl.webp",
         glow: "assets/wing/pearl_glow.webp",
         particle: "assets/wing/particle_pearl.webp",
@@ -17113,7 +17113,7 @@ Error generating stack: ` +
         color: "#ffd6f2",
         rootX: 0.088,
         rootY: 0.666,
-        heightPct: 70,
+        heightPct: 80 /* 70 → 80 크게 */,
         aspect: 0.7575,
       },
     ],
@@ -19830,6 +19830,12 @@ Error generating stack: ` +
         jaeyong: { hat: Q5 },
         hayoung: { hat: L5 },
         yeri: { hat: G5 },
+      },
+      /* 진주템 코디 (2026-12-22): 아빠 '진주 왕자', 엄마·딸 '진주 공주'. 상점 코인 코디 목록(ds)에는 없음 — 상점 코디 > 진주템에서만 */
+      pearl: {
+        jaeyong: { hat: "assets/coordi/pearlhat_jaeyong.webp" },
+        hayoung: { hat: "assets/coordi/pearlhat_hayoung.webp" },
+        yeri: { hat: "assets/coordi/pearlhat_yeri.webp" },
       },
     };
   function Ta(t, e, a) {
@@ -26179,7 +26185,7 @@ Error generating stack: ` +
       /* 꾸미기: 진주 전용 (그림 준비 전). 보통 모바일 게임 꾸미기 한 벌 3,300~16,500원 구간 */
       look: [
         { id: "l_frame", pearl: 300, name: "진주 프레임", kind: "프레임" },
-        { id: "l_coordi", pearl: 800, name: "심해 공주 코디", kind: "코디" },
+        { id: "l_coordi", pearl: 800, name: "진주 공주 코디", nameJ: "진주 왕자 코디" /* 아빠 캐릭터 */, kind: "코디", coordi: "pearl" },
         { id: "l_wing", pearl: 1000, name: "진주 날개", kind: "날개", wing: "wing_pearl" },
         { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트" },
         { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫" },
@@ -26210,6 +26216,7 @@ Error generating stack: ` +
     };
   /* 상점 코디 탭의 '진주템' 목록 (진주 전용 꾸미기, 그림·결제 준비 전) */
   function PearlLookList({ say: say, s: sv, set: setSave, setEq: setEq }) {
+    let nm = (p) => (p.nameJ && sv?.char === "jaeyong" ? p.nameJ : p.name);
     return r.jsx("div", {
       className: "flex flex-col gap-2",
       children: PEARL_SHOP.look.map((p) =>
@@ -26221,20 +26228,53 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 /* 날개·코디는 조각교환 날개 카드처럼 큰 착용 미리보기 (118x104) */
-                style: p.wing && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-                children: p.wing && sv
+                style: (p.wing || p.coordi) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                children: p.coordi && sv
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0 } }) })
+                  : p.wing && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
                   : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {
                 style: { flex: 1, minWidth: 0 },
                 children: [
-                  r.jsx("div", { style: { fontSize: 15, fontWeight: 900, color: "#3b2a14" }, children: p.name }),
+                  r.jsx("div", { style: { fontSize: 15, fontWeight: 900, color: "#3b2a14" }, children: nm(p) }),
                   r.jsx("div", { style: { fontSize: 11, fontWeight: 700, color: "#8a7350", marginTop: 2 }, children: `${p.kind} · 진주 전용` }),
                 ],
               }),
-              /* 마스터: 진주 날개 바로 착용·벗기 (보유 취급) */
-              p.wing && sv && isAdmin()
+              /* 마스터: 진주템 전부 보유 — 코디는 바로 착용·벗기 */
+              p.coordi && sv && isAdmin()
+                ? (() => {
+                    let on = sv.coordiEquip?.[sv.char]?.id === p.coordi;
+                    return r.jsx(Qt, {
+                      tone: on ? "dark" : "blue",
+                      ariaLabel: `${nm(p)} ${on ? "벗기" : "착용"}`,
+                      onClick: () => {
+                        setSave((q) => {
+                          if (on) q.coordiEquip[q.char] = null;
+                          else {
+                            q.coordiEquip[q.char] = { id: p.coordi, hat: !0 };
+                            q.suitEquip[q.char] = null;
+                            delete q.equip[q.char].hat;
+                            delete q.equip[q.char].top;
+                            delete q.equip[q.char].bottom;
+                            delete q.equip[q.char].body;
+                          }
+                          return q;
+                        });
+                        say(`${nm(p)} ${on ? "벗기 완료" : "착용 완료!"}`);
+                      },
+                      style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
+                      children: on ? "착용 중 · 벗기" : "착용",
+                    });
+                  })()
+                : /* 프레임·슈트·펫: 마스터는 보유 표시 (프레임은 프로필 프레임 고르기에서 착용) */
+                  !p.wing && sv && isAdmin()
+                ? r.jsx("span", {
+                    style: { minWidth: 92, textAlign: "center", padding: "6px 10px", borderRadius: 12, background: "#d1fae5", color: "#047857", fontSize: 13, fontWeight: 900 },
+                    children: "보유",
+                  })
+                : p.wing && sv && isAdmin()
                 ? (() => {
                     let on = sv.equip?.[sv.char]?.wing === p.wing;
                     return r.jsx(Qt, {
@@ -29252,6 +29292,8 @@ Error generating stack: ` +
           prog: live ? [t?.nyFrame ? XMAS_GOAL : Math.min(n, XMAS_GOAL), XMAS_GOAL] : void 0,
         };
       })(),
+      /* 진주 프레임: 진주템(정식 오픈 전) — 지금은 마스터만 보유 */
+      isAdmin() ? { id: "frame_pearl", name: "진주", cond: "진주상점 진주템", ok: !0 } : null,
     ].filter(Boolean);
   }
   /* 프레임 색: ring = 테두리 배경(그라데이션), glow = 바깥 빛 */

@@ -11,6 +11,7 @@
  *   FOnline.setChar(key) 캐릭터 외형 변경
  *   FOnline.setNickname(nick) 닉네임 변경 (2~10자, 겹치면 실패)
  *   FOnline.signOut()    로그아웃 후 첫 화면으로
+ *   FOnline.deleteAccount() 회원 탈퇴 (계정·저장·채팅·방명록 전부 삭제, supabase/delete_account.sql) 후 첫 화면으로
  *
  * 키는 공개용(publishable)이라 코드에 넣어도 된다. 데이터 보호는 DB 보안 규칙(supabase/schema.sql)이 맡는다.
  */
@@ -78,12 +79,13 @@
   };
 
   var saving = Promise.resolve();
+  var deleted = false; /* 회원 탈퇴 중·후에는 저장 안 함 */
   api.putSave = function (str) {
-    if (sessionKicked) return saving;
+    if (sessionKicked || deleted) return saving;
     var data = JSON.parse(str);
     data._sid = tabSid;
     saving = saving.then(function () {
-      if (sessionKicked) return;
+      if (sessionKicked || deleted) return;
       return sb
         .from("saves")
         .upsert({ user_id: api.user.id, data: data, updated_at: new Date().toISOString() })
@@ -131,6 +133,20 @@
     window.location.reload();
   };
 
+  /* 회원 탈퇴: DB 함수 delete_my_account 가 auth.users 를 지우면 저장·채팅·방명록이 같이 지워진다 (2026-12-22) */
+  api.deleteAccount = async function () {
+    if (!api.user || api.isGuest) throw new Error("로그인한 계정만 탈퇴할 수 있어요");
+    await saving;
+    deleted = true; /* 지운 뒤에 저장이 다시 올라가지 않게 */
+    var res = await sb.rpc("delete_my_account");
+    if (res.error) {
+      deleted = false;
+      throw new Error("탈퇴하지 못했어요. 잠시 후 다시 해주세요");
+    }
+    try { await sb.auth.signOut({ scope: "local" }); } catch (e) {}
+    window.location.reload();
+  };
+
   /* ---------------- 화면 ---------------- */
 
   var css =
@@ -139,6 +155,7 @@
     ".fo-card{width:100%;max-width:360px;border-radius:28px;background:#eef6fc;padding:22px 20px;text-align:center;" +
     "box-shadow:0 8px 28px rgba(10,30,60,.35)}" +
     ".fo-title{font-size:28px;color:#0d2a50;margin:0}" +
+    ".fo-legal{margin:8px 0 0;font-size:11px;line-height:1.5;color:#64748b;font-family:system-ui,sans-serif}.fo-legal a{color:#1f7fc4;text-decoration:underline}" +
     ".fo-logo{display:block;width:230px;max-width:75%;height:auto;margin:0 auto 4px}" +
     ".fo-sub{margin:4px 0 16px;font-size:14px;color:#64748b}" +
     ".fo-input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px 14px;border-radius:14px;" +
@@ -219,6 +236,10 @@
         (signup ? '<input class="fo-input" name="pw2" type="password" autocomplete="new-password" placeholder="비밀번호 확인" aria-label="비밀번호 확인">' : "") +
         '<div class="fo-err" role="alert"></div>' +
         '<button class="fo-btn" type="submit">' + (signup ? "회원가입" : "로그인") + "</button>" +
+        /* 가입 동의 안내 (2026-12-22) */
+        (signup || allowClose
+          ? '<p class="fo-legal">가입하면 <a href="terms.html" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에 동의하는 것으로 봐요</p>'
+          : "") +
         "</form>" +
         '<button class="fo-btn-guest" type="button">' + (allowClose ? "나중에 하기 (계속 체험)" : "🎣 로그인 없이 바로 체험하기") + "</button>" +
         '<button class="fo-link" type="button">' + (signup ? "이미 계정이 있어요 · 로그인" : "처음이에요 · 회원가입") + "</button>"

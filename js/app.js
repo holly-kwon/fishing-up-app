@@ -32335,6 +32335,75 @@ Error generating stack: ` +
       ],
     });
   }
+  /* 설정 맨 아래: 개인정보 처리방침 · 이용약관 · 회원 탈퇴 (앱 스토어 심사 필수, 2026-12-22)
+     탈퇴는 한 번 더 확인한 뒤 FOnline.deleteAccount() — 계정·저장·채팅·방명록이 모두 지워지고 되돌릴 수 없다 */
+  function LegalLinks({ say }) {
+    let fo = window.FOnline,
+      [ask, setAsk] = H.useState(!1),
+      [busy, setBusy] = H.useState(!1),
+      canDelete = !!(fo?.deleteAccount && fo.profile && !fo.isGuest),
+      link = { color: "#8a7f73", fontSize: 12, fontWeight: 700, textDecoration: "underline", background: "none", border: 0, padding: 0, minHeight: 0 },
+      run = async () => {
+        if (busy) return;
+        setBusy(!0);
+        try {
+          await fo.deleteAccount();
+        } catch (err) {
+          say?.(err?.message || "탈퇴하지 못했어요. 잠시 후 다시 해주세요");
+          setBusy(!1);
+        }
+      };
+    return r.jsxs("div", {
+      style: { marginTop: 2 },
+      children: [
+        r.jsxs("div", {
+          style: { display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap" },
+          children: [
+            r.jsx("a", { href: "privacy.html", target: "_blank", rel: "noopener", style: link, children: "개인정보 처리방침" }),
+            r.jsx("span", { style: { color: "#c9bda8", fontSize: 11 }, children: "·" }),
+            r.jsx("a", { href: "terms.html", target: "_blank", rel: "noopener", style: link, children: "이용약관" }),
+            canDelete && r.jsx("span", { style: { color: "#c9bda8", fontSize: 11 }, children: "·" }),
+            canDelete &&
+              r.jsx("button", { type: "button", "aria-label": "회원 탈퇴", "aria-expanded": ask, onClick: () => setAsk(!ask), style: link, children: "회원 탈퇴" }),
+          ],
+        }),
+        canDelete &&
+          ask &&
+          r.jsxs("div", {
+            role: "alertdialog",
+            "aria-label": "회원 탈퇴 확인",
+            style: { marginTop: 8, borderRadius: 14, background: "#fff", border: "2px solid #fecaca", padding: 12, textAlign: "center" },
+            children: [
+              r.jsx("p", { style: { margin: 0, fontSize: 14, fontWeight: 900, color: "#b91c1c" }, children: "정말 탈퇴할까요?" }),
+              r.jsx("p", {
+                style: { margin: "6px 0 10px", fontSize: 12, fontWeight: 700, color: "#64748b", lineHeight: 1.5, whiteSpace: "pre-line" },
+                children: `레벨·코인·도감·수족관·채팅·방명록이 모두 지워져요.\n지운 계정은 되돌릴 수 없어요.`,
+              }),
+              r.jsxs("div", {
+                style: { display: "flex", gap: 8 },
+                children: [
+                  r.jsx("button", {
+                    type: "button",
+                    onClick: () => setAsk(!1),
+                    disabled: busy,
+                    style: { flex: 1, minHeight: 0, height: 36, borderRadius: 999, border: 0, background: "#e2e8f0", color: "#475569", fontSize: 13, fontWeight: 900 },
+                    children: "취소",
+                  }),
+                  r.jsx("button", {
+                    type: "button",
+                    "aria-label": "탈퇴하기",
+                    onClick: run,
+                    disabled: busy,
+                    style: { flex: 1, minHeight: 0, height: 36, borderRadius: 999, border: 0, background: "#dc2626", color: "#fff", fontSize: 13, fontWeight: 900, opacity: busy ? 0.6 : 1 },
+                    children: busy ? "지우는 중…" : "탈퇴하기",
+                  }),
+                ],
+              }),
+            ],
+          }),
+      ],
+    });
+  }
   function K3({
     update: t,
     say: e,
@@ -32350,6 +32419,7 @@ Error generating stack: ` +
         r.jsx(AccountBox, { char: ch, update: t, say: e }),
         r.jsx(SoundToggles, {}),
         r.jsx(ChatBlockList, { say: e }),
+        r.jsx(LegalLinks, { say: e }),
         /* 버전 표시: index.html 의 app.js?v=N 을 100으로 나눠 v1.88 처럼 보여 줌 */
         r.jsx("p", {
           className: "font-sans",

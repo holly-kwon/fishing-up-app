@@ -24301,7 +24301,7 @@ Error generating stack: ` +
                     position: "absolute",
                     left: `${we[e.char].bodyCx}%`,
                     /* 인어 슈트: 꼬리 끝이 발보다 내려가서 그림자도 꼬리 끝으로 내림 (2026-12-22) */
-                    bottom: e.suitEquip?.[e.char] === "suit_mermaid" ? `${-({ jaeyong: 10.7, hayoung: 10.9, yeri: 7.3 }[e.char] ?? 0)}%` : 0,
+                    bottom: e.suitEquip?.[e.char] === "suit_mermaid" ? `${-({ jaeyong: 5.4, hayoung: 5.5, yeri: 3.7 }[e.char] ?? 0)}%` : 0,
                     width: "52%",
                     height: "9%",
                     transform: "translate(-50%, 28%)",

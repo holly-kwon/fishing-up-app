@@ -17833,9 +17833,7 @@ Error generating stack: ` +
   /* 발 아래로 넘치는 슈트 그림(인어 꼬리): 기본 칸(1062px) 아래로 더 그린 만큼(%) — (1240-1062)/900 */
   /* 조각템(날개·슈트)만 계정 공용 보유 */
   var isPieceItem = (id) => typeof id === "string" && (id.startsWith("wing_") || id.startsWith("suit_"));
-  var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0),
-    /* 인어 꼬리 끝이 발보다 내려간 만큼(%) — 발 그림자도 꼬리 끝 아래로 */
-    MERMAID_SHADOW = { jaeyong: 12.6, hayoung: 12.8, yeri: 9.2 } /* 인어슈트2 (2026-12-22): 넓은 꼬리 지느러미에 가리지 않게 꼬리 끝 아래로, 진하게 */;
+  var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0);
   var Ea = "pointer-events-none absolute max-w-none select-none",
     wg = `${Ea} inset-0 h-full w-full`;
 
@@ -18077,7 +18075,7 @@ Error generating stack: ` +
         Y.jsx("div", {
           className:
             "absolute bottom-[0.5%] z-[2] h-[2.2%] -translate-x-1/2 rounded-full bg-black/30 blur-md",
-          style: { left: `${o}%`, width: c ? "64%" : "52%", ...(i && suitTall(i.img) ? { bottom: `${0.5 - (MERMAID_SHADOW[t] ?? 0)}%`, height: "4.5%", width: "64%", filter: "none", background: "radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,0) 72%)" } : {}) },
+          style: { left: `${o}%`, width: c ? "64%" : "52%" } /* 인어 슈트도 다른 옷과 같은 그림자 (2026-12-22 되돌림) */,
         }),
         Y.jsx("img", {
           src: i ? i.img : c ? dg[t] : pg[t],

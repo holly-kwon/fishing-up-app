@@ -26241,7 +26241,7 @@ Error generating stack: ` +
         PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : p.id === "u_bag10" ? Ot.bag : p.id === "u_trapauto" ? Ot.trap : PEARL_ICON, 44, 0.8) /* 조각·어망·통발 그림 80% (2026-12-22) */, body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
-      list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
+      list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp?v=2` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [

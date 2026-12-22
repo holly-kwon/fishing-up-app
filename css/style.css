@@ -2365,26 +2365,7 @@ button {
   }
 }
 
-/* 스토브 탭스(iframe 안): 폰 틀 없이 받은 화면(9:16)을 꽉 채운다. 위의 폭 500px 이상 틀 규칙을 덮어쓴다 */
-html.embed,
-html.embed body {
-  background: #0a2a52;
-}
-html.embed body > [data-generated-space-root] {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  zoom: 1;
-  border-radius: 0;
-  box-shadow: none;
-}
-html.embed body > [data-generated-space-root] > .hatch-space-root,
-html.embed body > [data-generated-space-root] .h-dvh {
-  height: 100%;
-}
-
-/* 화면 높이 단위 --vh (2026-12-22): 1dvh 와 같지만, 스토브(html zoom 이 1보다 큼)에서는 index.html 이
+/* 화면 높이 단위 --vh (2026-12-22): 1dvh 와 같지만, html zoom 이 1이 아닐 때(작은 폰)는 index.html 이
    "실제 화면 높이 ÷ zoom ÷ 100" px 로 바꿔 넣는다. dvh 를 그대로 쓰면 zoom 만큼 커져서 창이 화면 위로 뚫고 나갔다.
    창(H3) 최대 높이 공통 한도 = --win-max-h (화면 높이의 82%). 화면 높이 기준 크기는 dvh 대신 var(--vh) 로 쓴다 */
 :root {

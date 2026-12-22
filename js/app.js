@@ -17096,8 +17096,8 @@ Error generating stack: ` +
         heightPct: 68,
         aspect: 0.825553,
       },
-      /* 진주 날개 (2026-12-22): 진주템(유료) 예정 — 지금은 마스터만 보유·착용(교환 목록도 마스터만).
-         fancy: 뒤 빛 번짐 깜빡임 + 깃털 위 빛줄기 + 반짝이 · turn: 캐릭터가 왼쪽을 보는 방향에 맞춰 왼쪽(먼 쪽) 날개를 좁힘 */
+      /* 진주 날개 (2026-12-22): 진주템(유료) — 상점 코디 > 진주템 목록에 있고, 지금은 마스터만 착용(일반 유저는 "정식 오픈 후" 안내).
+         fancy: 뒤 빛 번짐 깜빡임 + 깃털 위 빛줄기 + 반짝이 · turn: 캐릭터가 왼쪽을 보는 방향에 맞춰 오른쪽(먼 쪽) 날개를 좁힘 */
       {
         id: "wing_pearl",
         name: "진주 날개",
@@ -17692,13 +17692,13 @@ Error generating stack: ` +
       "aria-hidden": !0,
       className: "pointer-events-none absolute",
       style: {
-        left: `${n.x + (t.turn ? 1.5 : 0)}%`,
+        left: `${n.x - (t.turn ? 1.5 : 0)}%`,
         top: `${n.y}%`,
         height: `${t.heightPct * n.scale}%`,
         aspectRatio: `${t.aspect}`,
         transformOrigin: "0 0",
-        /* turn: 먼 쪽(왼쪽) 날개는 좁고 살짝 어둡게 → 몸이 왼쪽을 보는 것처럼 */
-        ...(t.turn && a === "left" ? { transform: `scaleX(${t.turn})`, filter: "brightness(.9)" } : {}),
+        /* turn: 먼 쪽(오른쪽) 날개는 좁고 살짝 어둡게 → 몸이 왼쪽(물가)을 보는 것처럼 */
+        ...(t.turn && a === "right" ? { transform: `scaleX(${t.turn})`, filter: "brightness(.9)" } : {}),
       },
       children: Y.jsx("div", {
         className:
@@ -26180,7 +26180,7 @@ Error generating stack: ` +
       look: [
         { id: "l_frame", pearl: 300, name: "진주 프레임", kind: "프레임" },
         { id: "l_coordi", pearl: 800, name: "심해 공주 코디", kind: "코디" },
-        { id: "l_wing", pearl: 1000, name: "진주 날개", kind: "날개" },
+        { id: "l_wing", pearl: 1000, name: "진주 날개", kind: "날개", wing: "wing_pearl" },
         { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트" },
         { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫" },
       ],
@@ -26209,7 +26209,7 @@ Error generating stack: ` +
       ],
     };
   /* 상점 코디 탭의 '진주템' 목록 (진주 전용 꾸미기, 그림·결제 준비 전) */
-  function PearlLookList({ say: say }) {
+  function PearlLookList({ say: say, s: sv, set: setSave, setEq: setEq }) {
     return r.jsx("div", {
       className: "flex flex-col gap-2",
       children: PEARL_SHOP.look.map((p) =>
@@ -26221,7 +26221,9 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-                children: r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
+                children: p.wing && sv
+                  ? r.jsx(id, { char: sv.char, w: 52, h: 52, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
+                  : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {
                 style: { flex: 1, minWidth: 0 },
@@ -26230,7 +26232,26 @@ Error generating stack: ` +
                   r.jsx("div", { style: { fontSize: 11, fontWeight: 700, color: "#8a7350", marginTop: 2 }, children: `${p.kind} · 진주 전용` }),
                 ],
               }),
-              r.jsx(Qt, {
+              /* 마스터: 진주 날개 바로 착용·벗기 (보유 취급) */
+              p.wing && sv && isAdmin()
+                ? (() => {
+                    let on = sv.equip?.[sv.char]?.wing === p.wing;
+                    return r.jsx(Qt, {
+                      tone: on ? "dark" : "blue",
+                      ariaLabel: `${p.name} ${on ? "벗기" : "착용"}`,
+                      onClick: () => {
+                        setSave((q) => {
+                          if (on) delete q.equip[q.char].wing;
+                          else setEq(q.equip[q.char], "wing", p.wing);
+                          return q;
+                        });
+                        say(`${p.name} ${on ? "벗기 완료" : "착용 완료!"}`);
+                      },
+                      style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
+                      children: on ? "착용 중 · 벗기" : "착용",
+                    });
+                  })()
+                : r.jsx(Qt, {
                 tone: "amber",
                 ariaLabel: `${p.name} 진주 ${p.pearl}개에 사기`,
                 onClick: () => say("결제는 정식 오픈 후 이용할 수 있어요"),
@@ -30219,7 +30240,7 @@ Error generating stack: ` +
         /* 코디 → 진주템: 진주 전용 꾸미기 (그림·결제 준비 전) */
         n === "coordi" &&
           pearlOpen() && coordiKind === "pearl" &&
-          r.jsx(PearlLookList, { say: a }),
+          r.jsx(PearlLookList, { say: a, s: t, set: e, setEq: h }),
         n === "coordi" &&
           (!pearlOpen() || coordiKind === "coin") &&
           r.jsxs("div", {
@@ -30455,7 +30476,7 @@ Error generating stack: ` +
                 className: "text-[12px] font-bold text-slate-500",
                 children: ["보유 의상 조각 ", t.pieces, "개 · 일일 퀘스트 완료·보스 처치로 획득"],
               }),
-              wsKind === "wing" && fs.filter((y) => !y.pearl || isAdmin()) /* 진주 날개는 마스터만 */.map((y) => {
+              wsKind === "wing" && fs.filter((y) => !y.pearl) /* 진주 날개는 코디 > 진주템에서 */.map((y) => {
                 let soon = !1,
                   z = !soon && u(y.id),
                   G = !soon && s.wing === y.id;

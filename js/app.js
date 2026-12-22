@@ -26092,7 +26092,7 @@ Error generating stack: ` +
       ],
       /* 패스: 현금, 30일 */
       pass: [
-        { id: "pass30", won: 5500, name: "낚시 패스 (30일)", items: ["바로 진주 300", "매일 진주 30 + 지금 마을 미끼 30개", "통발 자동 수거 + 자동 미끼 넣기", "패스 전용 프레임"], note: "30일 동안 매일 받으면 진주 1,200개" },
+        { id: "pass30", won: 5500, name: "낚시 패스 (30일)", items: ["구매 즉시 진주 300", "매일 진주 30 · 미끼 30개", "통발 자동 수거 · 자동 미끼", "패스 전용 프레임"], note: "30일 출석 시 진주 총 1,200개" },
       ],
       /* 꾸미기: 진주 전용 (그림 준비 전). 보통 모바일 게임 꾸미기 한 벌 3,300~16,500원 구간 */
       look: [
@@ -26104,26 +26104,26 @@ Error generating stack: ` +
       ],
       /* 코인교환: 진주 → 코인. 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 (미끼 묶음 상품은 겹쳐서 뺌) */
       util: [
-        { id: "u_coin100", pearl: 100, packs: 5, desc: "지금 마을 미끼 100개 값" },
-        { id: "u_coin500", pearl: 500, packs: 27.5, desc: "지금 마을 미끼 550개 값 · +10%" },
-        { id: "u_coin1000", pearl: 1000, packs: 60, desc: "지금 마을 미끼 1,200개 값 · +20%" },
+        { id: "u_coin100", pearl: 100, packs: 5, desc: "현재 마을 미끼 100개 분량" },
+        { id: "u_coin500", pearl: 500, packs: 27.5, desc: "현재 마을 미끼 550개 분량 · 10% 추가" },
+        { id: "u_coin1000", pearl: 1000, packs: 60, desc: "현재 마을 미끼 1,200개 분량 · 20% 추가" },
       ],
       /* 패스 탭 아래 '그 밖에' */
       extra: [
-        { id: "u_piece5x", pearl: 100, name: "의상 조각 5개", desc: "날개·슈트로 바꿔요 (상점 날개/슈트 탭에도 있음)" },
-        { id: "u_bag10", pearl: 200, name: "가방 +10칸", desc: "영구" },
+        { id: "u_piece5x", pearl: 100, name: "의상 조각 5개", desc: "날개·슈트 교환 재료" },
+        { id: "u_bag10", pearl: 200, name: "가방 10칸 확장", desc: "영구 적용" },
         /* 통발 칸은 늘리지 않는다. 대신 다 차면 자동으로 거두고, 가진 미끼가 있으면 그 미끼를 다시 넣는다 */
-        { id: "u_trapauto", pearl: 300, name: "통발 자동 수거 + 자동 미끼 (30일)", desc: "다 차면 알아서 거두고 미끼를 다시 넣어요\n(가진 미끼가 있을 때만)" },
+        { id: "u_trapauto", pearl: 300, name: "통발 자동 관리 (30일)", desc: "가득 차면 자동으로 수거하고 미끼를 다시 넣어요\n보유한 미끼가 있을 때 작동" },
       ],
       /* 상점 '날개/슈트' 탭 맨 위 */
-      piece: { id: "u_piece5", pearl: 100, name: "의상 조각 5개", desc: "진주로 사서 날개·슈트로 바꿔요" },
+      piece: { id: "u_piece5", pearl: 100, name: "의상 조각 5개", desc: "날개·슈트 교환 재료" },
       /* 무료: 광고 보고 받기 (스토브 광고 연결 전). 광고 제거를 산 사람은 광고 없이 바로 받음 */
       free: [
         /* 맨 위: 광고 제거 (현금). 산 뒤엔 아래 광고 보상을 광고 없이 바로 받음 */
-        { id: "noads", won: 3300, name: "광고 제거", desc: "영구 · 1번\n광고 없이 아래 보상을 바로 받아요", tag: "편해요" },
-        { id: "ad_bait", name: "광고 보고 미끼 10개", desc: "지금 마을 미끼 · 하루 5번", icon: "bait" },
-        { id: "ad_coin", name: "광고 보고 코인 {coin}", desc: "지금 마을 미끼 10개 값 · 하루 5번", packs: 0.5, icon: "coin" },
-        { id: "ad_pearl", name: "광고 보고 진주 5개", desc: "하루 1번", icon: "pearl" },
+        { id: "noads", won: 3300, name: "광고 제거", desc: "영구 적용 · 1회 구매\n광고 없이 무료 보상 바로 받기", tag: "추천" },
+        { id: "ad_bait", name: "미끼 10개", desc: "현재 마을 미끼 · 하루 5회", icon: "bait" },
+        { id: "ad_coin", name: "코인 {coin}", desc: "하루 5회", packs: 0.5, icon: "coin" },
+        { id: "ad_pearl", name: "진주 5개", desc: "하루 1회", icon: "pearl" },
       ],
     };
   /* 상점 코디 탭의 '진주템' 목록 (진주 전용 꾸미기, 그림·결제 준비 전) */
@@ -26145,13 +26145,13 @@ Error generating stack: ` +
                 style: { flex: 1, minWidth: 0 },
                 children: [
                   r.jsx("div", { style: { fontSize: 15, fontWeight: 900, color: "#3b2a14" }, children: p.name }),
-                  r.jsx("div", { style: { fontSize: 11, fontWeight: 700, color: "#8a7350", marginTop: 2 }, children: `${p.kind} · 그림 준비 중` }),
+                  r.jsx("div", { style: { fontSize: 11, fontWeight: 700, color: "#8a7350", marginTop: 2 }, children: `${p.kind} · 진주 전용` }),
                 ],
               }),
               r.jsx(Qt, {
                 tone: "amber",
                 ariaLabel: `${p.name} 진주 ${p.pearl}개에 사기`,
-                onClick: () => say("결제 연동 준비 중이에요. 스토브 결제가 연결되면 열려요"),
+                onClick: () => say("결제는 정식 오픈 후 이용할 수 있어요"),
                 style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
                 children: r.jsxs("span", {
                   style: { display: "inline-flex", alignItems: "center", gap: 3 },
@@ -26168,8 +26168,8 @@ Error generating stack: ` +
   function PearlShop({ s: t, say: say }) {
     let [tab, setTab] = H.useState("charge"),
       pearls = 0 /* 결제 연결 전: 항상 0 (서버 보관 예정) */,
-      soon = () => say("결제 연동 준비 중이에요. 스토브 결제가 연결되면 열려요"),
-      adSoon = () => say("광고 연동 준비 중이에요. 스토브 광고가 연결되면 열려요"),
+      soon = () => say("결제는 정식 오픈 후 이용할 수 있어요"),
+      adSoon = () => say("광고 보상은 정식 오픈 후 이용할 수 있어요"),
       fillCoin = (txt, p) => (p.packs ? txt.replace("{coin}", packCoins(t, p.packs).toLocaleString()) : txt),
       won = (n) => `${n.toLocaleString()}원`,
       pearlTxt = (n) =>
@@ -26223,7 +26223,7 @@ Error generating stack: ` +
           p.id,
           [
             thumb(PEARL_ICON),
-            body(`진주 ${p.pearl.toLocaleString()}`, p.bonus ? `+보너스 ${p.bonus.toLocaleString()} · 첫 구매 2배` : "첫 구매 2배", p.tag),
+            body(`진주 ${p.pearl.toLocaleString()}`, p.bonus ? `보너스 ${p.bonus.toLocaleString()} · 첫 구매 2배` : "첫 구매 2배", p.tag),
             buy(won(p.won), `진주 ${p.pearl}개 ${won(p.won)}에 사기`),
           ],
           !!p.tag,
@@ -26233,7 +26233,7 @@ Error generating stack: ` +
       list = PEARL_SHOP.pass.map((p) =>
         card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
       ).concat(
-        r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "그 밖에" }, "extra-h"),
+        r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "기타" }, "extra-h"),
         PEARL_SHOP.extra.map((p) => card(p.id, [thumb(PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
@@ -26265,7 +26265,7 @@ Error generating stack: ` +
         ...list,
         r.jsx("div", {
           style: { fontSize: 10.5, fontWeight: 700, color: "#9a8460", lineHeight: 1.45, padding: "4px 2px 8px" },
-          children: "결제·광고 연동 전 미리보기예요. 가격·구성은 바뀔 수 있어요. 진주는 강화·판매가·확률에는 쓰이지 않아요.",
+          children: "진주는 강화·판매가·확률에 영향을 주지 않아요.",
         }),
       ],
     });
@@ -29988,7 +29988,7 @@ Error generating stack: ` +
                           children:
                             t.lv > STARTER_MAX_LV
                               ? `남은 ${t.starterBait}개는 Lv.5부터 쓸 수 없어요`
-                              : `Lv.4 이하만 구매 · 초보마을 전용 · Lv.5부터 사용 불가 · 보유 ${t.starterBait ?? 0}개`,
+                              : `Lv.4까지 구매 · 초보마을 전용 · 보유 ${t.starterBait ?? 0}개`,
                         }),
                       ],
                     }),
@@ -30349,7 +30349,7 @@ Error generating stack: ` +
                   r.jsx(Qt, {
                     tone: "amber",
                     ariaLabel: `${PEARL_SHOP.piece.name} 진주 ${PEARL_SHOP.piece.pearl}개에 사기`,
-                    onClick: () => a("결제 연동 준비 중이에요. 스토브 결제가 연결되면 열려요"),
+                    onClick: () => a("결제는 정식 오픈 후 이용할 수 있어요"),
                     style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
                     children: r.jsxs("span", {
                       style: { display: "inline-flex", alignItems: "center", gap: 3 },
@@ -30360,7 +30360,7 @@ Error generating stack: ` +
               }),
               r.jsxs("p", {
                 className: "text-[12px] font-bold text-slate-500",
-                children: ["의상 조각 ", t.pieces, "개 보유 · 퀘스트 전부 완료·보스 처치로 모아요"],
+                children: ["보유 의상 조각 ", t.pieces, "개 · 일일 퀘스트 완료·보스 처치로 획득"],
               }),
               wsKind === "wing" && fs.map((y) => {
                 let soon = !1,

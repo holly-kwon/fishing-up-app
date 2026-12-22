@@ -21340,7 +21340,7 @@ Error generating stack: ` +
       _evCur = (EV_CUR = e?.zone ?? 0),
       [n, i] = H.useState("idle"),
       [l, s] = H.useState(null),
-      [o, c] = H.useState("coordi"),
+      [o, c] = H.useState("bait") /* 상점 첫 탭 = 미끼 */,
       [u, d] = H.useState("angry"),
       [bossFlash, setBossFlash] = H.useState(null),
       [titlePop, setTitlePop] = H.useState(null),
@@ -25870,7 +25870,7 @@ Error generating stack: ` +
             ["gear", "강화", Ot.gear],
             ["pet", "펫·수족관", Ot.pet],
             ["spot", "낚시터", Ot.spot],
-            ["shop", "코인상점", Ot.shop],
+            ["shop", "상점", Ot.shop],
             ["pearl", "진주상점", Ot.pearl],
           ].map(([v, M, O]) =>
             r.jsxs(
@@ -26055,7 +26055,7 @@ Error generating stack: ` +
       pet: "펫·수족관",
       aquarium: "우리집 수족관",
       spot: "낚시터 이동",
-      shop: "코인상점",
+      shop: "상점",
       pearl: "진주상점",
       mail: "우편함",
       bag: "어망",
@@ -26069,7 +26069,7 @@ Error generating stack: ` +
     }[t ?? "dex"];
   }
   /* =====================================================================
-   * 진주상점 (스토브 버전, 2026-12-22 초안) — 탭: 충전 · 패스 · 꾸미기 · 편의 · 무료 (패키지는 심플하게 가려고 뺌)
+   * 진주상점 (스토브 버전, 2026-12-22 초안) — 탭: 충전 · 패스 · 편의 · 무료 (패키지는 뺌, 진주 꾸미기는 상점 코디 탭의 진주템으로 옮김)
    * 진주 = 현금으로만 사는 화폐. 코인 경제(미끼값 ≈ 한 번 던질 때 수입)는 그대로 두고,
    * 진주는 꾸미기·편의·시간 절약에만 쓴다 (강화·판매가·확률은 팔지 않음 → 랭킹 공정).
    * 결제(스토브 인앱결제)와 진주 서버 보관은 아직 연결 전이라 모든 구매 버튼은 '준비 중' 안내만 띄운다.
@@ -26125,6 +26125,45 @@ Error generating stack: ` +
         { id: "ad_pearl", name: "광고 보고 진주 5개", desc: "하루 1번", icon: "pearl" },
       ],
     };
+  /* 상점 코디 탭의 '진주템' 목록 (진주 전용 꾸미기, 그림·결제 준비 전) */
+  function PearlLookList({ say: say }) {
+    return r.jsx("div", {
+      className: "flex flex-col gap-2",
+      children: PEARL_SHOP.look.map((p) =>
+        r.jsxs(
+          "div",
+          {
+            className: "ds-card",
+            style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
+            children: [
+              r.jsx("div", {
+                style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                children: r.jsx("img", { src: PEARL_ICON, alt: "", style: { width: 44, height: 44 } }),
+              }),
+              r.jsxs("div", {
+                style: { flex: 1, minWidth: 0 },
+                children: [
+                  r.jsx("div", { style: { fontSize: 15, fontWeight: 900, color: "#3b2a14" }, children: p.name }),
+                  r.jsx("div", { style: { fontSize: 11, fontWeight: 700, color: "#8a7350", marginTop: 2 }, children: `${p.kind} · 그림 준비 중` }),
+                ],
+              }),
+              r.jsx(Qt, {
+                tone: "amber",
+                ariaLabel: `${p.name} 진주 ${p.pearl}개에 사기`,
+                onClick: () => say("결제 연동 준비 중이에요. 스토브 결제가 연결되면 열려요"),
+                style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
+                children: r.jsxs("span", {
+                  style: { display: "inline-flex", alignItems: "center", gap: 3 },
+                  children: [r.jsx("img", { src: PEARL_ICON, alt: "", style: { width: 18, height: 18 } }), p.pearl.toLocaleString()],
+                }),
+              }),
+            ],
+          },
+          p.id,
+        ),
+      ),
+    });
+  }
   function PearlShop({ s: t, say: say }) {
     let [tab, setTab] = H.useState("charge"),
       pearls = 0 /* 결제 연결 전: 항상 0 (서버 보관 예정) */,
@@ -26193,10 +26232,6 @@ Error generating stack: ` +
       list = PEARL_SHOP.pass.map((p) =>
         card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
       );
-    if (tab === "look")
-      list = PEARL_SHOP.look.map((p) =>
-        card(p.id, [thumb(PEARL_ICON), body(p.name, `${p.kind} · 진주 전용 · 그림 준비 중`), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]),
-      );
     if (tab === "util")
       list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.packs ? Ot.coin : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
@@ -26219,7 +26254,6 @@ Error generating stack: ` +
           children: [
             ["charge", "충전"],
             ["pass", "패스"],
-            ["look", "꾸미기"],
             ["util", "편의"],
             ["free", "무료"],
           ].map(([k, label]) => r.jsx(yr, { compact: !0, selected: tab === k, onClick: () => setTab(k), children: label }, k)),
@@ -29549,12 +29583,14 @@ Error generating stack: ` +
    * ============================================================ */
   function L3({ s: t, update: e, say: a, tab: n, setTab: i }) {
     let [otherBaits, setOtherBaits] = H.useState(!1);
+    /* 상점 탭 (2026-12-22 스토브): 미끼 / 코디(코인템·진주템 토글) / 효과(낚시·배경 토글) / 조각교환.
+       효과 탭은 안쪽 값으로 예전 그대로 fx_fish · fx_bg 를 쓴다 */
+    let [coordiKind, setCoordiKind] = H.useState("coin");
     let l = [
-        ["coordi", "코디"],
-        ["fx_fish", "낚시효과"],
-        ["fx_bg", "배경효과"],
         ["bait", "미끼"],
-        ["piece", "교환"],
+        ["coordi", "코디"],
+        ["fx", "효과"],
+        ["piece", "조각교환"],
       ],
       s = t.equip[t.char],
       o = zt.find((y) => y.key === t.char)?.name,
@@ -29720,11 +29756,53 @@ Error generating stack: ` +
           children: l.map(([y, z]) =>
             r.jsx(
               yr,
-              { selected: n === y, onClick: () => i(y), compact: !0, children: z },
+              {
+                selected: y === "fx" ? n === "fx_fish" || n === "fx_bg" : n === y,
+                onClick: () => i(y === "fx" ? (n === "fx_bg" ? "fx_bg" : "fx_fish") : y),
+                compact: !0,
+                children: z,
+              },
               y,
             ),
           ),
         }),
+        /* 탭 안 토글: 코디 = 코인템 / 진주템, 효과 = 낚시 / 배경 */
+        (n === "coordi" || n === "fx_fish" || n === "fx_bg") &&
+          r.jsx("div", {
+            style: { display: "flex", gap: 4, marginBottom: 8, background: "#f3e6cc", borderRadius: 999, padding: 3 },
+            children: (n === "coordi"
+              ? [
+                  ["coin", "코인템", coordiKind === "coin", () => setCoordiKind("coin")],
+                  ["pearl", "진주템", coordiKind === "pearl", () => setCoordiKind("pearl")],
+                ]
+              : [
+                  ["fx_fish", "낚시", n === "fx_fish", () => i("fx_fish")],
+                  ["fx_bg", "배경", n === "fx_bg", () => i("fx_bg")],
+                ]
+            ).map(([k, label, on, fn]) =>
+              r.jsx(
+                "button",
+                {
+                  "aria-pressed": on,
+                  onClick: fn,
+                  style: {
+                    flex: 1,
+                    border: 0,
+                    borderRadius: 999,
+                    padding: "6px 0",
+                    fontSize: 13,
+                    fontWeight: 900,
+                    background: on ? "#fff" : "transparent",
+                    color: on ? "#5a3d10" : "#a08660",
+                    boxShadow: on ? "0 1px 2px rgba(90,61,16,.25)" : "none",
+                  },
+                  children: label,
+                },
+                k,
+              ),
+            ),
+          }),
+
         /* 내 캐릭터·착용 아이템 미리보기: 미끼 탭에선 안 보임 */
         n !== "bait" &&
         r.jsxs("div", {
@@ -30035,7 +30113,12 @@ Error generating stack: ` +
               }),
             ],
           }),
+        /* 코디 → 진주템: 진주 전용 꾸미기 (그림·결제 준비 전) */
         n === "coordi" &&
+          coordiKind === "pearl" &&
+          r.jsx(PearlLookList, { say: a }),
+        n === "coordi" &&
+          coordiKind === "coin" &&
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [

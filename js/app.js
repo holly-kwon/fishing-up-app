@@ -14932,6 +14932,9 @@ Error generating stack: ` +
   var Snd = (n) => window.FSound?.play(n);
   /* 마스터(관리자) 계정 여부 — Supabase profiles.is_admin (js/online.js) */
   var isAdmin = () => !!window.FOnline?.isAdmin;
+  /* 진주상점(유료 결제) 켜기/끄기 (2026-12-22): 스토브 무료 출시라 끔 → 하단 메뉴 5칸, 코디 진주템 토글·진주 의상 조각 카드 숨김.
+     진주상점 코드는 그대로 두었다. 다시 열려면 true 로 */
+  var PEARL_ON = false;
   /* 자동 낚시 보조: AI가 하는 계정(꼬봉·미피·로드)만. 화면을 보고 누르는 지연 때문에 계속 Miss가 나서,
      입질이 오면 알아서 당기고 게이지는 초록 칸 가운데에서 알아서 멈춘다(보스 공격 포함). 다른 계정은 그대로. */
   var AUTO_IDS = ["118e3cdd-9fda-4b45-8b70-708503b3564c", "1c08629b-b8ab-44ff-8264-75f8840fe2dd", "e86440a3-ee59-4106-9983-3c3dd08f9c87", "b9db4655-4240-4093-a4c9-ff7e50f4dd0c" /* 티니핑 (2026-12-21) */],
@@ -25856,7 +25859,7 @@ Error generating stack: ` +
             "game-nav grid bg-[#0d2a50] pb-safe text-white",
           /* 6칸 (진주상점 추가). grid-cols-6 은 컴파일된 css 에 없어서 인라인으로 */
           style: {
-            gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
+            gridTemplateColumns: `repeat(${PEARL_ON ? 6 : 5}, minmax(0, 1fr))`,
             ...(window.navigator.standalone ||
             window.matchMedia?.("(display-mode: standalone)").matches
               ? { paddingBottom: "max(6px, calc(env(safe-area-inset-bottom) - 12px))" } /* 화면 끝까지 채우니 홈 막대(34px)와 안 겹치게 */
@@ -25869,7 +25872,7 @@ Error generating stack: ` +
             ["spot", "낚시터", Ot.spot],
             ["shop", "상점", Ot.shop],
             ["pearl", "진주상점", Ot.pearl],
-          ].map(([v, M, O]) =>
+          ].filter(([v]) => PEARL_ON || v !== "pearl").map(([v, M, O]) =>
             r.jsxs(
               "button",
               {
@@ -25947,7 +25950,7 @@ Error generating stack: ` +
               l === "frame" && r.jsx(FrameModal, { s: e, update: Dt, say: Se }),
               l === "shop" &&
                 r.jsx(L3, { s: e, update: Dt, say: Se, tab: o, setTab: c }),
-              l === "pearl" && r.jsx(PearlShop, { s: e, say: Se }),
+              PEARL_ON && l === "pearl" && r.jsx(PearlShop, { s: e, say: Se }),
               l === "bag" && r.jsx(G3, { s: e, update: Dt, say: Se, bagCap: ws, sellAll: () => cb(!0), sellOne: sellOne, quote: (() => { let v = sellMult(); return Math.round(e.bag.reduce((X, B) => X + B.price * v(B), 0)); })() }),
               l === "mail" && r.jsx(MailModal, { s: e, update: Dt, say: Se }),
               l === "quest" && r.jsx(X3, { s: e, update: Dt, say: Se }),
@@ -29775,7 +29778,7 @@ Error generating stack: ` +
           ),
         }),
         /* 탭 안 토글: 코디 = 코인템 / 진주템, 효과 = 낚시 / 배경, 날개/슈트 = 날개 / 슈트 */
-        (n === "coordi" || n === "fx_fish" || n === "fx_bg" || n === "piece") &&
+        ((n === "coordi" && PEARL_ON) || n === "fx_fish" || n === "fx_bg" || n === "piece") &&
           r.jsx("div", {
             style: { display: "flex", gap: 4, marginBottom: 8, background: "#f3e6cc", borderRadius: 999, padding: 3 },
             children: (n === "coordi"
@@ -30128,10 +30131,10 @@ Error generating stack: ` +
           }),
         /* 코디 → 진주템: 진주 전용 꾸미기 (그림·결제 준비 전) */
         n === "coordi" &&
-          coordiKind === "pearl" &&
+          PEARL_ON && coordiKind === "pearl" &&
           r.jsx(PearlLookList, { say: a }),
         n === "coordi" &&
-          coordiKind === "coin" &&
+          (!PEARL_ON || coordiKind === "coin") &&
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [
@@ -30333,8 +30336,8 @@ Error generating stack: ` +
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [
-              /* 진주로 의상 조각 사기 (결제 연결 전) */
-              r.jsxs("div", {
+              /* 진주로 의상 조각 사기 (결제 연결 전) — PEARL_ON 일 때만 */
+              PEARL_ON && r.jsxs("div", {
                 className: "ds-card",
                 style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
                 children: [

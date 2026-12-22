@@ -23087,7 +23087,7 @@ Error generating stack: ` +
               style: {
                 zIndex: topMenu ? 25 : void 0,
                 ...(window.navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches
-                  ? { paddingTop: "calc(env(safe-area-inset-top) + 20px)" } /* 아이폰은 상태바 아래로 흐림 효과를 깔아서 그 영역을 피해 내린다 (2026-12-22, 34→20px) */
+                  ? { paddingTop: "calc(env(safe-area-inset-top) + 19px)" } /* 아이폰은 상태바 아래로 흐림 효과를 깔아서 그 영역을 피해 내린다 (2026-12-22, 34→19px) */
                   : {}),
               },
               children: [

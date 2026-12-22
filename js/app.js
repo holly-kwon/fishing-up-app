@@ -16723,7 +16723,7 @@ Error generating stack: ` +
       pet: "assets/design/icon_pet_v3.webp",
       spot: "assets/design/icon_spot_v3.webp",
       shop: "assets/design/icon_shop_v3.webp",
-      pearl: "assets/design/icon_pearlshop.webp" /* 진주상점 아이콘 (2026-12-22 새 그림) */,
+      pearl: "assets/design/icon_pearlshop.webp?v=2" /* 진주상점 아이콘 (2026-12-22 새 그림) */,
       bag: "assets/design/icon_net_v3.webp?v=2",
       rank: "assets/design/icon_rank_v3.webp",
       quest: "assets/design/icon_quest_v3.webp",
@@ -26086,7 +26086,7 @@ Error generating stack: ` +
      그래서 코인은 '지금 마을 미끼 몇 묶음(20개) 값'으로 준다 → 어느 마을에서 사도 가치가 같다.
      기준: 진주 100개(1,100원) ≈ 지금 마을 미끼 100개(5묶음) ≈ 낚시 100번 */
   var packCoins = (t, packs) => Math.max(1000, Math.round(((BAIT[effZone(t)]?.price ?? 1000) * packs) / 1000) * 1000),
-    PEARL_ICON = "assets/design/icon_pearl.webp",
+    PEARL_ICON = "assets/design/icon_pearl.webp?v=2",
     PEARL_SHOP = {
       /* 충전: 1진주 ≈ 11원. 금액대마다 처음 한 번은 진주 2배 */
       charge: [

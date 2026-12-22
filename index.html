@@ -14,6 +14,38 @@
            standalone 이면 html.app-standalone 을 달고, css 에서 화면 높이를 dvh 대신 100%(고정 틀 = 실제 화면)로 잡는다 */
         var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
         if (standalone) de.classList.add("app-standalone");
+        /* 임시 진단 (2026-12-22): 홈 화면 앱 하단 빈 공간 원인 찾기용. 원인 찾으면 지운다 */
+        if (standalone) {
+          setInterval(function () {
+            var d = document.getElementById("sa-debug");
+            if (!d) {
+              d = document.createElement("div");
+              d.id = "sa-debug";
+              d.style.cssText = "position:fixed;left:4px;top:4px;z-index:99999;background:rgba(0,0,0,.75);color:#0f0;font:10px/1.3 monospace;padding:3px 5px;border-radius:4px;pointer-events:none;white-space:pre";
+              document.body && document.body.appendChild(d);
+            }
+            var probe = document.getElementById("sa-probe");
+            if (!probe) {
+              probe = document.createElement("div");
+              probe.id = "sa-probe";
+              probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100dvh;padding-bottom:env(safe-area-inset-bottom);padding-top:env(safe-area-inset-top);visibility:hidden;pointer-events:none";
+              document.body && document.body.appendChild(probe);
+            }
+            var root = document.querySelector("[data-generated-space-root]");
+            var hd = document.querySelector(".h-dvh");
+            var nav = document.querySelector("nav");
+            var cs = getComputedStyle(probe);
+            d.textContent =
+              "v" + (document.querySelector('script[src*="app.js"]') || {}).src.split("v=")[1] +
+              " ih" + window.innerHeight + " sh" + screen.height + " dvh" + Math.round(parseFloat(cs.height)) +
+              " sat" + cs.paddingTop + " sab" + cs.paddingBottom +
+              "\nroot" + (root ? Math.round(root.getBoundingClientRect().height) : "-") +
+              " hdvh" + (hd ? Math.round(hd.getBoundingClientRect().height) : "-") +
+              " nav" + (nav ? Math.round(nav.getBoundingClientRect().top) + "-" + Math.round(nav.getBoundingClientRect().bottom) : "-") +
+              " body" + Math.round(document.body.getBoundingClientRect().height) +
+              " z" + (de.style.zoom || 1) + " vh" + (de.style.getPropertyValue("--vh") || "-");
+          }, 1000);
+        }
         function fit() {
           var w = window.innerWidth, h = window.innerHeight, key;
           if (w >= 500) {
@@ -93,7 +125,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/sound.js?v=27"></script>
     <script src="js/online.js?v=93"></script>
-    <script src="js/app.js?v=281"></script>
+    <script src="js/app.js?v=282"></script>
     <!-- 새 버전 자동 반영: 사파리가 예전 index.html을 들고 있어도, version.json(캐시 안 씀)을 보고
          버전이 바뀌었으면 즉시 강제 업데이트(차단 오버레이 + 자동 새로고침). 배포할 때 version.json 의 v 를 app.js?v= 와 같은 숫자로 올릴 것 -->
     <script>

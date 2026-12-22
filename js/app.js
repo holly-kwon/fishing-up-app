@@ -26208,7 +26208,7 @@ Error generating stack: ` +
         card(
           p.id,
           [
-            thumb(`assets/design/pearl_pack${pi + 1}.webp`) /* 진주 묶음 1~5단계 그림 (2026-12-22) */,
+            thumb(`assets/design/pearl_pack${pi + 1}.webp?v=2`) /* 진주 묶음 1~5단계 그림 (2026-12-22) */,
             body(`진주 ${p.pearl.toLocaleString()}`, p.bonus ? `보너스 ${p.bonus.toLocaleString()} · 첫 구매 2배` : "첫 구매 2배", p.tag),
             buy(won(p.won), `진주 ${p.pearl}개 ${won(p.won)}에 사기`),
           ],
@@ -26227,7 +26227,7 @@ Error generating stack: ` +
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
-          p.won ? thumb(PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? Ot.coin : PEARL_ICON),
+          p.won ? thumb(PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? Ot.coin : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
           body(fillCoin(p.name, p), p.desc, p.tag),
           p.won ? buy(won(p.won), `${p.name} ${won(p.won)}에 사기`) : buy("▶ 광고 보기", p.name, adSoon),
         ], !!p.won),

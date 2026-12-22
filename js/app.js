@@ -14932,7 +14932,7 @@ Error generating stack: ` +
   var Snd = (n) => window.FSound?.play(n);
   /* 마스터(관리자) 계정 여부 — Supabase profiles.is_admin (js/online.js) */
   var isAdmin = () => !!window.FOnline?.isAdmin;
-  /* 진주상점(유료 결제) 켜기/끄기 (2026-12-22): 스토브 무료 출시라 끔 → 하단 메뉴 5칸, 코디 진주템 토글·진주 의상 조각 카드 숨김.
+  /* 진주상점(유료 결제) 켜기/끄기 (2026-12-22): 스토브 무료 출시라 끔 → 진주상점(진주템 탭 포함)·진주 의상 조각 카드는 마스터만.
      진주상점 코드는 그대로 두었다. 다시 열려면 true 로 */
   var PEARL_ON = false;
   /* 진주상점 미리보기 (2026-12-22): 하단 메뉴에는 '진주상점' 칸을 보여 주되, 일반 유저는 눌러도 '준비 중' 안내만.
@@ -26080,7 +26080,7 @@ Error generating stack: ` +
               l === "frame" && r.jsx(FrameModal, { s: e, update: Dt, say: Se }),
               l === "shop" &&
                 r.jsx(L3, { s: e, update: Dt, say: Se, tab: o, setTab: c }),
-              pearlOpen() && l === "pearl" && r.jsx(PearlShop, { s: e, say: Se }),
+              pearlOpen() && l === "pearl" && r.jsx(PearlShop, { s: e, say: Se, update: Dt }),
               l === "bag" && r.jsx(G3, { s: e, update: Dt, say: Se, bagCap: ws, sellAll: () => cb(!0), sellOne: sellOne, quote: (() => { let v = sellMult(); return Math.round(e.bag.reduce((X, B) => X + B.price * v(B), 0)); })() }),
               MAIL_ON && l === "mail" && r.jsx(MailModal, { s: e, update: Dt, say: Se }),
               l === "quest" && r.jsx(X3, { s: e, update: Dt, say: Se }),
@@ -26381,7 +26381,7 @@ Error generating stack: ` +
       ),
     });
   }
-  function PearlShop({ s: t, say: say }) {
+  function PearlShop({ s: t, say: say, update: update }) {
     let [tab, setTab] = H.useState("charge"),
       pearls = 0 /* 결제 연결 전: 항상 0 (서버 보관 예정) */,
       soon = () => say("결제는 정식 오픈 후 이용할 수 있어요"),
@@ -26447,6 +26447,9 @@ Error generating stack: ` +
           !!p.tag,
         ),
       );
+    /* 진주템 (2026-12-22): 상점 코디 탭 토글에 있던 진주 꾸미기를 진주상점 탭으로 옮김 */
+    if (tab === "look")
+      list = [r.jsx(PearlLookList, { say: say, s: t, set: update, setEq: (y, z, G) => { if (z === "wing") delete y.aura; y[z] = G; } }, "look")];
     if (tab === "pass")
       list = PEARL_SHOP.pass.map((p) =>
         card(p.id, [thumb("assets/design/icon_pass.webp"), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
@@ -26475,6 +26478,7 @@ Error generating stack: ` +
           style: { display: "flex", gap: 5 },
           children: [
             ["charge", "충전"],
+            ["look", "진주템"],
             ["pass", "패스/기타"],
             ["util", "코인"],
             ["free", "무료"],
@@ -29846,9 +29850,8 @@ Error generating stack: ` +
    * ============================================================ */
   function L3({ s: t, update: e, say: a, tab: n, setTab: i }) {
     let [otherBaits, setOtherBaits] = H.useState(!1);
-    /* 상점 탭 (2026-12-22 스토브): 미끼 / 코디(코인템·진주템 토글) / 효과(낚시·배경 토글) / 조각교환.
+    /* 상점 탭 (2026-12-22 스토브): 미끼 / 코디 / 효과(낚시·배경 토글) / 조각교환.
        효과 탭은 안쪽 값으로 예전 그대로 fx_fish · fx_bg 를 쓴다 */
-    let [coordiKind, setCoordiKind] = H.useState("coin");
     let [wsKind, setWsKind] = H.useState("wing") /* 날개/슈트 탭 안 토글 */;
     let l = [
         ["bait", "미끼"],
@@ -30032,16 +30035,11 @@ Error generating stack: ` +
             ),
           ),
         }),
-        /* 탭 안 토글: 코디 = 코인템 / 진주템, 효과 = 낚시 / 배경, 날개/슈트 = 날개 / 슈트 */
-        ((n === "coordi" && pearlOpen()) || n === "fx_fish" || n === "fx_bg" || n === "piece") &&
+        /* 탭 안 토글: 효과 = 낚시 / 배경, 날개/슈트 = 날개 / 슈트 (코디 진주템은 진주상점 '진주템' 탭으로 옮김, 2026-12-22) */
+        (n === "fx_fish" || n === "fx_bg" || n === "piece") &&
           r.jsx("div", {
             style: { display: "flex", gap: 4, marginBottom: 8, background: "#f3e6cc", borderRadius: 999, padding: 3 },
-            children: (n === "coordi"
-              ? [
-                  ["coin", "코인템", coordiKind === "coin", () => setCoordiKind("coin")],
-                  ["pearl", "진주템", coordiKind === "pearl", () => setCoordiKind("pearl")],
-                ]
-              : n === "piece"
+            children: (n === "piece"
               ? [
                   ["wing", "날개", wsKind === "wing", () => setWsKind("wing")],
                   ["suit", "슈트", wsKind === "suit", () => setWsKind("suit")],
@@ -30383,12 +30381,7 @@ Error generating stack: ` +
               }),
             ],
           }),
-        /* 코디 → 진주템: 진주 전용 꾸미기 (그림·결제 준비 전) */
         n === "coordi" &&
-          pearlOpen() && coordiKind === "pearl" &&
-          r.jsx(PearlLookList, { say: a, s: t, set: e, setEq: h }),
-        n === "coordi" &&
-          (!pearlOpen() || coordiKind === "coin") &&
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [

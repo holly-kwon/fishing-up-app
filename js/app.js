@@ -17105,7 +17105,7 @@ Error generating stack: ` +
         pieces: 0,
         pearl: !0,
         fancy: !0,
-        /* turn(먼 쪽 날개 좁히기)은 사용자 판단으로 뺌 (2026-12-22) */
+        turn: 0.97 /* 아주 살짝만 (0.8·0.92는 차이가 너무 컸음) */,
         body: "assets/wing/pearl.webp",
         glow: "assets/wing/pearl_glow.webp",
         particle: "assets/wing/particle_pearl.webp",
@@ -17692,13 +17692,13 @@ Error generating stack: ` +
       "aria-hidden": !0,
       className: "pointer-events-none absolute",
       style: {
-        left: `${n.x - (t.turn ? 1.5 : 0)}%`,
+        left: `${n.x - (t.turn ? 0.5 : 0)}%`,
         top: `${n.y}%`,
         height: `${t.heightPct * n.scale}%`,
         aspectRatio: `${t.aspect}`,
         transformOrigin: "0 0",
         /* turn: 먼 쪽(오른쪽) 날개는 좁고 살짝 어둡게 → 몸이 왼쪽(물가)을 보는 것처럼 */
-        ...(t.turn && a === "right" ? { transform: `scaleX(${t.turn})`, filter: "brightness(.9)" } : {}),
+        ...(t.turn && a === "right" ? { transform: `scaleX(${t.turn})`, filter: "brightness(.97)" } : {}),
       },
       children: Y.jsx("div", {
         className:

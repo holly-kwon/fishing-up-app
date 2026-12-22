@@ -16730,7 +16730,7 @@ Error generating stack: ` +
       mail: "assets/design/icon_mail_v3.webp",
       settings: "assets/design/icon_settings_v3.webp",
       trap: "assets/design/icon_trap_v3.webp?v=2",
-      coin: "assets/design/icon_coin.webp",
+      coin: "assets/design/icon_coin.webp?v=2",
       cog: "assets/design/icon_cog.webp",
       fish: "assets/design/icon_fish.webp",
     },
@@ -19806,7 +19806,7 @@ Error generating stack: ` +
     Tg = "assets/design/icon_spot.webp",
     n3 = "assets/design/icon_shop.webp",
     i3 = "assets/design/icon_bag.webp",
-    l3 = "assets/design/icon_coin.webp",
+    l3 = "assets/design/icon_coin.webp?v=2",
     s3 = "assets/design/icon_cog.webp",
     o3 = "assets/design/icon_fish.webp",
     r3 = { jaeyong: V5, hayoung: $5, yeri: J5 },
@@ -26243,7 +26243,7 @@ Error generating stack: ` +
         PEARL_SHOP.extra.map((p) => card(p.id, [thumb(PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
-      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.packs ? Ot.coin : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
+      list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
@@ -28503,7 +28503,7 @@ Error generating stack: ` +
       full = days.length >= NY_ATT.length,
       th = evConf().th,
       label = (rw) => (rw.c ? `${(rw.c / 1000).toLocaleString()}천` : rw.b ? `미끼 ${rw.b}` : `${rw.box}개`),
-      icon = (rw) => (rw.c ? r.jsx("img", { src: "assets/design/icon_coin.webp", alt: "", style: { width: 22, height: 22, objectFit: "contain" } }) : rw.b ? r.jsx(rg, { size: 22, zone: EV_Z.ny }) : r.jsx("img", { src: "assets/ny_pouch.webp", alt: "", style: { width: 24, height: 24, objectFit: "contain" } }));
+      icon = (rw) => (rw.c ? r.jsx("img", { src: "assets/design/icon_coin.webp?v=2", alt: "", style: { width: 22, height: 22, objectFit: "contain" } }) : rw.b ? r.jsx(rg, { size: 22, zone: EV_Z.ny }) : r.jsx("img", { src: "assets/ny_pouch.webp", alt: "", style: { width: 24, height: 24, objectFit: "contain" } }));
     return r.jsxs("div", {
       className: "rounded-2xl px-2 py-2",
       style: { marginTop: 4, background: "#fff", border: `2px solid ${th.soft}` },

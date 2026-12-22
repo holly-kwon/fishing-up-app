@@ -26069,7 +26069,7 @@ Error generating stack: ` +
     }[t ?? "dex"];
   }
   /* =====================================================================
-   * 진주상점 (스토브 버전, 2026-12-22 초안) — 탭: 충전 · 패스 · 편의 · 무료 (패키지는 뺌, 진주 꾸미기는 상점 코디 탭의 진주템으로 옮김)
+   * 진주상점 (스토브 버전, 2026-12-22 초안) — 탭: 충전 · 패스 · 코인교환 · 무료 (패키지는 뺌, 진주 꾸미기는 상점 코디 탭의 진주템으로 옮김)
    * 진주 = 현금으로만 사는 화폐. 코인 경제(미끼값 ≈ 한 번 던질 때 수입)는 그대로 두고,
    * 진주는 꾸미기·편의·시간 절약에만 쓴다 (강화·판매가·확률은 팔지 않음 → 랭킹 공정).
    * 결제(스토브 인앱결제)와 진주 서버 보관은 아직 연결 전이라 모든 구매 버튼은 '준비 중' 안내만 띄운다.
@@ -26102,20 +26102,20 @@ Error generating stack: ` +
         { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트" },
         { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫" },
       ],
-      /* 편의: 진주 (시간 절약, 코인으로도 얻을 수 있는 것만) */
+      /* 코인교환: 진주 → 코인. 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 (미끼 묶음 상품은 겹쳐서 뺌) */
       util: [
-        /* 진주 → 코인: 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 */
         { id: "u_coin100", pearl: 100, packs: 5, desc: "지금 마을 미끼 100개 값" },
         { id: "u_coin500", pearl: 500, packs: 27.5, desc: "지금 마을 미끼 550개 값 · +10%" },
         { id: "u_coin1000", pearl: 1000, packs: 60, desc: "지금 마을 미끼 1,200개 값 · +20%" },
-        /* 미끼로 바로 사면 코인으로 바꿔 사는 것보다 10% 싸게 */
-        { id: "u_bait100", pearl: 90, name: "미끼 100개", desc: "지금 마을 미끼" },
-        { id: "u_bait500", pearl: 400, name: "미끼 500개", desc: "지금 마을 미끼 · +12%" },
-        { id: "u_piece5", pearl: 100, name: "의상 조각 5개", desc: "교환 탭에서 날개·슈트로" },
+      ],
+      /* 패스 탭 아래 '그 밖에' */
+      extra: [
         { id: "u_bag10", pearl: 200, name: "가방 +10칸", desc: "영구" },
         /* 통발 칸은 늘리지 않는다. 대신 다 차면 자동으로 거두고, 가진 미끼가 있으면 그 미끼를 다시 넣는다 */
         { id: "u_trapauto", pearl: 300, name: "통발 자동 수거 + 자동 미끼 (30일)", desc: "다 차면 알아서 거두고 미끼를 다시 넣어요\n(가진 미끼가 있을 때만)" },
       ],
+      /* 상점 '날개/슈트' 탭 맨 위 */
+      piece: { id: "u_piece5", pearl: 100, name: "의상 조각 5개", desc: "진주로 사서 날개·슈트로 바꿔요" },
       /* 무료: 광고 보고 받기 (스토브 광고 연결 전). 광고 제거를 산 사람은 광고 없이 바로 받음 */
       free: [
         /* 맨 위: 광고 제거 (현금). 산 뒤엔 아래 광고 보상을 광고 없이 바로 받음 */
@@ -26231,9 +26231,12 @@ Error generating stack: ` +
     if (tab === "pass")
       list = PEARL_SHOP.pass.map((p) =>
         card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
+      ).concat(
+        r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "그 밖에" }, "extra-h"),
+        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
-      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.packs ? Ot.coin : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]));
+      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.packs ? Ot.coin : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
@@ -26254,7 +26257,7 @@ Error generating stack: ` +
           children: [
             ["charge", "충전"],
             ["pass", "패스"],
-            ["util", "편의"],
+            ["util", "코인교환"],
             ["free", "무료"],
           ].map(([k, label]) => r.jsx(yr, { compact: !0, selected: tab === k, onClick: () => setTab(k), children: label }, k)),
         }),
@@ -29590,7 +29593,7 @@ Error generating stack: ` +
         ["bait", "미끼"],
         ["coordi", "코디"],
         ["fx", "효과"],
-        ["piece", "조각교환"],
+        ["piece", "날개/슈트"],
       ],
       s = t.equip[t.char],
       o = zt.find((y) => y.key === t.char)?.name,
@@ -30320,6 +30323,34 @@ Error generating stack: ` +
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [
+              /* 진주로 의상 조각 사기 (결제 연결 전) */
+              r.jsxs("div", {
+                className: "ds-card",
+                style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
+                children: [
+                  r.jsx("div", {
+                    style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 30 },
+                    children: "🧩",
+                  }),
+                  r.jsxs("div", {
+                    style: { flex: 1, minWidth: 0 },
+                    children: [
+                      r.jsx("div", { style: { fontSize: 15, fontWeight: 900, color: "#3b2a14" }, children: PEARL_SHOP.piece.name }),
+                      r.jsx("div", { style: { fontSize: 11, fontWeight: 700, color: "#8a7350", marginTop: 2 }, children: PEARL_SHOP.piece.desc }),
+                    ],
+                  }),
+                  r.jsx(Qt, {
+                    tone: "amber",
+                    ariaLabel: `${PEARL_SHOP.piece.name} 진주 ${PEARL_SHOP.piece.pearl}개에 사기`,
+                    onClick: () => a("결제 연동 준비 중이에요. 스토브 결제가 연결되면 열려요"),
+                    style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
+                    children: r.jsxs("span", {
+                      style: { display: "inline-flex", alignItems: "center", gap: 3 },
+                      children: [r.jsx("img", { src: PEARL_ICON, alt: "", style: { width: 18, height: 18 } }), PEARL_SHOP.piece.pearl.toLocaleString()],
+                    }),
+                  }),
+                ],
+              }),
               r.jsxs("p", {
                 className: "text-[12px] font-bold text-slate-500",
                 children: ["의상 조각 ", t.pieces, "개 보유 · 퀘스트 전부 완료·보스 처치로 모아요"],

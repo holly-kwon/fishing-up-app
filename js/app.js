@@ -27900,6 +27900,14 @@ Error generating stack: ` +
      모은 개수(santaBoxes)는 이벤트마다 따로: santaYear 가 산타는 "2026", 새해는 "ny2027" 처럼 달라서 새 이벤트가 열리면 0부터 */
   /* 이벤트 마을 번호 (2026-12-21): 낚시 마을은 1~89를 이어서 쓰고, 이벤트는 91 산타 · 92 새해 · 93… 로 따로.
      예전엔 산타·새해가 같은 9번을 나눠 써서 마스터 미리보기 중엔 산타마을이 안 보였음 */
+  /* 스토브 버전 (2026-12-22): 산타마을은 출시 때 이미 기간이 지나 뺐고, 새해마을만 남김.
+     새해마을 기간은 출시일에 맞춰 아래 세 값만 바꾸면 이벤트 판정·우편·프레임·이벤트 창 글씨가 같이 바뀐다.
+     같은 해 안의 날짜만 (예: 01-01 ~ 01-14). 시작일은 NY_FROM_HOUR 시(한국 시간)부터 열림 */
+  const NY_FROM = "01-01",
+    NY_FROM_HOUR = 9,
+    NY_UNTIL = "01-14",
+    mdLabel = (md) => `${+md.slice(0, 2)}월 ${+md.slice(3, 5)}일`,
+    mdShort = (md) => `${+md.slice(0, 2)}/${+md.slice(3, 5)}`;
   let EV_CUR = 0;
   const XMAS_GOAL = 30,
     EV_Z = { xmas: 91, ny: 92 },
@@ -27909,7 +27917,7 @@ Error generating stack: ` +
     SANTA_PITY = 25,
     EV_CONF = {
       xmas: { zone: "산타마을", desc: "눈 내리는 산타 부두", emoji: "\uD83C\uDF85", tag: "\uD83C\uDF81", item: "선물상자", itemLong: "산타 선물상자", icon: "assets/santa_gift.webp?v=2", th: { main: "#e0283a", deep: "#7a1020", soft: "#fecaca", bg1: "#fffaf3", bg2: "#ffe4e4", title: "#b91c1c", track: "#fde2e2", bar1: "#f87171", rib1: "#ff6b7a", shadow: "#9b1626" }, flag: "xmasFrame", frameId: "frame_xmas", frameName: "크리스마스 프레임", period: "12월 17일 ~ 12월 31일" },
-      ny: { zone: "새해마을", desc: "눈 덮인 설날 부두", emoji: "\uD83D\uDC11", tag: "\uD83D\uDC11", item: "복주머니", itemLong: "복주머니", icon: "assets/ny_pouch.webp", th: { main: "#d99a0b", deep: "#5c3d00", soft: "#f3d98f", bg1: "#fffdf4", bg2: "#fdefc4", title: "#9a6500", track: "#fbe9b7", bar1: "#fcd34d", rib1: "#f8c33c", shadow: "#8a5a00" }, flag: "nyFrame", frameId: "frame_ny", frameName: "붉은 양 프레임", period: "1월 1일 ~ 1월 14일" },
+      ny: { zone: "새해마을", desc: "눈 덮인 설날 부두", emoji: "\uD83D\uDC11", tag: "\uD83D\uDC11", item: "복주머니", itemLong: "복주머니", icon: "assets/ny_pouch.webp", th: { main: "#d99a0b", deep: "#5c3d00", soft: "#f3d98f", bg1: "#fffdf4", bg2: "#fdefc4", title: "#9a6500", track: "#fbe9b7", bar1: "#fcd34d", rib1: "#f8c33c", shadow: "#8a5a00" }, flag: "nyFrame", frameId: "frame_ny", frameName: "붉은 양 프레임", period: `${mdLabel(NY_FROM)} ~ ${mdLabel(NY_UNTIL)}` },
     },
     /* 이벤트 마을 정보 (낚시터 이름·설명·이모지) */
     evZoneOf = (k) => ({ id: EV_Z[k], minLv: 1, name: EV_CONF[k].zone, desc: EV_CONF[k].desc, emoji: EV_CONF[k].emoji });
@@ -27918,12 +27926,13 @@ Error generating stack: ` +
     let d = new Date(Date.now() + 32400000).toISOString(),
       md = d.slice(5, 10),
       hr = Number(d.slice(11, 13)),
-      xmasOn = md >= "12-17" && md <= "12-31",
-      /* 새해마을 정식 오픈: 1/1 오전 9시 ~ 1/14 */
-      nyOpen = (md === "01-01" && hr >= 9) || (md >= "01-02" && md <= "01-14"),
+      xmasOn = !1 /* 스토브 버전: 산타마을 없음 */,
+      /* 새해마을 정식 오픈: NY_FROM 의 NY_FROM_HOUR 시 ~ NY_UNTIL */
+      nyOpen = (md === NY_FROM && hr >= NY_FROM_HOUR) || (md > NY_FROM && md <= NY_UNTIL),
       /* 마스터 미리보기: 12/17 ~ 1/1 오전 9시 전까지 마스터 계정만 새해마을이 열림 (구경 낚시라 기록·복주머니 개수 저장 안 함) */
-      nyPreview = isAdmin() && (xmasOn || (md === "01-01" && hr < 9)),
-      kind = kindArg ?? (isEvZ(EV_CUR) ? evKindAt(EV_CUR) : xmasOn ? "xmas" : nyOpen ? "ny" : md >= "07" ? "xmas" : "ny");
+      /* 스토브 버전: 기간 밖에는 마스터 계정만 언제든 새해마을 미리보기 (구경 낚시) */
+      nyPreview = isAdmin() && !nyOpen,
+      kind = kindArg ?? (isEvZ(EV_CUR) ? evKindAt(EV_CUR) : "ny");
     if (kind === "ny" && nyPreview && !nyOpen) return { year: "nypreview", day: d.slice(0, 10), on: !0, kind: "ny", preview: !0, before: !1 };
     return {
       year: kind === "ny" ? "ny" + d.slice(0, 4) : d.slice(0, 4),
@@ -28021,24 +28030,14 @@ Error generating stack: ` +
     {
       id: "newyear_open_0101",
       title: "🐑 새해마을 오픈 기념 선물!",
-      desc: "새해 복 많이 받으세요!\n1월 1일 새해마을 이벤트 오픈을 기념해\n선물을 보내드려요.",
-      from: "01-01",
-      fromHour: 9,
-      until: "01-14",
-      untilLabel: "1월 14일까지",
+      desc: `새해 복 많이 받으세요!\n${mdLabel(NY_FROM)} 새해마을 이벤트 오픈을 기념해\n선물을 보내드려요.`,
+      from: NY_FROM,
+      fromHour: NY_FROM_HOUR,
+      until: NY_UNTIL,
+      untilLabel: `${mdLabel(NY_UNTIL)}까지`,
       coins: 10000,
       santaBait: 20,
       evZ: 92 /* 새해 미끼 */,
-    },
-    {
-      id: "santa_open_1217",
-      title: "🎅 산타마을 오픈 기념 선물!",
-      desc: "12월 17일 산타마을 이벤트 오픈을 기념해\n선물을 보내드려요.",
-      from: "12-17",
-      until: "12-31",
-      untilLabel: "12월 31일까지",
-      coins: 10000,
-      santaBait: 20,
     },
   ];
   function localMailKey() {
@@ -28329,7 +28328,7 @@ Error generating stack: ` +
             Snd("coins");
             say(rw.c ? `출석 선물 ${rw.c.toLocaleString()}코인!` : rw.b ? `출석 선물 ${BAIT[EV_Z.ny].name} ${rw.b}개!` : `출석 선물 복주머니 ${rw.box}개!`);
           },
-          children: si.preview ? "1월 1일 오전 9시부터 출석할 수 있어요" : full ? "출석 완료! 🎉" : today ? "오늘 출석 완료 · 내일 또 와요" : `${days.length + 1}일째 출석 도장 찍기`,
+          children: si.preview ? `${mdLabel(NY_FROM)} 오전 ${NY_FROM_HOUR}시부터 출석할 수 있어요` : full ? "출석 완료! 🎉" : today ? "오늘 출석 완료 · 내일 또 와요" : `${days.length + 1}일째 출석 도장 찍기`,
         }),
       ],
     });
@@ -28905,6 +28904,8 @@ Error generating stack: ` +
       (() => {
         let x = santaInfo("xmas"),
           n = santaBoxes(t, "xmas");
+        /* 스토브 버전: 산타마을이 없어서 크리스마스 프레임은 이미 가진 사람만 보임 */
+        if (!t?.xmasFrame) return null;
         return {
           id: "frame_xmas",
           name: "크리스마스",
@@ -28919,11 +28920,11 @@ Error generating stack: ` +
           live = x.on && !x.preview,
           md = x.day.slice(5, 10);
         /* 새해 이벤트 시작 전(7월~1/1 9시)에는 목록에서 숨김. 끝난 뒤(1/15~6월)엔 "이벤트 종료"로 보임. 받은 사람은 항상 보임 */
-        if (!x.on && !t?.nyFrame && !(md >= "01-15" && md < "07")) return null;
+        if (!x.on && !t?.nyFrame && !(md > NY_UNTIL && md < "07")) return null;
         return {
           id: "frame_ny",
           name: "붉은 양",
-          cond: live ? `🐑 새해마을 이벤트 · 복주머니 ${XMAS_GOAL}개 교환` : x.kind === "ny" && !x.on && !t?.nyFrame ? "이벤트 종료" : "🐑 1/1~1/14 새해마을 이벤트",
+          cond: live ? `🐑 새해마을 이벤트 · 복주머니 ${XMAS_GOAL}개 교환` : x.kind === "ny" && !x.on && !t?.nyFrame ? "이벤트 종료" : `🐑 ${mdShort(NY_FROM)}~${mdShort(NY_UNTIL)} 새해마을 이벤트`,
           ok: adm || !!t?.nyFrame,
           prog: live ? [t?.nyFrame ? XMAS_GOAL : Math.min(n, XMAS_GOAL), XMAS_GOAL] : void 0,
         };

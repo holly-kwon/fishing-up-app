@@ -26124,7 +26124,7 @@ Error generating stack: ` +
       /* 무료: 광고 보고 받기 (스토브 광고 연결 전). 광고 제거를 산 사람은 광고 없이 바로 받음 */
       free: [
         /* 맨 위: 광고 제거 (현금). 산 뒤엔 아래 광고 보상을 광고 없이 바로 받음 */
-        { id: "noads", won: 5500, name: "광고 제거", desc: "영구 · 1번\n광고 없이 아래 보상을 바로 받아요 · 진주 200", tag: "편해요" },
+        { id: "noads", won: 3300, name: "광고 제거", desc: "영구 · 1번\n광고 없이 아래 보상을 바로 받아요", tag: "편해요" },
         { id: "ad_bait", name: "광고 보고 미끼 10개", desc: "지금 마을 미끼 · 하루 5번", icon: "bait" },
         { id: "ad_coin", name: "광고 보고 코인 {coin}", desc: "지금 마을 미끼 10개 값 · 하루 5번", packs: 0.5, icon: "coin" },
         { id: "ad_pearl", name: "광고 보고 진주 5개", desc: "하루 1번", icon: "pearl" },

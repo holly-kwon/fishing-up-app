@@ -16731,6 +16731,7 @@ Error generating stack: ` +
       settings: "assets/design/icon_settings_v3.webp",
       trap: "assets/design/icon_trap_v3.webp?v=2",
       coin: "assets/design/icon_coin.webp?v=2",
+      piece: "assets/design/icon_piece.webp" /* 의상 조각 (2026-12-22) */,
       cog: "assets/design/icon_cog.webp",
       fish: "assets/design/icon_fish.webp",
     },
@@ -25169,7 +25170,9 @@ Error generating stack: ` +
                                             ? r.jsx(rg, { zone: e.zone, size: mine ? 32 : 24 })
                                             : g.kind === "specialBait"
                                               ? r.jsx(rg, { purple: !0, size: mine ? 32 : 24 })
-                                              : g.icon,
+                                              : g.kind === "pieces"
+                                                ? r.jsx("img", { src: Ot.piece, alt: "", style: { width: mine ? 32 : 24, height: mine ? 32 : 24, objectFit: "contain" } })
+                                                : g.icon,
                                     }),
                                 ],
                               }),
@@ -26086,7 +26089,7 @@ Error generating stack: ` +
      그래서 코인은 '지금 마을 미끼 몇 묶음(20개) 값'으로 준다 → 어느 마을에서 사도 가치가 같다.
      기준: 진주 100개(1,100원) ≈ 지금 마을 미끼 100개(5묶음) ≈ 낚시 100번 */
   var packCoins = (t, packs) => Math.max(1000, Math.round(((BAIT[effZone(t)]?.price ?? 1000) * packs) / 1000) * 1000),
-    PEARL_ICON = "assets/design/icon_pearl.webp?v=2",
+    PEARL_ICON = "assets/design/icon_pearl.webp?v=3",
     PEARL_SHOP = {
       /* 충전: 1진주 ≈ 11원. 금액대마다 처음 한 번은 진주 2배 */
       charge: [
@@ -26240,7 +26243,7 @@ Error generating stack: ` +
         card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
       ).concat(
         r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "기타" }, "extra-h"),
-        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
+        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
       list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
@@ -29756,7 +29759,9 @@ Error generating stack: ` +
                 r.jsx("img", { src: Ot.coin, alt: "", className: "h-5 w-5" }),
                 " ",
                 Rt(t.coins),
-                " · 의상 조각 ",
+                " · ",
+                r.jsx("img", { src: Ot.piece, alt: "", className: "h-5 w-5" }),
+                " 의상 조각 ",
                 t.pieces,
                 "개",
               ],
@@ -30349,8 +30354,8 @@ Error generating stack: ` +
                 style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
                 children: [
                   r.jsx("div", {
-                    style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 30 },
-                    children: "🧩",
+                    style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                    children: r.jsx("img", { src: Ot.piece, alt: "", style: { width: 44, height: 44 } }),
                   }),
                   r.jsxs("div", {
                     style: { flex: 1, minWidth: 0 },
@@ -30443,7 +30448,7 @@ Error generating stack: ` +
                             r.jsxs("div", {
                               className: "mt-1 text-[14px] font-black",
                               style: { color: "#8a5a10" },
-                              children: ["조각 ", y.pieces, "개"],
+                              children: [r.jsx("img", { src: Ot.piece, alt: "", style: { width: 18, height: 18, display: "inline-block", verticalAlign: "-3px", marginRight: 3 } }), "조각 ", y.pieces, "개"],
                             }),
                         ],
                       }),
@@ -30507,7 +30512,7 @@ Error generating stack: ` +
                             r.jsxs("div", {
                               className: "mt-1 text-[14px] font-black",
                               style: { color: "#8a5a10" },
-                              children: ["조각 ", y.pieces, "개"],
+                              children: [r.jsx("img", { src: Ot.piece, alt: "", style: { width: 18, height: 18, display: "inline-block", verticalAlign: "-3px", marginRight: 3 } }), "조각 ", y.pieces, "개"],
                             }),
                         ],
                       }),

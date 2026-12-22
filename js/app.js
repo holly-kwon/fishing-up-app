@@ -14935,6 +14935,10 @@ Error generating stack: ` +
   /* 진주상점(유료 결제) 켜기/끄기 (2026-12-22): 스토브 무료 출시라 끔 → 하단 메뉴 5칸, 코디 진주템 토글·진주 의상 조각 카드 숨김.
      진주상점 코드는 그대로 두었다. 다시 열려면 true 로 */
   var PEARL_ON = false;
+  /* 스토브 무료 출시 (2026-12-22): 우편함 없음(MAIL_ON), 이벤트 마을(산타·새해) 없음(EVENTS_ON).
+     주간 랭킹 보상(왕관 프레임·특수 미끼)은 우편 대신 정산 때 바로 지급한다. 다시 켜려면 true 로 */
+  var MAIL_ON = false,
+    EVENTS_ON = false;
   /* 자동 낚시 보조: AI가 하는 계정(꼬봉·미피·로드)만. 화면을 보고 누르는 지연 때문에 계속 Miss가 나서,
      입질이 오면 알아서 당기고 게이지는 초록 칸 가운데에서 알아서 멈춘다(보스 공격 포함). 다른 계정은 그대로. */
   var AUTO_IDS = ["118e3cdd-9fda-4b45-8b70-708503b3564c", "1c08629b-b8ab-44ff-8264-75f8840fe2dd", "e86440a3-ee59-4106-9983-3c3dd08f9c87", "b9db4655-4240-4093-a4c9-ff7e50f4dd0c" /* 티니핑 (2026-12-21) */],
@@ -22155,8 +22159,9 @@ Error generating stack: ` +
             settledLose = e.rankLastWeek != null && e.rankLastWeek < wk && !(e.rankLastLvPos >= 1 && e.rankLastLvPos <= 3);
           Dt((Z) => {
             if (settledWin) {
-              /* 왕관 프레임은 우편으로 지급: 우편함에서 받으면 이번 주 동안 사용 */
-              Z.rankMail = { week: wk, pos: e.rankLastLvPos };
+              /* 왕관 프레임은 우편으로 지급: 우편함에서 받으면 이번 주 동안 사용 (우편함이 없으면 바로 지급) */
+              if (MAIL_ON) Z.rankMail = { week: wk, pos: e.rankLastLvPos };
+              else ((Z.rankCrown = !0), (Z.rankCrownWeek = wk));
             } else if (settledLose) {
               Z.rankCrown = !1;
               if (Z.frame === "frame_crown") Z.frame = "frame_basic";
@@ -22165,7 +22170,7 @@ Error generating stack: ` +
             Z.rankLastLvPos = curLvRank;
             return Z;
           });
-          if (settledWin) Se(`🏆 주간 보스 랭킹 ${e.rankLastLvPos}위! 우편함에서 랭킹 왕관 프레임을 받아요`);
+          if (settledWin) Se(MAIL_ON ? `🏆 주간 보스 랭킹 ${e.rankLastLvPos}위! 우편함에서 랭킹 왕관 프레임을 받아요` : `🏆 주간 보스 랭킹 ${e.rankLastLvPos}위! 랭킹 왕관 프레임을 받았어요 (프로필 프레임에서 착용)`);
           if (settledLose && e.rankCrown) Se("👑 보스 랭킹 4위 이하로 밀려 랭킹 왕관 프레임이 잠겼어요");
         }
       }
@@ -22178,12 +22183,13 @@ Error generating stack: ` +
       let win = e.bigLastWeek != null && e.bigLastWeek < wk && e.bigLastPos >= 1 && e.bigLastPos <= 3,
         pos = e.bigLastPos;
       Dt((Z) => {
-        if (win) Z.bigMail = { week: wk, pos };
+        if (win && MAIL_ON) Z.bigMail = { week: wk, pos };
+        else if (win) Z.specialBait = (Z.specialBait ?? 0) + (BIG_PRIZE[pos - 1] ?? 0) /* 우편함 없음: 바로 지급 */;
         Z.bigLastWeek = wk;
         Z.bigLastPos = curBigRank;
         return Z;
       });
-      if (win) Se(`🐟 주간 대어 대회 ${pos}위! 우편함에서 특수 미끼를 받아요`);
+      if (win) Se(MAIL_ON ? `🐟 주간 대어 대회 ${pos}위! 우편함에서 특수 미끼를 받아요` : `🐟 주간 대어 대회 ${pos}위! 특수 미끼 ${BIG_PRIZE[pos - 1] ?? 0}개를 받았어요`);
     }, [bigQ.isSuccess, curBigRank, !!e]);
     /* 피싱상자(만렙 뒤 1바퀴마다) 받으면 알림 */
     const boxSeen = H.useRef(null);
@@ -23473,7 +23479,7 @@ Error generating stack: ` +
                                             r.jsx("span", { style: { minWidth: 17, height: 17, padding: "0 5px", borderRadius: 999, background: "#ef4444", color: "#fff", fontSize: 10, fontWeight: 900, lineHeight: "17px", textAlign: "center" }, children: Zg }),
                                         ],
                                       }),
-                                      r.jsxs("button", {
+                                      MAIL_ON && r.jsxs("button", {
                                         type: "button",
                                         onClick: () => (setTopMenu(!1), s("mail")),
                                         style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "7px 10px", borderRadius: 10, background: "#fff", border: "1px solid #e8dcc4", fontSize: 12, fontWeight: 800, color: "#1d3a5f", whiteSpace: "nowrap" },
@@ -25952,7 +25958,7 @@ Error generating stack: ` +
                 r.jsx(L3, { s: e, update: Dt, say: Se, tab: o, setTab: c }),
               PEARL_ON && l === "pearl" && r.jsx(PearlShop, { s: e, say: Se }),
               l === "bag" && r.jsx(G3, { s: e, update: Dt, say: Se, bagCap: ws, sellAll: () => cb(!0), sellOne: sellOne, quote: (() => { let v = sellMult(); return Math.round(e.bag.reduce((X, B) => X + B.price * v(B), 0)); })() }),
-              l === "mail" && r.jsx(MailModal, { s: e, update: Dt, say: Se }),
+              MAIL_ON && l === "mail" && r.jsx(MailModal, { s: e, update: Dt, say: Se }),
               l === "quest" && r.jsx(X3, { s: e, update: Dt, say: Se }),
               l === "rank" && r.jsx(Z3, { s: e, openMyAquarium: () => { Dt((v) => ((v.aquariumSeen = !0), (v.aquariumCommentSeenAt = Date.now()), v)); setAquaNewCmt(!1); s("aquarium"); } }),
               l === "settings" &&
@@ -28143,10 +28149,10 @@ Error generating stack: ` +
       hr = Number(d.slice(11, 13)),
       xmasOn = !1 /* 스토브 버전: 산타마을 없음 */,
       /* 새해마을 정식 오픈: NY_FROM 의 NY_FROM_HOUR 시 ~ NY_UNTIL */
-      nyOpen = (md === NY_FROM && hr >= NY_FROM_HOUR) || (md > NY_FROM && md <= NY_UNTIL),
+      nyOpen = EVENTS_ON && ((md === NY_FROM && hr >= NY_FROM_HOUR) || (md > NY_FROM && md <= NY_UNTIL)),
       /* 마스터 미리보기: 12/17 ~ 1/1 오전 9시 전까지 마스터 계정만 새해마을이 열림 (구경 낚시라 기록·복주머니 개수 저장 안 함) */
       /* 스토브 버전: 기간 밖에는 마스터 계정만 언제든 새해마을 미리보기 (구경 낚시) */
-      nyPreview = isAdmin() && !nyOpen,
+      nyPreview = EVENTS_ON && isAdmin() && !nyOpen,
       kind = kindArg ?? (isEvZ(EV_CUR) ? evKindAt(EV_CUR) : "ny");
     if (kind === "ny" && nyPreview && !nyOpen) return { year: "nypreview", day: d.slice(0, 10), on: !0, kind: "ny", preview: !0, before: !1 };
     return {
@@ -28329,6 +28335,7 @@ Error generating stack: ` +
     return t?.rankMail && t.rankMail.week === currentRankWeek() ? [rankCrownMail(t.rankMail), ...l] : l;
   }
   function unclaimedMailCount(t) {
+    if (!MAIL_ON) return 0;
     let got = new Set([...(t?.mailClaimed ?? []), ...readLocalClaimedMails()]);
     return activeMails(t).filter((m) => !got.has(m.id)).length;
   }
@@ -29117,7 +29124,7 @@ Error generating stack: ` +
       { id: "frame_food", name: "한 그릇 뚝딱", cond: "요리마을 신화 고래밥 낚기", ok: adm || (t?.dex ?? []).includes("k50"), prog: [(t?.dex ?? []).includes("k50") ? 1 : 0, 1] },
       { id: "frame_jewel", name: "다이아 링", cond: "보석마을 신화 다이아귀 낚기", ok: adm || (t?.dex ?? []).includes("w50"), prog: [(t?.dex ?? []).includes("w50") ? 1 : 0, 1] },
       { id: "frame_hell", name: "불꽃 링", cond: "지옥마을 신화 지옥돔 낚기", ok: adm || (t?.dex ?? []).includes("d50"), prog: [(t?.dex ?? []).includes("d50") ? 1 : 0, 1] },
-      { id: "frame_crown", name: "랭킹 왕관", cond: "주간 보스 1~3위 · 매주 월 9시 우편 지급", ok: adm || (!!t?.rankCrown && t?.rankCrownWeek === currentRankWeek()) },
+      { id: "frame_crown", name: "랭킹 왕관", cond: MAIL_ON ? "주간 보스 1~3위 · 매주 월 9시 우편 지급" : "주간 보스 1~3위 · 매주 월 9시 지급", ok: adm || (!!t?.rankCrown && t?.rankCrownWeek === currentRankWeek()) },
       (() => {
         let x = santaInfo("xmas"),
           n = santaBoxes(t, "xmas");

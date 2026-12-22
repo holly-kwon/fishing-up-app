@@ -29592,7 +29592,7 @@ Error generating stack: ` +
         ["bait", "미끼"],
         ["coordi", "코디"],
         ["fx", "효과"],
-        ["piece", "날개/슈트"],
+        ["piece", "의상조각"],
       ],
       s = t.equip[t.char],
       o = zt.find((y) => y.key === t.char)?.name,

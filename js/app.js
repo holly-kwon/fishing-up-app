@@ -16723,7 +16723,7 @@ Error generating stack: ` +
       pet: "assets/design/icon_pet_v3.webp",
       spot: "assets/design/icon_spot_v3.webp",
       shop: "assets/design/icon_shop_v3.webp",
-      pearl: "assets/design/icon_pearlshop.svg" /* 진주상점 임시 아이콘 */,
+      pearl: "assets/design/icon_pearlshop.webp" /* 진주상점 아이콘 (2026-12-22 새 그림) */,
       bag: "assets/design/icon_net_v3.webp?v=2",
       rank: "assets/design/icon_rank_v3.webp",
       quest: "assets/design/icon_quest_v3.webp",
@@ -26080,13 +26080,13 @@ Error generating stack: ` +
    * 진주는 꾸미기·편의·시간 절약에만 쓴다 (강화·판매가·확률은 팔지 않음 → 랭킹 공정).
    * 결제(구글·애플 인앱결제)와 진주 서버 보관은 아직 연결 전이라 모든 구매 버튼은 '준비 중' 안내만 띄운다.
    * 진주 수는 저장 값(브라우저)에 두지 않는다: 결제 연결 때 서버(Supabase)가 들고 있게 만들 것.
-   * 아이콘은 임시(assets/design/icon_pearl.svg · icon_pearlshop.svg).
+   * 아이콘: assets/design/icon_pearl.webp(진주) · icon_pearlshop.webp(진주상점 메뉴). 예전 임시 svg 는 남겨 둠.
    * ===================================================================== */
   /* 밸런스 기준 (2026-12-22 다시 계산): 낚시는 어느 마을이든 미끼값을 빼면 본전 근처이고, 코인은 보스로 번다.
      그래서 코인은 '지금 마을 미끼 몇 묶음(20개) 값'으로 준다 → 어느 마을에서 사도 가치가 같다.
      기준: 진주 100개(1,100원) ≈ 지금 마을 미끼 100개(5묶음) ≈ 낚시 100번 */
   var packCoins = (t, packs) => Math.max(1000, Math.round(((BAIT[effZone(t)]?.price ?? 1000) * packs) / 1000) * 1000),
-    PEARL_ICON = "assets/design/icon_pearl.svg",
+    PEARL_ICON = "assets/design/icon_pearl.webp",
     PEARL_SHOP = {
       /* 충전: 1진주 ≈ 11원. 금액대마다 처음 한 번은 진주 2배 */
       charge: [

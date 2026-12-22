@@ -25859,7 +25859,7 @@ Error generating stack: ` +
             gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
             ...(window.navigator.standalone ||
             window.matchMedia?.("(display-mode: standalone)").matches
-              ? { paddingBottom: 6 }
+              ? { paddingBottom: "max(6px, calc(env(safe-area-inset-bottom) - 12px))" } /* 화면 끝까지 채우니 홈 막대(34px)와 안 겹치게 */
               : {}),
           },
           children: [

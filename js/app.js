@@ -26097,7 +26097,7 @@ Error generating stack: ` +
       /* 패스 탭 아래 '그 밖에' */
       extra: [
         { id: "u_piece5x", pearl: 100, name: "의상 조각 5개", desc: "날개·슈트 교환 재료" },
-        { id: "u_bag10", pearl: 200, name: "가방 10칸 확장", desc: "영구 적용" },
+        { id: "u_bag10", pearl: 200, name: "어망 10칸 확장", desc: "영구 적용" },
         /* 통발 칸은 늘리지 않는다. 대신 다 차면 자동으로 거두고, 가진 미끼가 있으면 그 미끼를 다시 넣는다 */
         { id: "u_trapauto", pearl: 300, name: "통발 자동 관리 (30일)", desc: "가득 차면 자동으로 수거하고 미끼를 다시 넣어요\n보유한 미끼가 있을 때 작동" },
       ],
@@ -26220,14 +26220,14 @@ Error generating stack: ` +
         card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
       ).concat(
         r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "기타" }, "extra-h"),
-        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
+        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : p.id === "u_bag10" ? Ot.bag : p.id === "u_trapauto" ? Ot.trap : PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
       list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
-          p.won ? thumb(PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? Ot.coin : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
+          p.won ? thumb(PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
           body(fillCoin(p.name, p), p.desc, p.tag),
           p.won ? buy(won(p.won), `${p.name} ${won(p.won)}에 사기`) : buy("▶ 광고 보기", p.name, adSoon),
         ], !!p.won),

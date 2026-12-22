@@ -14935,6 +14935,10 @@ Error generating stack: ` +
   /* 진주상점(유료 결제) 켜기/끄기 (2026-12-22): 스토브 무료 출시라 끔 → 하단 메뉴 5칸, 코디 진주템 토글·진주 의상 조각 카드 숨김.
      진주상점 코드는 그대로 두었다. 다시 열려면 true 로 */
   var PEARL_ON = false;
+  /* 진주상점 미리보기 (2026-12-22): 하단 메뉴에는 '진주상점' 칸을 보여 주되, 일반 유저는 눌러도 '준비 중' 안내만.
+     마스터 계정만 들어가서 볼 수 있다(구매 버튼은 전부 '정식 오픈 후' 안내). 정식 오픈은 PEARL_ON = true */
+  var PEARL_NAV = true,
+    pearlOpen = () => PEARL_ON || isAdmin();
   /* 스토브 무료 출시 (2026-12-22): 우편함 없음(MAIL_ON), 이벤트 마을(산타·새해) 없음(EVENTS_ON).
      주간 랭킹 보상(왕관 프레임·특수 미끼)은 우편 대신 정산 때 바로 지급한다. 다시 켜려면 true 로 */
   var MAIL_ON = false,
@@ -25846,7 +25850,7 @@ Error generating stack: ` +
             "game-nav grid bg-[#0d2a50] pb-safe text-white",
           /* 6칸 (진주상점 추가). grid-cols-6 은 컴파일된 css 에 없어서 인라인으로 */
           style: {
-            gridTemplateColumns: `repeat(${PEARL_ON ? 6 : 5}, minmax(0, 1fr))`,
+            gridTemplateColumns: `repeat(${PEARL_ON || PEARL_NAV ? 6 : 5}, minmax(0, 1fr))`,
             ...(window.navigator.standalone ||
             window.matchMedia?.("(display-mode: standalone)").matches
               ? { paddingBottom: "max(6px, calc(env(safe-area-inset-bottom) - 12px))" } /* 화면 끝까지 채우니 홈 막대(34px)와 안 겹치게 */
@@ -25859,13 +25863,19 @@ Error generating stack: ` +
             ["spot", "낚시터", Ot.spot],
             ["shop", "상점", Ot.shop],
             ["pearl", "진주상점", Ot.pearl],
-          ].filter(([v]) => PEARL_ON || v !== "pearl").map(([v, M, O]) =>
+          ].filter(([v]) => PEARL_ON || PEARL_NAV || v !== "pearl").map(([v, M, O]) =>
             r.jsxs(
               "button",
               {
                 "aria-label": M,
                 "aria-pressed": l === v,
                 onClick: () => {
+                  /* 진주상점 준비 중: 마스터만 들어감 */
+                  if (v === "pearl" && !pearlOpen()) {
+                    Snd("tap");
+                    Se("진주상점은 준비 중이에요");
+                    return;
+                  }
                   let X = l === v ? null : v;
                   if ((s(X), X === "dex"))
                     Dt(
@@ -25886,6 +25896,12 @@ Error generating stack: ` +
                         style: { width: 28, height: 28 } /* 아이콘 26→28px (2026-12-22) */,
                       }),
                       r.jsx(ld, { count: Ig[v] ?? 0 }),
+                      v === "pearl" &&
+                        !PEARL_ON &&
+                        r.jsx("span", {
+                          style: { position: "absolute", top: -6, right: -16, padding: "1px 4px", borderRadius: 6, background: "#64748b", color: "#fff", fontSize: 9, fontWeight: 900, lineHeight: 1.2, whiteSpace: "nowrap" },
+                          children: "준비중",
+                        }),
                     ],
                   }),
                   r.jsx("span", {
@@ -25937,7 +25953,7 @@ Error generating stack: ` +
               l === "frame" && r.jsx(FrameModal, { s: e, update: Dt, say: Se }),
               l === "shop" &&
                 r.jsx(L3, { s: e, update: Dt, say: Se, tab: o, setTab: c }),
-              PEARL_ON && l === "pearl" && r.jsx(PearlShop, { s: e, say: Se }),
+              pearlOpen() && l === "pearl" && r.jsx(PearlShop, { s: e, say: Se }),
               l === "bag" && r.jsx(G3, { s: e, update: Dt, say: Se, bagCap: ws, sellAll: () => cb(!0), sellOne: sellOne, quote: (() => { let v = sellMult(); return Math.round(e.bag.reduce((X, B) => X + B.price * v(B), 0)); })() }),
               MAIL_ON && l === "mail" && r.jsx(MailModal, { s: e, update: Dt, say: Se }),
               l === "quest" && r.jsx(X3, { s: e, update: Dt, say: Se }),
@@ -29770,7 +29786,7 @@ Error generating stack: ` +
           ),
         }),
         /* 탭 안 토글: 코디 = 코인템 / 진주템, 효과 = 낚시 / 배경, 날개/슈트 = 날개 / 슈트 */
-        ((n === "coordi" && PEARL_ON) || n === "fx_fish" || n === "fx_bg" || n === "piece") &&
+        ((n === "coordi" && pearlOpen()) || n === "fx_fish" || n === "fx_bg" || n === "piece") &&
           r.jsx("div", {
             style: { display: "flex", gap: 4, marginBottom: 8, background: "#f3e6cc", borderRadius: 999, padding: 3 },
             children: (n === "coordi"
@@ -30123,10 +30139,10 @@ Error generating stack: ` +
           }),
         /* 코디 → 진주템: 진주 전용 꾸미기 (그림·결제 준비 전) */
         n === "coordi" &&
-          PEARL_ON && coordiKind === "pearl" &&
+          pearlOpen() && coordiKind === "pearl" &&
           r.jsx(PearlLookList, { say: a }),
         n === "coordi" &&
-          (!PEARL_ON || coordiKind === "coin") &&
+          (!pearlOpen() || coordiKind === "coin") &&
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [
@@ -30328,8 +30344,8 @@ Error generating stack: ` +
           r.jsxs("div", {
             className: "flex flex-col gap-2",
             children: [
-              /* 진주로 의상 조각 사기 (결제 연결 전) — PEARL_ON 일 때만 */
-              PEARL_ON && r.jsxs("div", {
+              /* 진주로 의상 조각 사기 (결제 연결 전) — PEARL_ON 또는 마스터 미리보기 */
+              pearlOpen() && r.jsxs("div", {
                 className: "ds-card",
                 style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
                 children: [

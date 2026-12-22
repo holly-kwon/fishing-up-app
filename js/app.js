@@ -26241,11 +26241,11 @@ Error generating stack: ` +
         PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : p.id === "u_bag10" ? Ot.bag : p.id === "u_trapauto" ? Ot.trap : PEARL_ICON, 44, 0.8) /* 조각·어망·통발 그림 80% (2026-12-22) */, body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
-      list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp?v=2` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
+      list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp?v=3` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
-          p.won ? thumb(p.id === "noads" ? "assets/design/icon_noads.webp" : PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
+          p.won ? (p.id === "noads" ? thumb("assets/design/icon_noads.webp", 44, 0.8) : thumb(PEARL_ICON)) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
           body(fillCoin(p.name, p), p.desc, p.tag),
           p.won ? buy(won(p.won), `${p.name} ${won(p.won)}에 사기`) : buy("▶ 광고 보기", p.name, adSoon),
         ], !!p.won),

@@ -2384,6 +2384,20 @@ html.embed body > [data-generated-space-root] .h-dvh {
   height: 100%;
 }
 
+/* 화면 높이 단위 --vh (2026-12-22): 1dvh 와 같지만, 스토브(html zoom 이 1보다 큼)에서는 index.html 이
+   "실제 화면 높이 ÷ zoom ÷ 100" px 로 바꿔 넣는다. dvh 를 그대로 쓰면 zoom 만큼 커져서 창이 화면 위로 뚫고 나갔다.
+   창(H3) 최대 높이 공통 한도 = --win-max-h (화면 높이의 82%). 화면 높이 기준 크기는 dvh 대신 var(--vh) 로 쓴다 */
+:root {
+  --vh: 1dvh;
+  --win-max-h: calc(var(--vh) * 82);
+}
+@supports not (height: 1dvh) {
+  :root { --vh: 1vh; }
+}
+.max-h-\[82dvh\] {
+  max-height: var(--win-max-h);
+}
+
 /* ===== 새로 쓴 Tailwind 클래스 보충 =====
    위쪽 Tailwind는 미리 컴파일된 결과라, 원본에 없던 클래스는 여기에 직접 추가한다. */
 .bg-sky-50 { background-color: #f0f9ff; }
@@ -2528,6 +2542,5 @@ html.embed body > [data-generated-space-root] .h-dvh {
 
 /* dvh 를 모르는 구형 크롬(갤럭시 S8 등): 창 최대 높이가 통째로 무시돼 가방·창 안 스크롤이 안 먹던 것 → vh 로 대신 */
 @supports not (height: 1dvh) {
-  .max-h-\[82dvh\] { max-height: 82vh; }
   .h-dvh { height: 100vh; }
 }

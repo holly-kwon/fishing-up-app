@@ -24033,7 +24033,7 @@ Error generating stack: ` +
                 style: {
                   zIndex: 7,
                   left: "76%",
-                  top: "max(42dvh, calc(77% - 168px))",
+                  top: "max(calc(var(--vh) * 42), calc(77% - 168px))",
                   width: 174,
                   transform: "translateX(-50%)",
                 },
@@ -26165,7 +26165,7 @@ Error generating stack: ` +
       [],
     );
     return r.jsxs("div", {
-      style: { minHeight: "calc(82dvh - 86px)" },
+      style: { minHeight: "calc(var(--win-max-h) - 86px)" },
       children: [
         mythToast &&
           r.jsx("div", {
@@ -28127,7 +28127,7 @@ Error generating stack: ` +
       [picked, setPicked] = H.useState(null),
       pickedClaimed = picked ? got.includes(picked.id) : !1;
     return r.jsxs("div", {
-      style: { minHeight: "46dvh", display: "flex", flexDirection: "column", gap: 8 },
+      style: { minHeight: "calc(var(--vh) * 46)", display: "flex", flexDirection: "column", gap: 8 },
       children: [
         r.jsxs("div", {
           className: "flex items-center justify-between text-[13px] font-black text-slate-600",
@@ -28188,7 +28188,7 @@ Error generating stack: ` +
               className: "relative w-full animate-[pop_.25s_ease-out] rounded-3xl bg-[#eef6fc] p-5 text-center shadow-2xl border-2 border-white",
               /* 긴 공지: 창 높이를 넘지 않게, 본문만 스크롤 (2026-12-21) */
               /* 최대 440px, 아이폰 상태바·홈바 영역은 피함 */
-              style: { maxWidth: 320, maxHeight: "min(440px, calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))", display: "flex", flexDirection: "column" },
+              style: { maxWidth: 320, maxHeight: "min(440px, calc(calc(var(--vh) * 100) - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))", display: "flex", flexDirection: "column" },
               children: [
                 r.jsx("button", {
                   type: "button",
@@ -28769,7 +28769,7 @@ Error generating stack: ` +
         className: "relative w-full animate-[pop_.3s_ease-out] rounded-[26px] text-center",
         style: {
           maxWidth: 310,
-          maxHeight: "calc(100dvh - 40px)",
+          maxHeight: "calc(calc(var(--vh) * 100) - 40px)",
           overflowY: "auto",
           padding: "18px 16px 14px",
           background: `linear-gradient(180deg, ${evConf().th.bg1} 0%, ${evConf().th.bg2} 100%)`,
@@ -29520,7 +29520,7 @@ Error generating stack: ` +
     let C = d ? Ta(d.id, t.char, d.hat) : void 0,
       A = d ? Mg(d.id) : void 0;
     return r.jsxs("div", {
-      style: { minHeight: "calc(82dvh - 86px)" },
+      style: { minHeight: "calc(var(--win-max-h) - 86px)" },
       children: [
         r.jsxs("div", {
           className: "mb-2 flex flex-wrap items-center gap-1.5",
@@ -30254,7 +30254,7 @@ Error generating stack: ` +
     }, [sellMsg]);
     /* 비워도 창 높이 유지 — 창이 바닥으로 쪼그라들어 말풍선이 잘리지 않게 */
     return r.jsxs("div", {
-      style: { minHeight: "46dvh", display: "flex", flexDirection: "column" },
+      style: { minHeight: "calc(var(--vh) * 46)", display: "flex", flexDirection: "column" },
       children: [
         r.jsxs("div", {
           className: "relative mb-2 flex items-center justify-between",
@@ -31108,7 +31108,7 @@ Error generating stack: ` +
         left: 10,
         width: viewMode === 0 ? "auto" : "calc(100% - 20px)" /* 펼치면 가로 전체 */,
         top: 66,
-        maxHeight: viewMode === 2 ? "34dvh" : "none",
+        maxHeight: viewMode === 2 ? "calc(var(--vh) * 34)" : "none",
         zIndex: 18,
         borderRadius: 12,
         ...na,

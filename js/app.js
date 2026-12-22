@@ -25859,7 +25859,7 @@ Error generating stack: ` +
             gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
             ...(window.navigator.standalone ||
             window.matchMedia?.("(display-mode: standalone)").matches
-              ? { paddingBottom: 10 }
+              ? { paddingBottom: 6 }
               : {}),
           },
           children: [
@@ -25882,9 +25882,9 @@ Error generating stack: ` +
                       (B) => ((B.dexSeen = B.dex.length + B.junkDex.length), B),
                     );
                 },
-                /* 하단 메뉴 (2026-12-22): 아이콘 28px, 글씨 12px, 위 9 · 아래 7px (아이콘이 위에 붙어 보여서 위 여백을 늘림) */
+                /* 하단 메뉴 (2026-12-22): 아이콘 28px, 글씨 12px, 위 12 · 아래 4px (아이콘이 위에 붙어 보여서 아래로 내림) */
                 className: "relative flex flex-col items-center",
-                style: { gap: 2, paddingTop: 9, paddingBottom: 7, ...(l === v ? { background: "#1f7fc4" } : {}) },
+                style: { gap: 2, paddingTop: 12, paddingBottom: 4, ...(l === v ? { background: "#1f7fc4" } : {}) },
                 children: [
                   r.jsxs("span", {
                     className: "relative",

@@ -21307,12 +21307,13 @@ Error generating stack: ` +
     tall: i,
     label: l,
     children: s,
+    bg: bg /* 바탕색 바꾸기 (진주템은 핑크) */,
   }) {
     let o = we[t],
       c = n ? (i ? a / 1.18 : a * 0.98) : a * 1.08;
     return r.jsx("div", {
       className: `relative shrink-0 rounded-xl bg-[#bfe3f5] ${n ? "overflow-hidden" : "overflow-visible"}`,
-      style: { width: e, height: a },
+      style: { width: e, height: a, ...(bg ? { background: bg } : {}) },
       "aria-label": l,
       children: r.jsx("div", {
         className: "absolute",
@@ -26271,6 +26272,8 @@ Error generating stack: ` +
       ],
     };
   /* 상점 코디 탭의 '진주템' 목록 (진주 전용 꾸미기, 그림·결제 준비 전) */
+  /* 진주템 썸네일 바탕: 프레임·펫 칸과 같은 핑크로 통일 */
+  var PEARL_THUMB_BG = "#fdf0f5";
   function PearlLookList({ say: say, s: sv, set: setSave, setEq: setEq }) {
     let nm = (p) => (p.nameJ && sv?.char === "jaeyong" ? p.nameJ : p.name);
     return r.jsx("div", {
@@ -26284,13 +26287,13 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 /* 날개·코디는 조각교환 날개 카드처럼 큰 착용 미리보기 (118x104) */
-                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: PEARL_THUMB_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
                 children: p.suit && sv
-                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
                   : p.coordi && sv
-                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0 } }) })
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0 } }) })
                   : p.wing && sv
-                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
                   : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : p.pet ? td[p.pet] : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {

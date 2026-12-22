@@ -23087,7 +23087,7 @@ Error generating stack: ` +
               style: {
                 zIndex: topMenu ? 25 : void 0,
                 ...(window.navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches
-                  ? { paddingTop: "calc(env(safe-area-inset-top) + 4px)" }
+                  ? { paddingTop: "calc(env(safe-area-inset-top) + 34px)" } /* 아이폰은 상태바 아래로 흐림 효과를 깔아서, 그 영역(약 30px)을 피해 내린다 (2026-12-22) */
                   : {}),
               },
               children: [

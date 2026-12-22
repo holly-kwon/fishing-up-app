@@ -16934,6 +16934,12 @@ Error generating stack: ` +
     ],
     Jf = (t) => us.find((e) => e.id === t),
     Hn = {
+      /* 인어 슈트 (2026-12-22, 진주템): 꼬리지느러미가 발 아래로 내려가서 그림 칸이 아래로 더 길다(1240px, SUIT_TALL) — 머리 크기를 기본 캐릭터와 맞춤 */
+      suit_mermaid: {
+        jaeyong: "assets/suit/mermaid_jaeyong.webp",
+        hayoung: "assets/suit/mermaid_hayoung.webp",
+        yeri: "assets/suit/mermaid_yeri.webp",
+      },
       suit_shark: {
         jaeyong: "assets/suit/shark_jaeyong.webp?v=153",
         hayoung: "assets/suit/shark_hayoung.webp?v=153",
@@ -17820,6 +17826,8 @@ Error generating stack: ` +
       ],
     });
   }
+  /* 발 아래로 넘치는 슈트 그림(인어 꼬리): 기본 칸(1062px) 아래로 더 그린 만큼(%) — (1240-1062)/900 */
+  var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0);
   var Ea = "pointer-events-none absolute max-w-none select-none",
     wg = `${Ea} inset-0 h-full w-full`;
 
@@ -18071,13 +18079,13 @@ Error generating stack: ` +
           style: i
             ? {
                 left: i.pad ? `${-i.pad.left * 100}%` : 0,
-                bottom: 0,
+                bottom: suitTall(i.img) ? `${-suitTall(i.img)}%` : 0,
                 width: i.pad
                   ? `${(1 + i.pad.left + i.pad.right) * 100}%`
                   : "100%",
                 maxWidth: "none",
                 maxHeight: "none",
-                height: i.hat ? "118%" : "100%",
+                height: i.hat ? `${118 + suitTall(i.img)}%` : "100%",
                 filter: "drop-shadow(0 5px 5px rgba(0,40,80,0.35))",
               }
             : {
@@ -26197,7 +26205,7 @@ Error generating stack: ` +
         { id: "l_frame", pearl: 300, name: "진주 프레임", kind: "프레임" },
         { id: "l_coordi", pearl: 800, name: "진주 공주 코디", nameJ: "진주 왕자 코디" /* 아빠 캐릭터 */, kind: "코디", coordi: "pearl" },
         { id: "l_wing", pearl: 1000, name: "진주 날개", kind: "날개", wing: "wing_pearl" },
-        { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트" },
+        { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트", suit: "suit_mermaid" },
         { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫" },
       ],
       /* 코인교환: 진주 → 코인. 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 (미끼 묶음 상품은 겹쳐서 뺌) */
@@ -26238,8 +26246,10 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 /* 날개·코디는 조각교환 날개 카드처럼 큰 착용 미리보기 (118x104) */
-                style: (p.wing || p.coordi) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-                children: p.coordi && sv
+                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                children: p.suit && sv
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
+                  : p.coordi && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0 } }) })
                   : p.wing && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
@@ -26273,6 +26283,20 @@ Error generating stack: ` +
                           return q;
                         });
                         say(`${nm(p)} ${on ? "벗기 완료" : "착용 완료!"}`);
+                      },
+                      style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
+                      children: on ? "착용 중 · 벗기" : "착용",
+                    });
+                  })()
+                : p.suit && sv && isAdmin()
+                ? (() => {
+                    let on = sv.suitEquip?.[sv.char] === p.suit;
+                    return r.jsx(Qt, {
+                      tone: on ? "dark" : "blue",
+                      ariaLabel: `${p.name} ${on ? "벗기" : "착용"}`,
+                      onClick: () => {
+                        setSave((q) => ((q.suitEquip[q.char] = on ? null : p.suit), q));
+                        say(`${p.name} ${on ? "벗기 완료" : "착용 완료!"}`);
                       },
                       style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
                       children: on ? "착용 중 · 벗기" : "착용",

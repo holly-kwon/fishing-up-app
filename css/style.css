@@ -2555,3 +2555,17 @@ html.app-standalone body > [data-generated-space-root] {
 @supports not (height: 1dvh) {
   .h-dvh { height: 100vh; }
 }
+
+/* 진주 날개 (2026-12-22): 뒤 빛 번짐 · 깃털 빛줄기 · 반짝이 */
+@keyframes pearlGlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.03); }
+}
+@keyframes pearlSheen {
+  0% { background-position: 100% 0; }
+  65%, 100% { background-position: 0% 0; }
+}
+@keyframes pearlTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}

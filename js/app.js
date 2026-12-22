@@ -17096,6 +17096,26 @@ Error generating stack: ` +
         heightPct: 68,
         aspect: 0.825553,
       },
+      /* 진주 날개 (2026-12-22): 진주템(유료) 예정 — 지금은 마스터만 보유·착용(교환 목록도 마스터만).
+         fancy: 뒤 빛 번짐 깜빡임 + 깃털 위 빛줄기 + 반짝이 · turn: 캐릭터가 왼쪽을 보는 방향에 맞춰 왼쪽(먼 쪽) 날개를 좁힘 */
+      {
+        id: "wing_pearl",
+        name: "진주 날개",
+        desc: "무지갯빛 깃털에 진주 브로치와 진주 줄 장식",
+        pieces: 0,
+        pearl: !0,
+        fancy: !0,
+        turn: 0.8,
+        body: "assets/wing/pearl.webp",
+        glow: "assets/wing/pearl_glow.webp",
+        particle: "assets/wing/particle_pearl.webp",
+        particleKind: "rise",
+        color: "#ffd6f2",
+        rootX: 0.088,
+        rootY: 0.666,
+        heightPct: 70,
+        aspect: 0.7575,
+      },
     ],
     Wf = (t) => fs.find((e) => e.id === t),
     /* 날개 뿌리: 목이 아니라 등 위쪽(목~허리 사이 1/3 지점)에 붙게. 목 높이에 두니 머리에 달린 것처럼 보였음 */
@@ -17537,6 +17557,7 @@ Error generating stack: ` +
       wing_phoenix: 3.1,
       wing_galaxy: 3.1,
       wing_deepsea: 3.1,
+      wing_pearl: 3.1,
     },
     vr = {
       wing_angel: "#ffd97a",
@@ -17549,6 +17570,7 @@ Error generating stack: ` +
       wing_phoenix: "#ff8c28",
       wing_galaxy: "#9678ff",
       wing_deepsea: "#3ce6dc",
+      wing_pearl: "#ffd6f2",
       h_halo: "#fbbf24",
       h_horns: "#ef4444",
       a_sun: "#f59e0b",
@@ -17641,6 +17663,15 @@ Error generating stack: ` +
       body_mummy: { holeCx: 0.461, holeCy: 0.349, baseW: 57, baseH: 92 },
       body_shark: { holeCx: 0.413, holeCy: 0.422, baseW: 55, baseH: 97 },
     },
+    PEARL_TWINKLE = [
+      { dx: -44, dy: -22, size: 9, dur: 1.9, delay: 0 },
+      { dx: -34, dy: -2, size: 6, dur: 2.3, delay: -0.7 },
+      { dx: -26, dy: 12, size: 7, dur: 2.1, delay: -1.4 },
+      { dx: 28, dy: -16, size: 8, dur: 2.0, delay: -0.4 },
+      { dx: 38, dy: 2, size: 6, dur: 2.4, delay: -1.1 },
+      { dx: 46, dy: -30, size: 7, dur: 1.8, delay: -1.7 },
+      { dx: 22, dy: 16, size: 5, dur: 2.2, delay: -0.9 },
+    ],
     Wv = Array.from({ length: 12 }, (t, e) => ({
       dx: [-76, -52, -44, 48, 62, 86, -64, -46, 54, 74, -88, 96][e],
       size: 8 + (e % 3) * 2.5,
@@ -17661,11 +17692,13 @@ Error generating stack: ` +
       "aria-hidden": !0,
       className: "pointer-events-none absolute",
       style: {
-        left: `${n.x}%`,
+        left: `${n.x + (t.turn ? 1.5 : 0)}%`,
         top: `${n.y}%`,
         height: `${t.heightPct * n.scale}%`,
         aspectRatio: `${t.aspect}`,
         transformOrigin: "0 0",
+        /* turn: 먼 쪽(왼쪽) 날개는 좁고 살짝 어둡게 → 몸이 왼쪽을 보는 것처럼 */
+        ...(t.turn && a === "left" ? { transform: `scaleX(${t.turn})`, filter: "brightness(.9)" } : {}),
       },
       children: Y.jsx("div", {
         className:
@@ -17684,6 +17717,14 @@ Error generating stack: ` +
             transformOrigin: `${t.rootX * 100}% ${t.rootY * 100}%`,
           },
           children: [
+            t.fancy &&
+              Y.jsx("img", {
+                src: t.glow,
+                alt: "",
+                draggable: !1,
+                className: "select-none",
+                style: { ...i, inset: "-3%", width: "106%", height: "106%", animation: "pearlGlow 2.4s ease-in-out infinite" },
+              }),
             Y.jsx("img", {
               src: t.body,
               alt: "",
@@ -17691,9 +17732,24 @@ Error generating stack: ` +
               className: "select-none",
               style: {
                 ...i,
-                filter: `drop-shadow(0 0 8px ${t.color})`,
+                filter: t.fancy ? "drop-shadow(0 0 3px rgba(255,236,250,.9)) saturate(1.15)" : `drop-shadow(0 0 8px ${t.color})`,
               },
             }),
+            /* 깃털 위를 지나가는 빛줄기 (날개 모양으로 잘라 냄) */
+            t.fancy &&
+              Y.jsx("div", {
+                style: {
+                  ...i,
+                  WebkitMaskImage: `url(${t.body})`,
+                  maskImage: `url(${t.body})`,
+                  WebkitMaskSize: "100% 100%",
+                  maskSize: "100% 100%",
+                  background: "linear-gradient(115deg, transparent 36%, rgba(255,255,255,.7) 47%, rgba(255,214,246,.55) 52%, transparent 63%)",
+                  backgroundSize: "300% 100%",
+                  mixBlendMode: "screen",
+                  animation: "pearlSheen 3.2s ease-in-out infinite",
+                },
+              }),
           ],
         }),
       }),
@@ -17707,6 +17763,29 @@ Error generating stack: ` +
       children: [
         Y.jsx(xg, { wing: t, char: e, side: "left" }),
         Y.jsx(xg, { wing: t, char: e, side: "right" }),
+        /* 진주 날개: 날개 둘레 반짝이 (얼굴 영역은 피해서 좌우 바깥쪽만) */
+        t.fancy &&
+          PEARL_TWINKLE.map((n, i) =>
+            Y.jsx(
+              "img",
+              {
+                src: "assets/wing/particle_spark.webp",
+                alt: "",
+                draggable: !1,
+                className: "absolute select-none",
+                style: {
+                  left: `${a.x + n.dx}%`,
+                  top: `${a.y + n.dy}%`,
+                  width: `${n.size}%`,
+                  maxWidth: "none",
+                  opacity: 0,
+                  animation: `pearlTwinkle ${n.dur}s ease-in-out ${n.delay}s infinite`,
+                  filter: "drop-shadow(0 0 5px #fff3fb)",
+                },
+              },
+              "tw" + i,
+            ),
+          ),
         Wv.map((n, i) =>
           Y.jsx(
             "img",
@@ -30376,7 +30455,7 @@ Error generating stack: ` +
                 className: "text-[12px] font-bold text-slate-500",
                 children: ["보유 의상 조각 ", t.pieces, "개 · 일일 퀘스트 완료·보스 처치로 획득"],
               }),
-              wsKind === "wing" && fs.map((y) => {
+              wsKind === "wing" && fs.filter((y) => !y.pearl || isAdmin()) /* 진주 날개는 마스터만 */.map((y) => {
                 let soon = !1,
                   z = !soon && u(y.id),
                   G = !soon && s.wing === y.id;

@@ -17112,7 +17112,7 @@ Error generating stack: ` +
         particleKind: "rise",
         color: "#ffd6f2",
         rootX: 0.088,
-        rootY: 0.666,
+        rootY: 0.61 /* 0.666 → 0.61: 날개를 캐릭터 키 약 4.5% 아래로 */,
         heightPct: 80 /* 70 → 80 크게 */,
         aspect: 0.7575,
       },

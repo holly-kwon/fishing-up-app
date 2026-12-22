@@ -23104,7 +23104,7 @@ Error generating stack: ` +
                     /* 햄버거 펼침 메뉴가 아래 아이콘 줄 위로 오게 */
                     position: "relative",
                     zIndex: topMenu ? 30 : void 0,
-                    background: "rgba(13,42,80,.82)" /* 상단 바 남색 바탕, 살짝 투명 (2026-12-22) */,
+                    background: "#0d2a50" /* 상단 바 남색 바탕, 불투명 (2026-12-22: 82% 투명이면 뒤 배경 구름이 비쳐서 UI 위에 뿌연 얼룩처럼 보였음) */,
                     border: "1px solid rgba(255,255,255,.14)",
                   },
                   children: [

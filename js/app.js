@@ -15051,9 +15051,9 @@ Error generating stack: ` +
    * 데이터 1 — 캐릭터(재용·하영·예리), 등급, 낚시터, 물고기·잡동사니, 펫, 보스 상수
    * ============================================================ */
   var zt = [
-      { key: "jaeyong", name: "재용", role: "아빠", heightPct: 47 },
-      { key: "hayoung", name: "하영", role: "엄마", heightPct: 43 },
-      { key: "yeri", name: "예리", role: "딸", heightPct: 33 },
+      { key: "jaeyong", name: "아빠", role: "아빠", heightPct: 47 },
+      { key: "hayoung", name: "엄마", role: "엄마", heightPct: 43 },
+      { key: "yeri", name: "딸", role: "딸", heightPct: 33 },
     ],
     Xf = ["일반", "고급", "레어", "에픽", "전설", "신화"],
     ss = {
@@ -15074,22 +15074,22 @@ Error generating stack: ` +
       },
       {
         id: 2,
-        name: "재용마을",
+        name: "냇가마을",
         desc: "맑은 여울물",
         minLv: 5,
         emoji: "\uD83C\uDF0A",
       },
       {
         id: 3,
-        name: "하영마을",
-        desc: "신비로운 밤바다",
+        name: "달빛마을",
+        desc: "달빛 닿는 바다 밑",
         minLv: 10,
         emoji: "\uD83C\uDF19",
       },
       {
         id: 4,
-        name: "예리마을",
-        desc: "전설의 바다",
+        name: "심해마을",
+        desc: "전설이 잠든 깊은 바다",
         minLv: 15,
         emoji: "\uD83E\uDEB8",
       },
@@ -15210,7 +15210,7 @@ Error generating stack: ` +
       [
         "j16",
         2,
-        "최재용",
+        "개천용",
         "신화",
         150,
         300,
@@ -15251,7 +15251,7 @@ Error generating stack: ` +
       [
         "h16",
         3,
-        "하용이",
+        "달려용",
         "신화",
         80,
         160,
@@ -15292,7 +15292,7 @@ Error generating stack: ` +
       [
         "f19",
         4,
-        "최예리",
+        "심청어",
         "신화",
         155,
         175,
@@ -15695,7 +15695,7 @@ Error generating stack: ` +
       "찌가 하나 그려져 있고 한 줄. 『오늘은 한 마리도 못 잡았어요』",
       "반촌만 남은 지도. 초보마을 근처에 동그라미가 하나 있다.",
       "『네가 이 병을 줍는다면, 저 바다 끝까지 와 줘』 - 서명 없음",
-      "누렇게 번진 이정표. 『예리마을 가는 길: 이쪽이 아닐지도』",
+      "누렇게 번진 이정표. 『심해마을 가는 길: 이쪽이 아닐지도』",
       "아주 작은 글씨. 『아빠랑 엄마랑 같이 낚시한 날이 제일 좋았어』",
     ],
     D = (t, e, a, n, i, l, s = !1) => ({
@@ -16274,7 +16274,7 @@ Error generating stack: ` +
         { id: "장비 장인", cond: "낚싯대 Lv.15 이상 강화", ok: adm || t.rod >= 15, prog: [Math.min(t.rod, 15), 15], gauge: 0.8, label: "초록 칸 +0.8" },
         { id: "잡동사니 수집가", cond: "잡동사니 도감 전부 모으기", ok: adm || (t.junkDex?.length ?? 0) >= Dn.length, prog: [t.junkDex?.length ?? 0, Dn.length], exp: 0.06, label: "경험치 +6%" },
         { id: "베테랑 낚시꾼", cond: "레벨 18 달성", ok: adm || t.lv >= 18, prog: [Math.min(t.lv, 18), 18], sell: 0.02, label: "판매가 +2%" },
-        { id: "가족 낚시단", cond: "재용·하영·예리 모두 100마리 이상", ok: adm || famMin >= 100, prog: [famSum, 300], exp: 0.07, label: "경험치 +7%" },
+        { id: "가족 낚시단", cond: "아빠·엄마·딸 모두 100마리 이상", ok: adm || famMin >= 100, prog: [famSum, 300], exp: 0.07, label: "경험치 +7%" },
         { id: "피버 마스터", cond: "30콤보 이상 달성", ok: adm || t.bestCombo >= 30, prog: [Math.min(t.bestCombo ?? 0, 30), 30], rare: 0.02, label: "대어 확률 +2%" },
         { id: "펫 애호가", cond: "펫 3마리 모두 데려오기", ok: adm || (t.pets?.length ?? 0) >= 3, prog: [Math.min(t.pets?.length ?? 0, 3), 3], rare: 0.02, label: "대어 확률 +2%" },
         { id: "물고기 박사", cond: "도감 120종 이상 달성", ok: adm || t.dex.length >= 120, prog: [Math.min(t.dex.length, 120), 120], rare: 0.03, label: "대어 확률 +3%" },
@@ -16428,9 +16428,9 @@ Error generating stack: ` +
     BAIT = {
       0: { name: "새싹 미끼", price: 500, c: { ol: "#6b5a46", fill: "#ffffff", hi: "#ffffff", seg: "#c9bba8" } },
       1: { name: "초보 미끼", price: 1000, c: { ol: "#5a1430", fill: "#ff7aa8", hi: "#ffc4d8", seg: "#c2386b" } },
-      2: { name: "재용 미끼", price: 2500, c: { ol: "#14451c", fill: "#6fd36a", hi: "#c9f5c1", seg: "#2f9a3a" } },
-      3: { name: "하영 미끼", price: 5000, c: { ol: "#2a0845", fill: "#c28cff", hi: "#ecdcff", seg: "#7d3fd0" } },
-      4: { name: "예리 미끼", price: 7000, c: { ol: "#5a3a00", fill: "#ffd23f", hi: "#fff1b0", seg: "#d19a00" } },
+      2: { name: "냇가 미끼", price: 2500, c: { ol: "#14451c", fill: "#6fd36a", hi: "#c9f5c1", seg: "#2f9a3a" } },
+      3: { name: "달빛 미끼", price: 5000, c: { ol: "#2a0845", fill: "#c28cff", hi: "#ecdcff", seg: "#7d3fd0" } },
+      4: { name: "심해 미끼", price: 7000, c: { ol: "#5a3a00", fill: "#ffd23f", hi: "#fff1b0", seg: "#d19a00" } },
       /* 이벤트 마을 번호 (2026-12-21): 낚시 마을은 1~89, 이벤트는 91(산타)·92(새해)… */
       91: { name: "산타 미끼", price: 1000, c: { ol: "#2b1418", fill: "#ffffff", hi: "#ffffff", seg: "#e8445c" } },
       92: { name: "새해 미끼", price: 1000, c: { ol: "#2b1418", fill: "#ffffff", hi: "#ffffff", seg: "#e8445c" } },
@@ -19320,7 +19320,7 @@ Error generating stack: ` +
       "3-1": "오늘은 삼일절! 태극기가 펄럭이는 날이야~",
       "3-14": "오늘은 화이트데이! 사탕처럼 달콤해~",
       "4-5": "오늘은 식목일! 나무 한 그루 심어 볼까~",
-      "5-5": "오늘은 어린이날! 예리도 신나겠다~",
+      "5-5": "오늘은 어린이날! 딸도 신나겠다~",
       "5-8": "오늘은 어버이날! 고마운 마음 전해 보자~",
       "5-15": "오늘은 스승의날! 가르쳐 주셔서 고마워요~",
       "8-15": "오늘은 광복절! 태극기 다는 날이야~",
@@ -19536,7 +19536,7 @@ Error generating stack: ` +
         id: "captain",
         name: "캡틴",
         title: "선장",
-        desc: "흰 선장 제복 + 금장 견장 (하영·예리: 흰 주름치마, 재용: 베이지 바지) + 검정 구두",
+        desc: "흰 선장 제복 + 금장 견장 (엄마·딸: 흰 주름치마, 아빠: 베이지 바지) + 검정 구두",
         hatName: "선장 모자",
         items: ["h_captain", "t_captain", "b_cotton"],
         price: 53000,
@@ -19556,8 +19556,8 @@ Error generating stack: ` +
         id: "marine",
         name: "마린",
         title: "마린",
-        desc: "세일러복 + 네이비 주름치마 (재용: 네이비 반바지) + 로퍼",
-        hatName: "세일러 모자 (하영: 닻 리본 머리띠)",
+        desc: "세일러복 + 네이비 주름치마 (아빠: 네이비 반바지) + 로퍼",
+        hatName: "세일러 모자 (엄마: 닻 리본 머리띠)",
         items: ["h_bunny", "t_sailor", "b_skirt"],
         price: 38000,
         ready: !0,
@@ -19575,7 +19575,7 @@ Error generating stack: ` +
         id: "resort",
         name: "휴양지",
         title: "휴양객",
-        desc: "코랄 하와이안 셔츠 + 카키 반바지 (하영: 크림 스커트, 예리: 프릴 블라우스 + 민트 스커트) + 샌들",
+        desc: "코랄 하와이안 셔츠 + 카키 반바지 (엄마: 크림 스커트, 딸: 프릴 블라우스 + 민트 스커트) + 샌들",
         items: ["h_straw", "t_aloha", "b_khaki"],
         price: 10000,
         ready: !0,
@@ -19585,7 +19585,7 @@ Error generating stack: ` +
         name: "스트릿",
         title: "스트릿",
         desc: "블랙 라이더 + 화이트 티 + 그레이 조거팬츠 + 운동화",
-        hatName: "블랙 반다나 (재용: 블랙 캡)",
+        hatName: "블랙 반다나 (아빠: 블랙 캡)",
         items: ["t_leather", "b_jogger"],
         price: 33000,
         ready: !0,
@@ -19594,7 +19594,7 @@ Error generating stack: ` +
         id: "campus",
         name: "캠퍼스",
         title: "캠퍼스",
-        desc: "크림 카디건 + 체크 스커트 (재용: 체크 바지) + 로퍼",
+        desc: "크림 카디건 + 체크 스커트 (아빠: 체크 바지) + 로퍼",
         hatName: "와인 베레모",
         items: ["h_beret", "t_sweat", "b_check"],
         price: 30000,
@@ -19613,7 +19613,7 @@ Error generating stack: ` +
         id: "spring",
         name: "봄나들이",
         title: "봄나들이",
-        desc: "고양이 맨투맨 + 테니스 스커트 (재용: 화이트 반바지) + 운동화",
+        desc: "고양이 맨투맨 + 테니스 스커트 (아빠: 화이트 반바지) + 운동화",
         hatName: "데이지 밀짚모자",
         items: ["h_flower", "t_kitty", "b_tennis"],
         price: 42000,
@@ -19623,7 +19623,7 @@ Error generating stack: ` +
         id: "wizard",
         name: "마법사",
         title: "마법사",
-        desc: "남보라·금색 마법사 의상 (하영: 망토 + 치마, 재용: 망토 재킷 + 바지, 예리: 원피스) + 검정 부츠",
+        desc: "남보라·금색 마법사 의상 (엄마: 망토 + 치마, 아빠: 망토 재킷 + 바지, 딸: 원피스) + 검정 부츠",
         hatName: "별빛 마법모자",
         items: ["h_wizard"],
         price: 60000,
@@ -19633,7 +19633,7 @@ Error generating stack: ` +
         id: "king",
         name: "낚시왕",
         title: "전설의 낚시왕",
-        desc: "남색·금색 왕실 제복 (하영·예리: 원피스·치마, 재용: 재킷 + 바지) + 망토 + 남색 부츠",
+        desc: "남색·금색 왕실 제복 (엄마·딸: 원피스·치마, 아빠: 재킷 + 바지) + 망토 + 남색 부츠",
         hatName: "황금 왕관",
         items: ["h_crown", "t_gold", "b_gold"],
         price: 60000,
@@ -19652,7 +19652,7 @@ Error generating stack: ` +
         id: "vacation",
         name: "바캉스",
         title: "바캉스",
-        desc: "하늘색 하와이안 셔츠 + 화이트 티 + 데님 반바지 (재용: 베이지 반바지) + 샌들",
+        desc: "하늘색 하와이안 셔츠 + 화이트 티 + 데님 반바지 (아빠: 베이지 반바지) + 샌들",
         items: ["t_stripe", "b_denim"],
         price: 10000,
         ready: !0,
@@ -19661,7 +19661,7 @@ Error generating stack: ` +
         id: "angel",
         name: "천사",
         title: "천사",
-        desc: "흰색 로브형 원피스 + 금색 테두리 장식 (재용: 흰 튜닉 + 흰 바지) + 흰 샌들",
+        desc: "흰색 로브형 원피스 + 금색 테두리 장식 (아빠: 흰 튜닉 + 흰 바지) + 흰 샌들",
         hatName: "금빛 천사 링",
         items: ["h_halo"],
         price: 90000,
@@ -19671,7 +19671,7 @@ Error generating stack: ` +
         id: "devil",
         name: "악마",
         title: "악마",
-        desc: "검정·와인레드 의상 (하영·예리: 원피스, 재용: 재킷 + 바지) + 검정 부츠 + 작은 악마 꼬리",
+        desc: "검정·와인레드 의상 (엄마·딸: 원피스, 아빠: 재킷 + 바지) + 검정 부츠 + 작은 악마 꼬리",
         hatName: "작은 뿔 머리띠",
         items: ["h_horns"],
         price: 90000,
@@ -19954,7 +19954,7 @@ Error generating stack: ` +
                 "aria-label": "배경 바꾸기",
                 children: [
                   ["white", "흰색"],
-                  ["jaeyong", "재용마을 배경"],
+                  ["jaeyong", "냇가마을 배경"],
                 ].map(([d, b]) =>
                   x.jsx(
                     "button",
@@ -19990,7 +19990,7 @@ Error generating stack: ` +
                     children: [
                       x.jsx("img", {
                         src: I5,
-                        alt: "컨셉 이미지 — 하영 낚시 화면",
+                        alt: "컨셉 이미지 — 엄마 낚시 화면",
                         className: "w-[148px] rounded-2xl",
                         style: { boxShadow: "0 2px 10px rgba(10,30,60,.2)" },
                       }),
@@ -20097,7 +20097,7 @@ Error generating stack: ` +
                           children: [
                             x.jsx("img", {
                               src: Eg,
-                              alt: "하영 프로필",
+                              alt: "엄마 프로필",
                               className:
                                 "h-[38px] w-[38px] shrink-0 rounded-xl border-2 border-white object-cover object-top",
                             }),
@@ -20116,7 +20116,7 @@ Error generating stack: ` +
                                     x.jsx("span", {
                                       className:
                                         "text-[15px] font-bold text-white",
-                                      children: "하영",
+                                      children: "엄마",
                                     }),
                                   ],
                                 }),
@@ -20603,7 +20603,7 @@ Error generating stack: ` +
             }),
             x.jsxs(rn, {
               no: 8,
-              title: "캐릭터 — 컨셉 이미지 하영 그림체 기준",
+              title: "캐릭터 — 컨셉 이미지 엄마 그림체 기준",
               children: [
                 x.jsx("div", {
                   className: "rounded-3xl px-3 pt-4 pb-3",
@@ -20640,7 +20640,7 @@ Error generating stack: ` +
                 }),
                 x.jsx(Un, {
                   children:
-                    "재용·예리도 하영과 같은 그림체, 키 순서 재용 > 하영 > 예리",
+                    "아빠·딸도 엄마와 같은 그림체, 키 순서 아빠 > 엄마 > 딸",
                 }),
               ],
             }),
@@ -20794,7 +20794,7 @@ Error generating stack: ` +
                 "aria-label": "배경 바꾸기",
                 children: [
                   ["white", "흰색"],
-                  ["jaeyong", "재용마을 배경"],
+                  ["jaeyong", "냇가마을 배경"],
                 ].map(([n, i]) =>
                   F.jsx(
                     "button",
@@ -21871,7 +21871,7 @@ Error generating stack: ` +
                   let lines = [
                     "펫 입양하고 싶다…",
                     "플래티는 말도 한다던데?!",
-                    "하영마을 브금이 그렇게 좋대!",
+                    "달빛마을 브금이 그렇게 좋대!",
                     "일일 퀘스트 놓치지 마!",
                     "5콤보부터 피버 타임이 열린대!",
                     "핫타임 낚시터로 가볼까?",
@@ -22403,7 +22403,7 @@ Error generating stack: ` +
     let hotZone = getHotZone();
     /* 물고기 고르기: 먼저 등급을 뽑고(아래 표, %), 그 등급 안에서 물고기 w 비율로 고름.
        신화는 늘 조금씩 나오고, 낚시터마다 정해진 조건을 맞추면 훨씬 잘 나옴:
-       햇살 거북(c16) 특수 미끼 · 최재용(j16) 10콤보 · 하용이(h16) 5콤보 · 최예리(f19) 특수 미끼 + 5콤보 · 꿀떡이(s30) 특수 미끼 + 10콤보 · 고스트플래티(g30) 특수 미끼 + 15콤보 */
+       햇살 거북(c16) 특수 미끼 · 개천용(j16) 10콤보 · 달려용(h16) 5콤보 · 심청어(f19) 특수 미끼 + 5콤보 · 꿀떡이(s30) 특수 미끼 + 10콤보 · 고스트플래티(g30) 특수 미끼 + 15콤보 */
     const GRADE_ODDS = {
       /* 신화 살짝 하향: 기본 0.2 · 콤보 0.35 · 특수 2 · 조건+특수 4 (조건만은 아래에서 1.2) */
       base: [45, 22, 13, 6, 3, 0.2],
@@ -22587,7 +22587,7 @@ Error generating stack: ` +
       if (!v) return;
       if (v.id === "h16" && !K) {
         (Snd("escape"),
-          bs("놓쳤어요!", "miss", "하용이는 Perfect로만 잡혀요"),
+          bs("놓쳤어요!", "miss", "달려용은 Perfect로만 잡혀요"),
           setRetryFish({ fish: v, special: Mr.current.special, combo: e.combo }),
           Vi(),
           i("idle"),
@@ -25842,7 +25842,7 @@ Error generating stack: ` +
                           }),
                           r.jsx("span", {
                             className: "text-[11px] font-bold text-slate-400",
-                            children: v.role,
+                            children: v.role !== v.name ? v.role : null,
                           }),
                         ],
                       },
@@ -31620,7 +31620,7 @@ Error generating stack: ` +
       localMock = H.useMemo(() => {
         if (!isGuest || !isLocalTest) return [];
         let rows = [
-          { id: "m1", nickname: "하영", char: "hayoung", title: "보스 사냥꾼", lv: 19, catches: 512, dex: 174, boss_score: 48, best_combo: 32, big_cm: Math.round((bigFish().minCm + (bigFish().maxCm - bigFish().minCm) * 0.92) * 10) / 10, is_me: !1, look: { frame: "frame_emperor" } },
+          { id: "m1", nickname: "엄마", char: "hayoung", title: "보스 사냥꾼", lv: 19, catches: 512, dex: 174, boss_score: 48, best_combo: 32, big_cm: Math.round((bigFish().minCm + (bigFish().maxCm - bigFish().minCm) * 0.92) * 10) / 10, is_me: !1, look: { frame: "frame_emperor" } },
           { id: "m2", nickname: "미피", char: "yeri", title: "피버 마스터", lv: 16, catches: 340, dex: 142, boss_score: 36, best_combo: 25, big_cm: Math.round((bigFish().minCm + (bigFish().maxCm - bigFish().minCm) * 0.8) * 10) / 10, is_me: !1, look: { frame: "frame_crown" } },
           { id: "m3", nickname: "꼬봉", char: "jaeyong", title: "부자 낚시꾼", lv: 14, catches: 265, dex: 118, boss_score: 21, best_combo: 19, big_cm: 0, is_me: !1, look: { frame: "frame_gold" } },
           { id: "m4", nickname: "예돌", char: "yeri", title: "초보 낚시꾼", lv: 11, catches: 158, dex: 89, boss_score: 12, best_combo: 14, big_cm: Math.round((bigFish().minCm + (bigFish().maxCm - bigFish().minCm) * 0.5) * 10) / 10, is_me: !1, look: { frame: "frame_wave" } },

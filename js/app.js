@@ -24300,8 +24300,8 @@ Error generating stack: ` +
                   style: {
                     position: "absolute",
                     left: `${we[e.char].bodyCx}%`,
-                    /* 인어 슈트: 꼬리 끝이 발보다 내려가서 그림자도 꼬리 끝으로 내림 (2026-12-22) */
-                    bottom: e.suitEquip?.[e.char] === "suit_mermaid" ? `${-({ jaeyong: 5.4, hayoung: 5.5, yeri: 3.7 }[e.char] ?? 0)}%` : 0,
+                    /* 인어 슈트: 그림자 가운데를 꼬리 지느러미 사이(갈라진 곳)에 (2026-12-22) */
+                    bottom: e.suitEquip?.[e.char] === "suit_mermaid" ? `${-({ jaeyong: 2.1, hayoung: 2.9, yeri: 0 }[e.char] ?? 0)}%` : 0,
                     width: "52%",
                     height: "9%",
                     transform: "translate(-50%, 28%)",

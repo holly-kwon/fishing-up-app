@@ -16982,7 +16982,7 @@ Error generating stack: ` +
         particleKind: "fall",
         color: "#ffd97a",
         rootX: 0.045,
-        rootY: 0.566 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.575 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         heightPct: 105.3,
         aspect: 0.6425925925925926,
@@ -16998,7 +16998,7 @@ Error generating stack: ` +
         particleKind: "rise",
         color: "#ff4d4d",
         rootX: 0.07,
-        rootY: 0.5801 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.7 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         heightPct: 108.0 /* 막 날개라 넓이 기준보다 조금 작게 */,
         aspect: 0.6592592592592592,
@@ -17014,7 +17014,7 @@ Error generating stack: ` +
         particleKind: "fall",
         color: "#f0aaff",
         rootX: 0.07,
-        rootY: 0.5963 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.6 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         heightPct: 103.2,
         aspect: 0.6824074074074075,
@@ -17030,7 +17030,7 @@ Error generating stack: ` +
         particleKind: "rise",
         color: "#2ddcc8",
         rootX: 0.03,
-        rootY: 0.6382 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.79 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         /* 새 그림은 여백 없이 꽉 차고 가로로 넓어서, 기존 날개와 보이는 크기가 같도록 줄임 */
         heightPct: 56.9,
@@ -17047,7 +17047,7 @@ Error generating stack: ` +
         particleKind: "fall",
         color: "#8cd2ff",
         rootX: 0.04,
-        rootY: 0.68 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.76 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         /* 새 그림은 여백 없이 꽉 차서, 천사 날개와 보이는 크기가 같도록 맞춤 */
         heightPct: 71.6,
@@ -17064,7 +17064,7 @@ Error generating stack: ` +
         particleKind: "rise",
         color: "#ff8c28",
         rootX: 0.03,
-        rootY: 0.7025 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.77 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         /* 새 그림은 여백 없이 꽉 차고 가로로 넓어서, 기존 날개와 보이는 크기가 같도록 줄임 */
         heightPct: 65.4,
@@ -17081,7 +17081,7 @@ Error generating stack: ` +
         particleKind: "fall",
         color: "#9678ff",
         rootX: 0.03,
-        rootY: 0.6972 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.77 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         /* 새 그림은 여백 없이 꽉 차고 가로로 넓어서, 기존 날개와 보이는 크기가 같도록 줄임 */
         heightPct: 65.0,
@@ -17098,7 +17098,7 @@ Error generating stack: ` +
         particleKind: "rise",
         color: "#3ce6dc",
         rootX: 0.04,
-        rootY: 0.6624 /* 날개 무게중심이 어깨 위 9 · 크기(넓이) 42로 8종 통일 (2026-12-22) */,
+        rootY: 0.68 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         /* 새 그림은 여백 없이 꽉 차서, 천사 날개와 보이는 크기가 같도록 맞춤 */
         heightPct: 70.7,
@@ -17120,7 +17120,7 @@ Error generating stack: ` +
         particleKind: "rise",
         color: "#ffd6f2",
         rootX: 0.088,
-        rootY: 0.61 /* 0.666 → 0.61: 날개를 캐릭터 키 약 4.5% 아래로 */,
+        rootY: 0.666 /* 날개 이음새 (그림 안 위치) */,
         heightPct: 80 /* 70 → 80 크게 */,
         aspect: 0.7575,
       },
@@ -17680,6 +17680,7 @@ Error generating stack: ` +
       { dx: 46, dy: -30, size: 7, dur: 1.8, delay: -1.7 },
       { dx: 22, dy: 16, size: 5, dur: 2.2, delay: -0.9 },
     ],
+    WING_DROP = 4.5,
     Wv = Array.from({ length: 12 }, (t, e) => ({
       dx: [-76, -52, -44, 48, 62, 86, -64, -46, 54, 74, -88, 96][e],
       size: 8 + (e % 3) * 2.5,
@@ -17701,7 +17702,8 @@ Error generating stack: ` +
       className: "pointer-events-none absolute",
       style: {
         left: `${n.x - (t.turn ? 0.5 : 0)}%`,
-        top: `${n.y}%`,
+        /* 날개 이음새가 닿는 등 위치: 캐릭터별 기준점(Ff)에서 모든 날개 똑같이 WING_DROP 만큼 아래 (2026-12-22) */
+        top: `${n.y + WING_DROP * n.scale}%`,
         height: `${t.heightPct * n.scale}%`,
         aspectRatio: `${t.aspect}`,
         transformOrigin: "0 0",

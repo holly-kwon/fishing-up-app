@@ -14936,6 +14936,15 @@ Error generating stack: ` +
      입질이 오면 알아서 당기고 게이지는 초록 칸 가운데에서 알아서 멈춘다(보스 공격 포함). 다른 계정은 그대로. */
   var AUTO_IDS = ["118e3cdd-9fda-4b45-8b70-708503b3564c", "1c08629b-b8ab-44ff-8264-75f8840fe2dd", "e86440a3-ee59-4106-9983-3c3dd08f9c87", "b9db4655-4240-4093-a4c9-ff7e50f4dd0c" /* 티니핑 (2026-12-21) */],
     autoAssist = () => AUTO_IDS.includes(window.FOnline?.user?.id),
+    /* 스토브 버전: AI가 하는 계정(AUTO_IDS) 이름 옆에 'AI봇' 뱃지 (채팅·방명록·랭킹·플레이어 정보) */
+    aiBadge = (id) =>
+      AUTO_IDS.includes(id)
+        ? r.jsx("span", {
+            className: "ai-bot-badge",
+            style: { display: "inline-block", marginLeft: 4, padding: "0 5px", borderRadius: 6, background: "#6366f1", color: "#fff", fontSize: 9.5, fontWeight: 800, lineHeight: "15px", verticalAlign: "middle", whiteSpace: "nowrap" },
+            children: "AI봇",
+          })
+        : null,
     ZONE_UNLOCK_IDS = ["043215c2-cbe5-4b05-ae36-c4346f6fea45"],
     zoneUnlocked = () => isAdmin() || ZONE_UNLOCK_IDS.includes(window.FOnline?.user?.id);
   /* 이름 뒤 조사 '가': 받침 있으면 '이가'(하영이가), 없으면 '가'(예리가) */
@@ -27548,7 +27557,7 @@ Error generating stack: ` +
                                         type: "button",
                                         onClick: () => openAuthorCard(c2),
                                         style: { fontWeight: 700, color: "#0f172a", flexShrink: 0, background: "transparent", border: "none", padding: 0, minHeight: 0, lineHeight: 1.2, cursor: "pointer" },
-                                        children: tIcon ? `${tIcon} ${c2.author_name}` : c2.author_name,
+                                        children: [tIcon ? `${tIcon} ${c2.author_name}` : c2.author_name, aiBadge(c2.author_id)],
                                       }),
                                       r.jsxs("div", {
                                         style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 5 },
@@ -31210,7 +31219,7 @@ Error generating stack: ` +
                           type: "button",
                           onClick: () => onPickAuthor?.(c2),
                           style: { minHeight: 0, padding: 0, background: "transparent", border: "none", fontWeight: 800, color: isMine ? "#fde68a" : "#93c5fd", flexShrink: 0, cursor: "pointer" },
-                          children: tIcon ? `${tIcon} ${c2.author_name}` : c2.author_name,
+                          children: [tIcon ? `${tIcon} ${c2.author_name}` : c2.author_name, aiBadge(c2.author_id)],
                         }),
                         r.jsx("span", { style: { flex: 1, minWidth: 0, wordBreak: "break-word", fontWeight: 500, color: "#f1f5f9" }, children: c2.body }),
                         /* ⋯ : 신고·차단 / 내 글·관리자면 삭제 / 관리자면 채금 (로그인 유저만) */
@@ -31534,6 +31543,7 @@ Error generating stack: ` +
                     className: "text-[17px] font-black text-slate-800",
                     children: [
                       p.nickname,
+                      aiBadge(p.id),
                       r.jsx("span", {
                         style: { marginLeft: 5, fontSize: 11, fontWeight: 700, color: "#94a3b8" },
                         children: `Lv.${p.lv ?? 1}`,
@@ -31674,6 +31684,7 @@ Error generating stack: ` +
                     className: "truncate font-black text-slate-800",
                     children: [
                       p.nickname,
+                      aiBadge(p.id),
                       r.jsx("span", {
                         style: { marginLeft: 5, fontSize: 11, fontWeight: 700, color: "#94a3b8" },
                         children: `Lv.${p.lv}`,

@@ -23039,16 +23039,8 @@ Error generating stack: ` +
         "mx-auto flex w-full max-w-[430px] flex-col bg-[#0a2a52] font-display select-none",
       style: { height: "100%", minHeight: "100%" },
       children: [
-        (window.navigator.standalone ||
-          window.matchMedia?.("(display-mode: standalone)").matches) &&
-          r.jsx("div", {
-            "aria-hidden": !0,
-            style: {
-              height: "calc(env(safe-area-inset-top) + 22px)",
-              background: "#0d2a50",
-              flexShrink: 0,
-            },
-          }),
+        /* 홈 화면 앱(standalone)일 때 위에 깔던 남색 띠는 뺐다 (2026-12-22): 수족관처럼 배경이 상태바 밑까지 이어지고,
+           위 UI(hud-top)만 상태바 높이만큼 내린다 */
         r.jsxs("div", {
           ref: N,
           className: "relative min-h-0 flex-1 overflow-hidden",
@@ -23092,7 +23084,12 @@ Error generating stack: ` +
             isEvZ(e.zone) && r.jsx(SantaSnow, {}),
             r.jsxs("div", {
               className: "hud-top absolute inset-x-0 top-0 z-[8]",
-              style: { zIndex: topMenu ? 25 : void 0 },
+              style: {
+                zIndex: topMenu ? 25 : void 0,
+                ...(window.navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches
+                  ? { paddingTop: "calc(env(safe-area-inset-top) + 4px)" }
+                  : {}),
+              },
               children: [
                 /* 상단 바: 얼굴(레벨 배지) · 닉네임+경험치 · 미끼 · 코인 */
                 r.jsxs("div", {
@@ -25862,7 +25859,7 @@ Error generating stack: ` +
             gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
             ...(window.navigator.standalone ||
             window.matchMedia?.("(display-mode: standalone)").matches
-              ? { paddingBottom: 14 }
+              ? { paddingBottom: 10 }
               : {}),
           },
           children: [
@@ -25885,9 +25882,9 @@ Error generating stack: ` +
                       (B) => ((B.dexSeen = B.dex.length + B.junkDex.length), B),
                     );
                 },
-                /* 하단 메뉴 높이 줄임 (2026-12-22): 위아래 여백 10→6px, 아이콘 36→26px, 글씨 14→12px, 간격 4→3px (약 74→53px) */
+                /* 하단 메뉴 (2026-12-22): 아이콘 28px, 글씨 12px, 위 9 · 아래 7px (아이콘이 위에 붙어 보여서 위 여백을 늘림) */
                 className: "relative flex flex-col items-center",
-                style: { gap: 2, paddingTop: 5, paddingBottom: 5, ...(l === v ? { background: "#1f7fc4" } : {}) },
+                style: { gap: 2, paddingTop: 9, paddingBottom: 7, ...(l === v ? { background: "#1f7fc4" } : {}) },
                 children: [
                   r.jsxs("span", {
                     className: "relative",

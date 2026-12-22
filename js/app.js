@@ -23087,7 +23087,7 @@ Error generating stack: ` +
               style: {
                 zIndex: topMenu ? 25 : void 0,
                 ...(window.navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches
-                  ? { paddingTop: "calc(env(safe-area-inset-top) + 34px)" } /* 아이폰은 상태바 아래로 흐림 효과를 깔아서, 그 영역(약 30px)을 피해 내린다 (2026-12-22) */
+                  ? { paddingTop: "calc(env(safe-area-inset-top) + 20px)" } /* 아이폰은 상태바 아래로 흐림 효과를 깔아서 그 영역을 피해 내린다 (2026-12-22, 34→20px) */
                   : {}),
               },
               children: [
@@ -23104,7 +23104,7 @@ Error generating stack: ` +
                     /* 햄버거 펼침 메뉴가 아래 아이콘 줄 위로 오게 */
                     position: "relative",
                     zIndex: topMenu ? 30 : void 0,
-                    background: "rgba(13,42,80,.82)" /* 상단 바 남색 바탕, 살짝 투명 — 배경이 비쳐 보이게 (불투명으로 바꿨다가 되돌림, 2026-12-22) */,
+                    background: "rgba(13,42,80,.62)" /* 상단 바 남색 바탕, 반투명 — 배경이 더 비쳐 보이게 (2026-12-22: .82 → .62) */,
                     border: "1px solid rgba(255,255,255,.14)",
                   },
                   children: [

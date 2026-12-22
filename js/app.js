@@ -26094,7 +26094,7 @@ Error generating stack: ` +
       ],
       /* 패스: 현금, 30일 */
       pass: [
-        { id: "pass30", won: 5500, name: "낚시 패스 (30일)", items: ["바로 진주 300", "매일 진주 30 + 지금 마을 미끼 30개", "통발 칸 +1", "패스 전용 프레임"], note: "30일 동안 매일 받으면 진주 1,200개" },
+        { id: "pass30", won: 5500, name: "낚시 패스 (30일)", items: ["바로 진주 300", "매일 진주 30 + 지금 마을 미끼 30개", "통발 자동 수거 + 자동 미끼 넣기", "패스 전용 프레임"], note: "30일 동안 매일 받으면 진주 1,200개" },
       ],
       /* 꾸미기: 진주 전용 (그림 준비 전) */
       look: [
@@ -26106,12 +26106,16 @@ Error generating stack: ` +
       ],
       /* 편의: 진주 (시간 절약, 코인으로도 얻을 수 있는 것만) */
       util: [
+        /* 진주 → 코인 교환: 많이 바꿀수록 조금 더 (초안 값, 코인 현황 보고 다시 맞출 것) */
+        { id: "u_coin100", pearl: 100, name: "코인 10,000", desc: "진주를 코인으로 바꿔요", coin: !0 },
+        { id: "u_coin500", pearl: 500, name: "코인 55,000", desc: "진주를 코인으로 · +10%", coin: !0 },
+        { id: "u_coin1000", pearl: 1000, name: "코인 120,000", desc: "진주를 코인으로 · +20%", coin: !0 },
         { id: "u_bait200", pearl: 300, name: "미끼 200개", desc: "지금 마을 미끼" },
         { id: "u_bait500", pearl: 650, name: "미끼 500개", desc: "지금 마을 미끼" },
         { id: "u_piece5", pearl: 100, name: "의상 조각 5개", desc: "교환 탭에서 날개·슈트로" },
         { id: "u_bag10", pearl: 200, name: "가방 +10칸", desc: "영구" },
-        { id: "u_trap1", pearl: 300, name: "통발 칸 +1", desc: "영구" },
-        { id: "u_trapauto", pearl: 300, name: "통발 자동 수거 (30일)", desc: "들어오면 알아서 거둬요" },
+        /* 통발 칸은 늘리지 않는다. 대신 다 차면 자동으로 거두고, 가진 미끼가 있으면 그 미끼를 다시 넣는다 */
+        { id: "u_trapauto", pearl: 300, name: "통발 자동 수거 + 자동 미끼 (30일)", desc: "다 차면 알아서 거두고 미끼를 다시 넣어요\n(가진 미끼가 있을 때만)" },
       ],
     };
   function PearlShop({ s: t, say: say }) {
@@ -26189,7 +26193,7 @@ Error generating stack: ` +
         card(p.id, [thumb(PEARL_ICON), body(p.name, `${p.kind} · 진주 전용 · 그림 준비 중`), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]),
       );
     if (tab === "util")
-      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]));
+      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.coin ? Ot.coin : PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]));
     return r.jsxs("div", {
       style: { display: "flex", flexDirection: "column", gap: 8, minHeight: "calc(var(--win-max-h) - 86px)" },
       children: [

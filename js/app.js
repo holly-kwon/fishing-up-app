@@ -26069,7 +26069,7 @@ Error generating stack: ` +
     }[t ?? "dex"];
   }
   /* =====================================================================
-   * 진주상점 (스토브 버전, 2026-12-22 초안)
+   * 진주상점 (스토브 버전, 2026-12-22 초안) — 탭: 충전 · 패스 · 꾸미기 · 편의 · 무료 (패키지는 심플하게 가려고 뺌)
    * 진주 = 현금으로만 사는 화폐. 코인 경제(미끼값 ≈ 한 번 던질 때 수입)는 그대로 두고,
    * 진주는 꾸미기·편의·시간 절약에만 쓴다 (강화·판매가·확률은 팔지 않음 → 랭킹 공정).
    * 결제(스토브 인앱결제)와 진주 서버 보관은 아직 연결 전이라 모든 구매 버튼은 '준비 중' 안내만 띄운다.
@@ -26089,11 +26089,6 @@ Error generating stack: ` +
         { id: "p1000", won: 11000, pearl: 1000, bonus: 150, tag: "인기" },
         { id: "p3000", won: 33000, pearl: 3000, bonus: 600 },
         { id: "p5000", won: 55000, pearl: 5000, bonus: 1250, tag: "최고 혜택" },
-      ],
-      /* 패키지: 현금 */
-      pack: [
-        /* 코인 든 성장·베테랑 패키지는 뺐다 (코인은 보스로 버는 구조라 코인 묶음은 밸런스를 흔듦) */
-        { id: "starter", won: 3300, name: "스타터 패키지", limit: "계정당 1번", items: ["진주 300", "지금 마을 미끼 100개", "한정 코디 1벌"], tag: "첫 구매 추천" },
       ],
       /* 패스: 현금, 30일 */
       pass: [
@@ -26194,10 +26189,6 @@ Error generating stack: ` +
           !!p.tag,
         ),
       );
-    if (tab === "pack")
-      list = PEARL_SHOP.pack.map((p) =>
-        card(p.id, [thumb(Ot.shop), body(p.name, `${p.limit}\n${p.items.map((x) => fillCoin(x, p)).join(" · ")}`, p.tag), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !!p.tag),
-      );
     if (tab === "pass")
       list = PEARL_SHOP.pass.map((p) =>
         card(p.id, [thumb(Ot.quest), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
@@ -26227,7 +26218,6 @@ Error generating stack: ` +
           style: { display: "flex", gap: 5 },
           children: [
             ["charge", "충전"],
-            ["pack", "패키지"],
             ["pass", "패스"],
             ["look", "꾸미기"],
             ["util", "편의"],

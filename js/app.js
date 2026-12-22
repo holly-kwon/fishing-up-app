@@ -19876,9 +19876,9 @@ Error generating stack: ` +
       },
       /* 진주템 코디 (2026-12-22): 아빠 '진주 왕자', 엄마·딸 '진주 공주'. 상점 코인 코디 목록(ds)에는 없음 — 상점 코디 > 진주템에서만 */
       pearl: {
-        jaeyong: { hat: "assets/coordi/pearlhat_jaeyong.webp" },
-        hayoung: { hat: "assets/coordi/pearlhat_hayoung.webp" },
-        yeri: { hat: "assets/coordi/pearlhat_yeri.webp" },
+        jaeyong: { hat: "assets/coordi/pearlhat_jaeyong.webp?v=2" },
+        hayoung: { hat: "assets/coordi/pearlhat_hayoung.webp?v=2" },
+        yeri: { hat: "assets/coordi/pearlhat_yeri.webp?v=2" },
       },
     };
   function Ta(t, e, a) {
@@ -19888,6 +19888,10 @@ Error generating stack: ` +
     return n.hat ?? n.plain;
   }
   var Z5 = {
+    /* 진주 공주(진주공주2, 2026-12-22): 하영 머리가 왼쪽으로 넘쳐서 그림 칸을 왼쪽 18px 넓힘 */
+    pearl: {
+      hayoung: { left: 18 / 624, right: 0 },
+    },
     resort: {
       jaeyong: { left: 0.16241610738255033, right: 0.1597315436241611 },
       hayoung: { left: 0.1907051282051282, right: 0.19391025641025642 },
@@ -26290,7 +26294,7 @@ Error generating stack: ` +
                 children: p.suit && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
                   : p.coordi && sv
-                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0 } }) })
+                  ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0, pad: Yn(p.coordi, sv.char, !0) } }) })
                   : p.wing && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
                   : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : p.pet ? td[p.pet] : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),

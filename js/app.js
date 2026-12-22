@@ -26205,10 +26205,11 @@ Error generating stack: ` +
           style: { fontSize: 10, fontWeight: 900, color: "#fff", background: "#e86f98", borderRadius: 999, padding: "2px 7px", marginLeft: 6, whiteSpace: "nowrap" },
           children: txt,
         }),
-      thumb = (src, size = 44) =>
+      /* k: 칸 크기는 그대로, 그림만 줄이는 비율 */
+      thumb = (src, size = 44, k = 1) =>
         r.jsx("div", {
           style: { width: size + 8, height: size + 8, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-          children: r.jsx("img", { src, alt: "", style: { width: size, height: size, objectFit: "contain" } }),
+          children: r.jsx("img", { src, alt: "", style: { width: size * k, height: size * k, objectFit: "contain" } }),
         }),
       body = (title, sub, tag) =>
         r.jsxs("div", {
@@ -26237,7 +26238,7 @@ Error generating stack: ` +
         card(p.id, [thumb("assets/design/icon_pass.webp"), body(p.name, `${p.items.join("\n")}\n(${p.note})`), buy(won(p.won), `${p.name} ${won(p.won)}에 사기`)], !0),
       ).concat(
         r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#8a7350", margin: "6px 2px 0" }, children: "기타" }, "extra-h"),
-        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : p.id === "u_bag10" ? Ot.bag : p.id === "u_trapauto" ? Ot.trap : PEARL_ICON), body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
+        PEARL_SHOP.extra.map((p) => card(p.id, [thumb(p.id === "u_piece5x" ? Ot.piece : p.id === "u_bag10" ? Ot.bag : p.id === "u_trapauto" ? Ot.trap : PEARL_ICON, 44, 0.8) /* 조각·어망·통발 그림 80% (2026-12-22) */, body(p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)])),
       );
     if (tab === "util")
       list = PEARL_SHOP.util.map((p, pi) => card(p.id, [thumb(p.packs ? `assets/design/coin_pack${pi + 1}.webp` : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `코인 ${packCoins(t, p.packs).toLocaleString()} 진주 ${p.pearl}개에 사기`)]));

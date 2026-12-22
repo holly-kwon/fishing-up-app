@@ -26076,13 +26076,10 @@ Error generating stack: ` +
    * 진주 수는 저장 값(브라우저)에 두지 않는다: 결제 연결 때 서버(Supabase)가 들고 있게 만들 것.
    * 아이콘은 임시(assets/design/icon_pearl.svg · icon_pearlshop.svg).
    * ===================================================================== */
-  /* 밸런스 기준 (2026-12-22 계산): 마을별 '한 번 던질 때 순수익' = 물고기 평균 판매가(가중치·크기 반영 ≈ 표 가격 × 1.86)
-     − 미끼 1개 값(20개 묶음 값 ÷ 20). 신화 제외, 판매 보너스·핫타임·놓침 없음.
-     한 시간에 약 300번 던진다고 보고 '지금 마을 N분 수입'을 코인으로 바꾼다 → 어느 마을에서 사도 가치가 같다.
-     진주 100개(1,100원) ≈ 지금 마을 30분 수입. 실제 코인 현황(supabase/stats_coins.sql)을 보고 다시 맞출 것 */
-  var NET_PER_CAST = { 1: 262, 2: 375, 3: 602, 4: 874, 5: 1429, 6: 1714, 7: 2033, 8: 2515, 9: 3077, 10: 3771 },
-    CASTS_PER_HOUR = 300,
-    zoneCoins = (t, min) => Math.max(1000, Math.round(((NET_PER_CAST[effZone(t)] ?? 262) * CASTS_PER_HOUR * min) / 60 / 1000) * 1000),
+  /* 밸런스 기준 (2026-12-22 다시 계산): 낚시는 어느 마을이든 미끼값을 빼면 본전 근처이고, 코인은 보스로 번다.
+     그래서 코인은 '지금 마을 미끼 몇 묶음(20개) 값'으로 준다 → 어느 마을에서 사도 가치가 같다.
+     기준: 진주 100개(1,100원) ≈ 지금 마을 미끼 100개(5묶음) ≈ 낚시 100번 */
+  var packCoins = (t, packs) => Math.max(1000, Math.round(((BAIT[effZone(t)]?.price ?? 1000) * packs) / 1000) * 1000),
     PEARL_ICON = "assets/design/icon_pearl.svg",
     PEARL_SHOP = {
       /* 충전: 1진주 ≈ 11원. 금액대마다 처음 한 번은 진주 2배 */
@@ -26093,11 +26090,10 @@ Error generating stack: ` +
         { id: "p3000", won: 33000, pearl: 3000, bonus: 600 },
         { id: "p5000", won: 55000, pearl: 5000, bonus: 1250, tag: "최고 혜택" },
       ],
-      /* 패키지: 현금. coinMin = 지금 마을 몇 분 수입만큼 코인 */
+      /* 패키지: 현금 */
       pack: [
-        { id: "starter", won: 3300, name: "스타터 패키지", limit: "계정당 1번", items: ["진주 300", "코인 {coin}", "지금 마을 미끼 100개", "한정 코디 1벌"], coinMin: 60, tag: "첫 구매 추천" },
-        { id: "grow15", won: 11000, name: "성장 패키지", limit: "Lv.15 달성 후 · 1번", items: ["진주 1,000", "코인 {coin}", "의상 조각 10개", "특수 미끼 10개"], coinMin: 180 },
-        { id: "grow30", won: 33000, name: "베테랑 패키지", limit: "Lv.30 달성 후 · 1번", items: ["진주 3,000", "코인 {coin}", "의상 조각 30개", "도감 미끼 20개"], coinMin: 600 },
+        /* 코인 든 성장·베테랑 패키지는 뺐다 (코인은 보스로 버는 구조라 코인 묶음은 밸런스를 흔듦) */
+        { id: "starter", won: 3300, name: "스타터 패키지", limit: "계정당 1번", items: ["진주 300", "지금 마을 미끼 100개", "한정 코디 1벌"], tag: "첫 구매 추천" },
       ],
       /* 패스: 현금, 30일 */
       pass: [
@@ -26113,13 +26109,13 @@ Error generating stack: ` +
       ],
       /* 편의: 진주 (시간 절약, 코인으로도 얻을 수 있는 것만) */
       util: [
-        /* 진주 → 코인: 지금 마을 수입 기준, 많이 바꿀수록 조금 더 */
-        { id: "u_coin100", pearl: 100, coinMin: 30, desc: "지금 마을 30분 수입" },
-        { id: "u_coin500", pearl: 500, coinMin: 165, desc: "지금 마을 2시간 45분 수입 · +10%" },
-        { id: "u_coin1000", pearl: 1000, coinMin: 360, desc: "지금 마을 6시간 수입 · +20%" },
-        /* 미끼값은 한 번 던질 때 수입의 약 15~25%라 싸게 (어느 마을이든 미끼 100개 ≈ 진주 15개 가치) */
-        { id: "u_bait100", pearl: 20, name: "미끼 100개", desc: "지금 마을 미끼" },
-        { id: "u_bait500", pearl: 90, name: "미끼 500개", desc: "지금 마을 미끼 · +10%" },
+        /* 진주 → 코인: 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 */
+        { id: "u_coin100", pearl: 100, packs: 5, desc: "지금 마을 미끼 100개 값" },
+        { id: "u_coin500", pearl: 500, packs: 27.5, desc: "지금 마을 미끼 550개 값 · +10%" },
+        { id: "u_coin1000", pearl: 1000, packs: 60, desc: "지금 마을 미끼 1,200개 값 · +20%" },
+        /* 미끼로 바로 사면 코인으로 바꿔 사는 것보다 10% 싸게 */
+        { id: "u_bait100", pearl: 90, name: "미끼 100개", desc: "지금 마을 미끼" },
+        { id: "u_bait500", pearl: 400, name: "미끼 500개", desc: "지금 마을 미끼 · +12%" },
         { id: "u_piece5", pearl: 100, name: "의상 조각 5개", desc: "교환 탭에서 날개·슈트로" },
         { id: "u_bag10", pearl: 200, name: "가방 +10칸", desc: "영구" },
         /* 통발 칸은 늘리지 않는다. 대신 다 차면 자동으로 거두고, 가진 미끼가 있으면 그 미끼를 다시 넣는다 */
@@ -26129,8 +26125,8 @@ Error generating stack: ` +
       free: [
         /* 맨 위: 광고 제거 (현금). 산 뒤엔 아래 광고 보상을 광고 없이 바로 받음 */
         { id: "noads", won: 5500, name: "광고 제거", desc: "영구 · 1번\n광고 없이 아래 보상을 바로 받아요 · 진주 200", tag: "편해요" },
-        { id: "ad_bait", name: "광고 보고 미끼 20개", desc: "지금 마을 미끼 · 하루 5번", icon: "bait" },
-        { id: "ad_coin", name: "광고 보고 코인 {coin}", desc: "지금 마을 5분 수입 · 하루 5번", coinMin: 5, icon: "coin" },
+        { id: "ad_bait", name: "광고 보고 미끼 10개", desc: "지금 마을 미끼 · 하루 5번", icon: "bait" },
+        { id: "ad_coin", name: "광고 보고 코인 {coin}", desc: "지금 마을 미끼 10개 값 · 하루 5번", packs: 0.5, icon: "coin" },
         { id: "ad_pearl", name: "광고 보고 진주 5개", desc: "하루 1번", icon: "pearl" },
       ],
     };
@@ -26139,7 +26135,7 @@ Error generating stack: ` +
       pearls = 0 /* 결제 연결 전: 항상 0 (서버 보관 예정) */,
       soon = () => say("결제 연동 준비 중이에요. 스토브 결제가 연결되면 열려요"),
       adSoon = () => say("광고 연동 준비 중이에요. 스토브 광고가 연결되면 열려요"),
-      fillCoin = (txt, p) => (p.coinMin ? txt.replace("{coin}", zoneCoins(t, p.coinMin).toLocaleString()) : txt),
+      fillCoin = (txt, p) => (p.packs ? txt.replace("{coin}", packCoins(t, p.packs).toLocaleString()) : txt),
       won = (n) => `${n.toLocaleString()}원`,
       pearlTxt = (n) =>
         r.jsxs("span", {
@@ -26211,7 +26207,7 @@ Error generating stack: ` +
         card(p.id, [thumb(PEARL_ICON), body(p.name, `${p.kind} · 진주 전용 · 그림 준비 중`), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]),
       );
     if (tab === "util")
-      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.coinMin ? Ot.coin : PEARL_ICON), body(p.coinMin ? `코인 ${zoneCoins(t, p.coinMin).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]));
+      list = PEARL_SHOP.util.map((p) => card(p.id, [thumb(p.packs ? Ot.coin : PEARL_ICON), body(p.packs ? `코인 ${packCoins(t, p.packs).toLocaleString()}` : p.name, p.desc), buy(pearlTxt(p.pearl), `${p.name} 진주 ${p.pearl}개에 사기`)]));
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [

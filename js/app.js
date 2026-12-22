@@ -25896,7 +25896,7 @@ Error generating stack: ` +
                         src: O,
                         alt: "",
                         className: "object-contain",
-                        style: { width: 32, height: 32 } /* 아이콘 26→32px (2026-12-22, 너무 작아서) */,
+                        style: { width: 28, height: 28 } /* 아이콘 26→28px (2026-12-22) */,
                       }),
                       r.jsx(ld, { count: Ig[v] ?? 0 }),
                     ],

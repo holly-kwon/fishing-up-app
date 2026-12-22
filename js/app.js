@@ -16188,7 +16188,7 @@ Error generating stack: ` +
       },
       {
         id: "platy_white",
-        name: "하양이 (하얀 미키마우스플래티 · 최고)",
+        name: "하양이 (하얀 미키마우스플래티)",
         emoji: "\uD83E\uDD0D",
         color: "#e2e8f0",
         cost: 90000,

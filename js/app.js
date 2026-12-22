@@ -22320,7 +22320,7 @@ Error generating stack: ` +
           r.jsx("img", {
             src: "assets/logo_loading.webp?v=2",
             alt: "피싱업체",
-            style: { width: 290, maxWidth: "82vw", height: "auto" },
+            style: { width: 247, maxWidth: "70vw", height: "auto" } /* 새 로고 85% (2026-12-22) */,
           }),
           r.jsx("span", { children: "불러오는 중…" }),
         ],

@@ -29590,6 +29590,7 @@ Error generating stack: ` +
     /* 상점 탭 (2026-12-22 스토브): 미끼 / 코디(코인템·진주템 토글) / 효과(낚시·배경 토글) / 조각교환.
        효과 탭은 안쪽 값으로 예전 그대로 fx_fish · fx_bg 를 쓴다 */
     let [coordiKind, setCoordiKind] = H.useState("coin");
+    let [wsKind, setWsKind] = H.useState("wing") /* 날개/슈트 탭 안 토글 */;
     let l = [
         ["bait", "미끼"],
         ["coordi", "코디"],
@@ -29770,14 +29771,19 @@ Error generating stack: ` +
             ),
           ),
         }),
-        /* 탭 안 토글: 코디 = 코인템 / 진주템, 효과 = 낚시 / 배경 */
-        (n === "coordi" || n === "fx_fish" || n === "fx_bg") &&
+        /* 탭 안 토글: 코디 = 코인템 / 진주템, 효과 = 낚시 / 배경, 날개/슈트 = 날개 / 슈트 */
+        (n === "coordi" || n === "fx_fish" || n === "fx_bg" || n === "piece") &&
           r.jsx("div", {
             style: { display: "flex", gap: 4, marginBottom: 8, background: "#f3e6cc", borderRadius: 999, padding: 3 },
             children: (n === "coordi"
               ? [
                   ["coin", "코인템", coordiKind === "coin", () => setCoordiKind("coin")],
                   ["pearl", "진주템", coordiKind === "pearl", () => setCoordiKind("pearl")],
+                ]
+              : n === "piece"
+              ? [
+                  ["wing", "날개", wsKind === "wing", () => setWsKind("wing")],
+                  ["suit", "슈트", wsKind === "suit", () => setWsKind("suit")],
                 ]
               : [
                   ["fx_fish", "낚시", n === "fx_fish", () => i("fx_fish")],
@@ -30356,11 +30362,7 @@ Error generating stack: ` +
                 className: "text-[12px] font-bold text-slate-500",
                 children: ["의상 조각 ", t.pieces, "개 보유 · 퀘스트 전부 완료·보스 처치로 모아요"],
               }),
-              r.jsx("h3", {
-                className: "mt-1 text-[15px] font-black text-slate-700",
-                children: "날개",
-              }),
-              fs.map((y) => {
+              wsKind === "wing" && fs.map((y) => {
                 let soon = !1,
                   z = !soon && u(y.id),
                   G = !soon && s.wing === y.id;
@@ -30454,11 +30456,7 @@ Error generating stack: ` +
                   y.id,
                 );
               }),
-              r.jsx("h3", {
-                className: "mt-2 text-[15px] font-black text-slate-700",
-                children: "전신슈트",
-              }),
-              us.map((y) => {
+              wsKind === "suit" && us.map((y) => {
                 let z = g(y),
                   G = b === y.id,
                   q = Hn[y.id]?.[t.char];

@@ -16209,6 +16209,9 @@ Error generating stack: ` +
         rareBonus: 0.15,
       },
     ],
+    /* 진주 조개 펫 (2026-12-22, 진주템): 펫 상점 목록(Li)에는 없음 — 상점 코디 > 진주템에서만. 진주템이라 능력치 효과 없음 */
+    PEARL_PET = { id: "pearl_clam", name: "진주 조개", emoji: "\uD83E\uDDAA", color: "#f9a8d4", cost: 0, bonus: "", expBonus: 0, sellBonus: 0, rareBonus: 0 },
+    petById = (id) => Li.find((v) => v.id === id) ?? (id === PEARL_PET.id ? PEARL_PET : void 0),
     Gi = "골든애플스네일",
     /* 레벨업 필요 경험치: Lv.20까지 1.42배씩, 그 뒤로는 1.12배씩(우주마을 뒤로 새 마을이 없어서 완만하게) */
     /* 레벨 1칸에 필요한 경험치 (2026-12-20). 마을 구간마다 고정: 그 마을 물고기 평균 경험치 × 낚시 횟수
@@ -17827,7 +17830,9 @@ Error generating stack: ` +
     });
   }
   /* 발 아래로 넘치는 슈트 그림(인어 꼬리): 기본 칸(1062px) 아래로 더 그린 만큼(%) — (1240-1062)/900 */
-  var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0);
+  var suitTall = (img) => (img && img.includes("/mermaid_") ? 19.78 : 0),
+    /* 인어 꼬리 끝이 발보다 내려간 만큼(%) — 발 그림자도 꼬리 끝 아래로 */
+    MERMAID_SHADOW = { jaeyong: 19, hayoung: 17.5, yeri: 12 };
   var Ea = "pointer-events-none absolute max-w-none select-none",
     wg = `${Ea} inset-0 h-full w-full`;
 
@@ -18069,7 +18074,7 @@ Error generating stack: ` +
         Y.jsx("div", {
           className:
             "absolute bottom-[0.5%] z-[2] h-[2.2%] -translate-x-1/2 rounded-full bg-black/30 blur-md",
-          style: { left: `${o}%`, width: c ? "64%" : "52%" },
+          style: { left: `${o}%`, width: c ? "64%" : "52%", ...(i && suitTall(i.img) ? { bottom: `${0.5 - (MERMAID_SHADOW[t] ?? 0)}%` } : {}) },
         }),
         Y.jsx("img", {
           src: i ? i.img : c ? dg[t] : pg[t],
@@ -19075,6 +19080,7 @@ Error generating stack: ` +
       platy_red: "assets/pets/pet_red.webp",
       platy_orange: "assets/pets/pet_orange.webp",
       platy_white: "assets/pets/pet_white.webp",
+      pearl_clam: "assets/pets/pet_pearl.webp",
     };
   var $t = P(ee()),
     _e = P(_t()),
@@ -22447,8 +22453,7 @@ Error generating stack: ` +
       /* 펫·펫 말풍선·선물상자 높이를 캐릭터 키(머리 위치)에 맞춤. 하영 기준, 화면 높이 % 만큼 위(-)/아래(+)로 */
       headH = (k) => (we[k] ? we[k].boxH * (1 - we[k].headTop / 100) : 23.6),
       petShift = +(headH("hayoung") - headH(e.char)).toFixed(2),
-      Hr =
-        Li.find((v) => v.id === e.activePet),
+      Hr = petById(e.activePet),
       titleBonus = calcTitleBonus(e);
     function Yr(v, M) {
       v.exp += Math.round(M * (1 + _s.exp + titleBonus.exp + (bdayBuff ? 0.3 : 0)));
@@ -26206,7 +26211,7 @@ Error generating stack: ` +
         { id: "l_coordi", pearl: 800, name: "진주 공주 코디", nameJ: "진주 왕자 코디" /* 아빠 캐릭터 */, kind: "코디", coordi: "pearl" },
         { id: "l_wing", pearl: 1000, name: "진주 날개", kind: "날개", wing: "wing_pearl" },
         { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트", suit: "suit_mermaid" },
-        { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫" },
+        { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫", pet: "pearl_clam" },
       ],
       /* 코인교환: 진주 → 코인. 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 (미끼 묶음 상품은 겹쳐서 뺌) */
       util: [
@@ -26253,7 +26258,7 @@ Error generating stack: ` +
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0 } }) })
                   : p.wing && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: { wing: p.wing }, alt: `${p.name} 미리보기` }) })
-                  : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
+                  : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : p.pet ? td[p.pet] : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {
                 style: { flex: 1, minWidth: 0 },
@@ -26286,6 +26291,20 @@ Error generating stack: ` +
                       },
                       style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
                       children: on ? "착용 중 · 벗기" : "착용",
+                    });
+                  })()
+                : p.pet && sv && isAdmin()
+                ? (() => {
+                    let on = sv.activePet === p.pet;
+                    return r.jsx(Qt, {
+                      tone: on ? "dark" : "blue",
+                      ariaLabel: `${p.name} ${on ? "동행 끝내기" : "동행하기"}`,
+                      onClick: () => {
+                        setSave((q) => ((q.activePet = on ? null : p.pet), q));
+                        say(`${p.name} ${on ? "동행 끝!" : "동행 시작!"}`);
+                      },
+                      style: { minWidth: 92, padding: "8px 10px", fontSize: 14 },
+                      children: on ? "동행 중" : "동행하기",
                     });
                   })()
                 : p.suit && sv && isAdmin()
@@ -31821,7 +31840,7 @@ Error generating stack: ` +
       /* 예전에 모자를 벗고 저장한 사람도 모자 있는 코디는 모자 쓴 그림(그 크기)으로 */
       coHat = co ? !!(co.hat || Mg(co.id)?.hatName) : !1,
       coImg = co ? Ta(co.id, ch, coHat) : void 0,
-      pet = lk.pet ? Li.find((v) => v.id === lk.pet) : void 0,
+      pet = lk.pet ? petById(lk.pet) : void 0,
       /* 낀 찌·줄 스킨 (없으면 기본 찌·흰 줄) */
       fxx = lk.fx && typeof lk.fx === "object" ? lk.fx : {},
       bobFx = on(fxx.bobber),

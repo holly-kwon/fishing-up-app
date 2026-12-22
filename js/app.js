@@ -19898,7 +19898,7 @@ Error generating stack: ` +
   var f3 = [
     ["dex", "도감", t3],
     ["gear", "강화", e3],
-    ["pet", "펫·홈", a3],
+    ["pet", "펫·수족관", a3],
     ["spot", "낚시터", Tg],
     ["shop", "상점", n3],
   ];
@@ -21875,7 +21875,7 @@ Error generating stack: ` +
                     "일일 퀘스트 놓치지 마!",
                     "5콤보부터 피버 타임이 열린대!",
                     "핫타임 낚시터로 가볼까?",
-                    "펫·홈에서 귀여운 펫을 만나볼까?",
+                    "펫·수족관에서 귀여운 펫을 만나볼까?",
                     "칭호 모으면 능력치도 올라간다던데!",
                   ].filter((s) => s !== xs.current);
                   return lines[Math.floor(Math.random() * lines.length)];
@@ -25864,7 +25864,7 @@ Error generating stack: ` +
           children: [
             ["dex", "도감", Ot.dex],
             ["gear", "강화", Ot.gear],
-            ["pet", "펫·홈", Ot.pet],
+            ["pet", "펫·수족관", Ot.pet],
             ["spot", "낚시터", Ot.spot],
             ["shop", "상점", Ot.shop],
           ].map(([v, M, O]) =>
@@ -25880,8 +25880,9 @@ Error generating stack: ` +
                       (B) => ((B.dexSeen = B.dex.length + B.junkDex.length), B),
                     );
                 },
-                className: "relative flex flex-col items-center gap-1 py-2.5",
-                style: l === v ? { background: "#1f7fc4" } : void 0,
+                /* 하단 메뉴 높이 줄임 (2026-12-22): 위아래 여백 10→6px, 아이콘 36→26px, 글씨 14→12px, 간격 4→3px (약 74→53px) */
+                className: "relative flex flex-col items-center",
+                style: { gap: 3, paddingTop: 6, paddingBottom: 6, ...(l === v ? { background: "#1f7fc4" } : {}) },
                 children: [
                   r.jsxs("span", {
                     className: "relative",
@@ -25889,13 +25890,15 @@ Error generating stack: ` +
                       r.jsx("img", {
                         src: O,
                         alt: "",
-                        className: "h-9 w-9 object-contain",
+                        className: "object-contain",
+                        style: { width: 26, height: 26 },
                       }),
                       r.jsx(ld, { count: Ig[v] ?? 0 }),
                     ],
                   }),
                   r.jsx("span", {
-                    className: "text-[14px] leading-none font-bold",
+                    className: "leading-none font-bold",
+                    style: { fontSize: 12 },
                     children: M,
                   }),
                 ],
@@ -26043,7 +26046,7 @@ Error generating stack: ` +
     return {
       dex: "물고기 도감",
       gear: "낚시 장비 강화",
-      pet: "펫·홈",
+      pet: "펫·수족관",
       aquarium: "우리집 수족관",
       spot: "낚시터 이동",
       shop: "상점",

@@ -26096,7 +26096,6 @@ Error generating stack: ` +
       /* 패키지: 현금. coinMin = 지금 마을 몇 분 수입만큼 코인 */
       pack: [
         { id: "starter", won: 3300, name: "스타터 패키지", limit: "계정당 1번", items: ["진주 300", "코인 {coin}", "지금 마을 미끼 100개", "한정 코디 1벌"], coinMin: 60, tag: "첫 구매 추천" },
-        { id: "noads", won: 5500, name: "광고 제거", limit: "영구 · 1번", items: ["광고 없이 '광고 보고 받기' 보상을 바로 받아요", "진주 200"], tag: "편해요" },
         { id: "grow15", won: 11000, name: "성장 패키지", limit: "Lv.15 달성 후 · 1번", items: ["진주 1,000", "코인 {coin}", "의상 조각 10개", "특수 미끼 10개"], coinMin: 180 },
         { id: "grow30", won: 33000, name: "베테랑 패키지", limit: "Lv.30 달성 후 · 1번", items: ["진주 3,000", "코인 {coin}", "의상 조각 30개", "도감 미끼 20개"], coinMin: 600 },
       ],
@@ -26128,6 +26127,8 @@ Error generating stack: ` +
       ],
       /* 무료: 광고 보고 받기 (스토브 광고 연결 전). 광고 제거를 산 사람은 광고 없이 바로 받음 */
       free: [
+        /* 맨 위: 광고 제거 (현금). 산 뒤엔 아래 광고 보상을 광고 없이 바로 받음 */
+        { id: "noads", won: 5500, name: "광고 제거", desc: "영구 · 1번\n광고 없이 아래 보상을 바로 받아요 · 진주 200", tag: "편해요" },
         { id: "ad_bait", name: "광고 보고 미끼 20개", desc: "지금 마을 미끼 · 하루 5번", icon: "bait" },
         { id: "ad_coin", name: "광고 보고 코인 {coin}", desc: "지금 마을 5분 수입 · 하루 5번", coinMin: 5, icon: "coin" },
         { id: "ad_pearl", name: "광고 보고 진주 5개", desc: "하루 1번", icon: "pearl" },
@@ -26214,10 +26215,10 @@ Error generating stack: ` +
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
-          p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? Ot.coin : PEARL_ICON),
-          body(fillCoin(p.name, p), p.desc),
-          buy("▶ 광고 보기", p.name, adSoon),
-        ]),
+          p.won ? thumb(PEARL_ICON) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? Ot.coin : PEARL_ICON),
+          body(fillCoin(p.name, p), p.desc, p.tag),
+          p.won ? buy(won(p.won), `${p.name} ${won(p.won)}에 사기`) : buy("▶ 광고 보기", p.name, adSoon),
+        ], !!p.won),
       );
     return r.jsxs("div", {
       style: { display: "flex", flexDirection: "column", gap: 8, minHeight: "calc(var(--win-max-h) - 86px)" },

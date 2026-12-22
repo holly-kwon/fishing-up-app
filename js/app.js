@@ -25887,7 +25887,7 @@ Error generating stack: ` +
                 },
                 /* 하단 메뉴 높이 줄임 (2026-12-22): 위아래 여백 10→6px, 아이콘 36→26px, 글씨 14→12px, 간격 4→3px (약 74→53px) */
                 className: "relative flex flex-col items-center",
-                style: { gap: 3, paddingTop: 6, paddingBottom: 6, ...(l === v ? { background: "#1f7fc4" } : {}) },
+                style: { gap: 2, paddingTop: 5, paddingBottom: 5, ...(l === v ? { background: "#1f7fc4" } : {}) },
                 children: [
                   r.jsxs("span", {
                     className: "relative",
@@ -25896,7 +25896,7 @@ Error generating stack: ` +
                         src: O,
                         alt: "",
                         className: "object-contain",
-                        style: { width: 26, height: 26 },
+                        style: { width: 32, height: 32 } /* 아이콘 26→32px (2026-12-22, 너무 작아서) */,
                       }),
                       r.jsx(ld, { count: Ig[v] ?? 0 }),
                     ],

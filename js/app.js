@@ -19543,7 +19543,25 @@ Error generating stack: ` +
         return ax();
     }
   }
+  /* 진주 조개 펫 대사 (2026-12-22): 진주 조개를 데리고 있을 때 대기 중 대사의 절반. 낚시 중 반응 대사는 대기 때 어색해서 뺌 */
+  var PEARL_LINES = [
+      "(딸깍) …아무것도 안 봤어.",
+      "진주는 내 거야! 꼬옥.",
+      "물 따뜻하다~ 입이 저절로 헤— 열려.",
+      "내가 웃으면? 쪼개져. …딸깍.",
+      "조개구이 얘기한 사람 누구야? 👀",
+      "진주(眞珠)는 진짜 구슬이래. 그러니까 나도 진짜야!",
+      "나 바다 왕국 공주 진주 담당이었어. 그만뒀지만.",
+      "이 진주 하나면 미끼 백만 개! …는 거짓말.",
+      "진주는 조개가 모래알을 감싸서 만든 거래.",
+      "6월 탄생석이 진주래. 6월생 손~",
+    ],
+    curPetId = null;
   function ad(t, e) {
+    if (curPetId === "pearl_clam" && Math.random() < 0.5) {
+      let p = PEARL_LINES.filter((x) => x !== e);
+      return p[Math.floor(Math.random() * p.length)];
+    }
     for (let n = 0; n < 10; n++) {
       let i = Math.random() * 100,
         l = "fish";
@@ -22454,6 +22472,7 @@ Error generating stack: ` +
       headH = (k) => (we[k] ? we[k].boxH * (1 - we[k].headTop / 100) : 23.6),
       petShift = +(headH("hayoung") - headH(e.char)).toFixed(2),
       Hr = petById(e.activePet),
+      _petLine = (curPetId = Hr?.id ?? null) /* 펫별 대사 고르기용 */,
       titleBonus = calcTitleBonus(e);
     function Yr(v, M) {
       v.exp += Math.round(M * (1 + _s.exp + titleBonus.exp + (bdayBuff ? 0.3 : 0)));

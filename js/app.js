@@ -26245,7 +26245,7 @@ Error generating stack: ` +
     if (tab === "free")
       list = PEARL_SHOP.free.map((p) =>
         card(p.id, [
-          p.won ? (p.id === "noads" ? thumb("assets/design/icon_noads.webp", 44, 0.8) : thumb(PEARL_ICON)) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 40, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
+          p.won ? (p.id === "noads" ? thumb("assets/design/icon_noads.webp", 44, 0.8) : thumb(PEARL_ICON)) : p.icon === "bait" ? r.jsx("div", { style: { width: 52, height: 52, borderRadius: 12, background: "#fdf0f5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }, children: r.jsx(rg, { size: 36 /* 90% */, zone: effZone(t) }) }) : thumb(p.icon === "coin" ? "assets/design/coin_one.webp" /* 진주 1개 크기(66%)와 맞춘 코인 */ : p.id === "ad_pearl" ? "assets/design/pearl_ad5.webp" : PEARL_ICON),
           body(fillCoin(p.name, p), p.desc, p.tag),
           p.won ? buy(won(p.won), `${p.name} ${won(p.won)}에 사기`) : buy("▶ 광고 보기", p.name, adSoon),
         ], !!p.won),

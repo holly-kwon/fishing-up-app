@@ -26193,25 +26193,25 @@ Error generating stack: ` +
   var packCoins = (t, packs) => Math.max(1000, Math.round(((BAIT[effZone(t)]?.price ?? 1000) * packs) / 1000) * 1000),
     PEARL_ICON = "assets/design/icon_pearl.webp?v=3",
     PEARL_SHOP = {
-      /* 충전: 1진주 ≈ 11원. 금액대마다 처음 한 번은 진주 2배 */
+      /* 충전: 1진주 ≈ 11원. 100·500·1,000 묶음은 처음 한 번 진주 2배 (3,000·5,000 은 보너스만) */
       charge: [
         { id: "p100", won: 1100, pearl: 100, bonus: 0 },
         { id: "p500", won: 5500, pearl: 500, bonus: 50 },
         { id: "p1000", won: 11000, pearl: 1000, bonus: 150, tag: "인기" },
-        { id: "p3000", won: 33000, pearl: 3000, bonus: 600 },
-        { id: "p5000", won: 55000, pearl: 5000, bonus: 1250, tag: "최고 혜택" },
+        { id: "p3000", won: 33000, pearl: 3000, bonus: 600, noFirst: !0 },
+        { id: "p5000", won: 55000, pearl: 5000, bonus: 1250, tag: "최고 혜택", noFirst: !0 },
       ],
       /* 패스: 현금, 30일 */
       pass: [
         { id: "pass30", won: 5500, name: "낚시 패스 (30일)", items: ["구매 즉시 진주 300", "매일 진주 30 · 미끼 30개", "통발 자동 수거 · 자동 미끼", "패스 전용 프레임"], note: "30일 출석 시 진주 총 1,200개" },
       ],
-      /* 꾸미기: 진주 전용 (그림 준비 전). 보통 모바일 게임 꾸미기 한 벌 3,300~16,500원 구간 */
+      /* 꾸미기: 진주 전용 (그림 준비 전). 보통 모바일 게임 꾸미기 한 벌 3,300~13,200원 구간 */
       look: [
         { id: "l_frame", pearl: 300, name: "진주 프레임", kind: "프레임" },
         { id: "l_coordi", pearl: 800, name: "진주 공주 코디", nameJ: "진주 왕자 코디" /* 아빠 캐릭터 */, kind: "코디", coordi: "pearl" },
         { id: "l_wing", pearl: 1000, name: "진주 날개", kind: "날개", wing: "wing_pearl" },
         { id: "l_suit", pearl: 1200, name: "인어 슈트", kind: "전신슈트", suit: "suit_mermaid" },
-        { id: "l_pet", pearl: 1500, name: "진주 조개 펫", kind: "펫", pet: "pearl_clam" },
+        { id: "l_pet", pearl: 1100 /* 1,500 → 1,100: 능력치 효과 없는 꾸미기 펫이라 (2026-12-22) */, name: "진주 조개 펫", kind: "펫", pet: "pearl_clam" },
       ],
       /* 코인교환: 진주 → 코인. 지금 마을 미끼 묶음 값 기준, 많이 바꿀수록 조금 더 (미끼 묶음 상품은 겹쳐서 뺌) */
       util: [
@@ -26421,7 +26421,8 @@ Error generating stack: ` +
           p.id,
           [
             thumb(`assets/design/pearl_pack${pi + 1}.webp?v=4`) /* 진주 묶음 1~5단계 그림 (2026-12-22) */,
-            body(`진주 ${p.pearl.toLocaleString()}`, p.bonus ? `보너스 ${p.bonus.toLocaleString()} · 첫 구매 2배` : "첫 구매 2배", p.tag),
+            /* 첫 구매 2배는 100·500·1,000 묶음만 (큰 묶음까지 2배면 진주템을 한 번에 다 사고 남아서, 2026-12-22) */
+            body(`진주 ${p.pearl.toLocaleString()}`, [p.bonus ? `보너스 ${p.bonus.toLocaleString()}` : "", p.noFirst ? "" : "첫 구매 2배"].filter(Boolean).join(" · "), p.tag),
             buy(won(p.won), `진주 ${p.pearl}개 ${won(p.won)}에 사기`),
           ],
           !!p.tag,

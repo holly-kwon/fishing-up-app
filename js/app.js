@@ -25924,7 +25924,7 @@ Error generating stack: ` +
                 children: r.jsxs("div", {
                   className: "relative animate-[pop_.35s_ease-out] text-center",
                   onClick: (ev) => ev.stopPropagation(),
-                  style: { width: 276, padding: "46px 16px 16px", borderRadius: 24, background: "linear-gradient(180deg,#fffaf0 0%,#f3e6cc 100%)", border: "2.5px solid #e8c88a", boxShadow: "0 0 0 1px rgba(120,80,20,.3), 0 10px 24px rgba(0,0,0,.45)" },
+                  style: { width: 276, padding: "42px 16px 16px", borderRadius: 24, background: "linear-gradient(180deg,#fffaf0 0%,#f3e6cc 100%)", border: "2.5px solid #e8c88a", boxShadow: "0 0 0 1px rgba(120,80,20,.3), 0 10px 24px rgba(0,0,0,.45)" },
                   children: [
                     r.jsx("img", { src: `assets/story/${STORY_NPC[storyPop.s.ch - 1]}.webp`, alt: "", style: { position: "absolute", top: -38, left: "50%", transform: "translateX(-50%)", width: 76, height: 76, borderRadius: 999, background: "#fff7e6", border: "2.5px solid #e8c88a" } }),
                     r.jsx("div", { style: { display: "inline-block", padding: "5px 14px 4px", borderRadius: 999, background: "#e8d3a6", fontSize: 13, fontWeight: 900, color: "#6b4a1e", lineHeight: 1.1 }, children: storyPop.chEnd ? `${STORY_CH[storyPop.s.ch - 1]?.zone ?? ""} 이야기 완료!` : STORY_WHO[storyPop.s.ch - 1] }),

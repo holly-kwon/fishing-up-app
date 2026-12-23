@@ -25916,23 +25916,24 @@ Error generating stack: ` +
                 }),
               }),
             storyPop &&
-              r.jsx("button", {
-                "aria-label": "스토리 완료, 눌러서 닫기",
-                onClick: () => setStoryPop(null),
+              r.jsx("div", {
                 className: "absolute inset-0 flex items-center justify-center",
-                style: { zIndex: 30, background: "rgba(8,12,35,.5)" },
+                /* 스토리 창(창 z 20)보다 위, 화면 전체를 어둡게 */
+                style: { position: "fixed", inset: 0, zIndex: 9000, background: "rgba(8,12,35,.55)" },
+                onClick: () => setStoryPop(null),
                 children: r.jsxs("div", {
                   className: "relative animate-[pop_.35s_ease-out] text-center",
-                  style: { width: 270, padding: "44px 16px 16px", borderRadius: 24, background: "linear-gradient(180deg,#fffaf0 0%,#f3e6cc 100%)", border: "2.5px solid #e8c88a", boxShadow: "0 0 0 1px rgba(120,80,20,.3), 0 10px 24px rgba(0,0,0,.45)" },
+                  onClick: (ev) => ev.stopPropagation(),
+                  style: { width: 276, padding: "46px 16px 16px", borderRadius: 24, background: "linear-gradient(180deg,#3b5078 0%,#2a3c5e 60%,#22324f 100%)", border: "2.5px solid #e8c88a", boxShadow: "inset 0 1px 0 rgba(255,255,255,.2), 0 10px 24px rgba(0,0,0,.45)" },
                   children: [
-                    r.jsx("img", { src: `assets/story/${STORY_NPC[storyPop.s.ch - 1]}.webp`, alt: "", style: { position: "absolute", top: -34, left: "50%", transform: "translateX(-50%)", width: 72, height: 72, borderRadius: 999, background: "#fff7e6", border: "2.5px solid #e8c88a", boxShadow: "0 3px 6px rgba(60,40,10,.3)" } }),
-                    r.jsx("div", { className: "font-display leading-none", style: { position: "absolute", top: 34, left: "50%", transform: "translateX(-50%)", height: 24, display: "flex", alignItems: "center", padding: "3px 14px 0", borderRadius: 999, background: "linear-gradient(180deg,#f7a07a 0%,#ef7d55 48%,#e2633c 100%)", border: "1.5px solid #f4d9a8", fontSize: 13, whiteSpace: "nowrap", ...RIB_TXT }, children: storyPop.chEnd ? `${STORY_CH[storyPop.s.ch - 1]?.zone ?? ""} 이야기 완료` : STORY_WHO[storyPop.s.ch - 1] }),
-                    r.jsx("div", { className: "mt-3 rounded-2xl bg-white", style: { padding: "10px 12px", border: "1px solid #eadfc8", fontSize: 13.5, fontWeight: 700, color: "#3b2f1e", lineHeight: 1.45, wordBreak: "keep-all" }, children: storyPop.line }),
+                    r.jsx("img", { src: `assets/story/${STORY_NPC[storyPop.s.ch - 1]}.webp`, alt: "", style: { position: "absolute", top: -38, left: "50%", transform: "translateX(-50%)", width: 76, height: 76, borderRadius: 999, background: "#fff7e6", border: "2.5px solid #e8c88a" } }),
+                    r.jsx("div", { style: { fontSize: 14, fontWeight: 900, color: "#ffd76a", lineHeight: 1 }, children: storyPop.chEnd ? `${STORY_CH[storyPop.s.ch - 1]?.zone ?? ""} 이야기 완료!` : STORY_WHO[storyPop.s.ch - 1] }),
+                    r.jsx("div", { className: "mt-2.5 rounded-2xl", style: { padding: "11px 12px", background: "#fffaf0", fontSize: 14, fontWeight: 700, color: "#3b2f1e", lineHeight: 1.35, wordBreak: "keep-all" }, children: storyPop.line }),
                     r.jsxs("div", { className: "mt-2.5 flex flex-wrap justify-center gap-1.5", children: [
-                      r.jsx("span", { style: { fontSize: 12, fontWeight: 900, padding: "3px 10px", borderRadius: 999, background: "#e6f2fb", color: "#1e5a8a" }, children: `경험치 +${Rt(storyPop.xp)}` }),
-                      storyPop.item && r.jsx("span", { style: { fontSize: 12, fontWeight: 900, padding: "3px 10px", borderRadius: 999, background: "#fff1d6", color: "#9a5b10" }, children: storyPop.item }),
+                      r.jsx("span", { style: { fontSize: 12.5, fontWeight: 900, padding: "4px 11px", borderRadius: 999, background: "rgba(108,196,255,.18)", border: "1px solid rgba(108,196,255,.55)", color: "#bfe6ff" }, children: `경험치 +${Rt(storyPop.xp)}` }),
+                      storyPop.item && r.jsx("span", { style: { fontSize: 12.5, fontWeight: 900, padding: "4px 11px", borderRadius: 999, background: "rgba(255,215,106,.16)", border: "1px solid rgba(255,215,106,.55)", color: "#ffe39a" }, children: storyPop.item }),
                     ] }),
-                    r.jsx("div", { className: "mt-3", style: { fontSize: 11, color: "#8a7a5c", fontWeight: 700 }, children: "눌러서 닫기" }),
+                    r.jsx("div", { className: "mt-3.5 flex justify-center", children: r.jsx(Qt, { tone: "blue", onClick: () => setStoryPop(null), style: { minWidth: 120 }, children: "확인" }) }),
                   ],
                 }),
               }),
@@ -31569,7 +31570,7 @@ Error generating stack: ` +
           className: "relative overflow-hidden rounded-2xl",
           style: { height: 92, border: "2px solid #e8c88a", background: "#2a3c5e" },
           children: [
-            r.jsx("img", { src: zoneBg(Math.min(10, ch)), alt: "", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 74%" } }) /* 물 부분 */,
+            r.jsx("img", { src: zoneBg(Math.min(10, ch)), alt: "", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 62%" } }) /* 물 부분 */,
             r.jsx("div", { style: { position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(20,30,55,0) 30%,rgba(20,30,55,.78) 100%)" } }),
             r.jsxs("div", {
               style: { position: "absolute", left: 12, bottom: 9, color: "#fff" },

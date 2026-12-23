@@ -22757,15 +22757,15 @@ Error generating stack: ` +
         (dd.current = performance.now()),
         i("casting"),
         Snd("cast"),
-        /* 던질 때 말풍선 (2026-12-23): '낚싯줄이 날아갑니다' 대신, 방금 스토리 진행이 바뀌었으면 그 소식(진행 수·보상)을 보여 줌 */
+        /* 던질 때 말풍선 (2026-12-23): '낚싯줄이 날아갑니다'는 뺌. 스토리 진행이 바뀌었으면 찌가 물에 닿을 때 그 소식을 보여 줌 */
         (castHintRef.current = stHintPend.current),
         (stHintPend.current = null),
-        castHintRef.current && m(castHintRef.current, 4500),
         Or(640, () => {
           (Snd("splash"),
             ys(Date.now()),
             i("waiting"),
-            !castHintRef.current && m("찌를 던졌어요… 입질을 기다리는 중…"),
+            /* 찌가 물에 닿을 때: 스토리 소식이 있으면 그걸, 없으면 기다리는 중 문구 */
+            m(castHintRef.current ?? "찌를 던졌어요… 입질을 기다리는 중…", castHintRef.current ? 4500 : 3000),
             (() => {
               let now = performance.now(),
                 W = 2200 + Math.random() * 3300,

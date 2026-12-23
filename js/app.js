@@ -33677,10 +33677,15 @@ Error generating stack: ` +
               let de = document.documentElement, cs = getComputedStyle(de), root = document.querySelector("[data-generated-space-root]"),
                 pr = document.createElement("div");
               pr.style.cssText = "position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden";
+              let fx = document.createElement("div");
+              fx.style.cssText = "position:fixed;inset:0;visibility:hidden;pointer-events:none";
               document.body.appendChild(pr);
-              let pcs = getComputedStyle(pr), sat = pcs.paddingTop, sab = pcs.paddingBottom;
+              document.body.appendChild(fx);
+              let pcs = getComputedStyle(pr), sat = pcs.paddingTop, sab = pcs.paddingBottom, fxh = Math.round(fx.getBoundingClientRect().height);
               pr.remove();
-              return `화면 ih${innerHeight} iw${innerWidth} sh${screen.height} sw${screen.width} vv${Math.round(visualViewport?.height ?? 0)} root${Math.round(root?.getBoundingClientRect().height ?? 0)} apph${cs.getPropertyValue("--app-h") || "-"} vh${cs.getPropertyValue("--vh") || "-"} z${de.style.zoom || 1} st${de.classList.contains("app-standalone") ? 1 : 0} sat${sat} sab${sab}`;
+              fx.remove();
+              let rr = root?.getBoundingClientRect();
+              return `화면 ih${innerHeight} iw${innerWidth} sh${screen.height} sw${screen.width} ch${de.clientHeight} vv${Math.round(visualViewport?.height ?? 0)}/${Math.round(visualViewport?.offsetTop ?? 0)} fix${fxh} root${Math.round(rr?.top ?? 0)}+${Math.round(rr?.height ?? 0)} apph${cs.getPropertyValue("--app-h") || "-"} vh${cs.getPropertyValue("--vh") || "-"} z${de.style.zoom || 1} st${de.classList.contains("app-standalone") ? 1 : 0} sat${sat} sab${sab}`;
             } catch (x) {
               return "화면 진단 실패";
             }

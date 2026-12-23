@@ -33652,6 +33652,51 @@ Error generating stack: ` +
       ],
     });
   }
+  /* 화면 맞춤 시험 (2026-12-23 임시, 마스터만): 홈 화면 앱이 켠 뒤 874 → 812 로 짧아지는데(ih812 vh8.74 apph-) 어떤 방법으로 다시 차는지 폰에서 눌러 본다.
+     원인을 찾으면 지울 것. 앱을 껐다 켜면 전부 원래대로 */
+  function ScreenFitTest() {
+    let [sel, setSel] = H.useState(0),
+      [, tick] = H.useState(0);
+    let run = (k) => {
+      let de = document.documentElement, bd = document.body, root = document.querySelector("[data-generated-space-root]"),
+        sh = Math.max(screen.width, screen.height) + "px", vp = document.querySelector('meta[name="viewport"]');
+      de.style.height = de.style.overflow = bd.style.height = bd.style.overflow = root.style.transform = "";
+      de.style.removeProperty("--app-h");
+      if (k === 1 || k === 3) {
+        de.style.setProperty("--app-h", sh);
+        root.style.transform = "translateZ(0)"; /* 창·팝업(fixed)도 늘린 틀을 따라가게 */
+      }
+      if (k === 3) {
+        de.style.height = bd.style.height = sh;
+        de.style.overflow = bd.style.overflow = "visible";
+      }
+      if (k === 2 && vp) {
+        let full = vp.getAttribute("content");
+        vp.setAttribute("content", full.replace(/,?\s*viewport-fit=cover/, ""));
+        window.setTimeout(() => vp.setAttribute("content", full), 300);
+      }
+      setSel(k);
+      window.setTimeout(() => tick((n) => n + 1), 900);
+    };
+    let rr = document.querySelector("[data-generated-space-root]")?.getBoundingClientRect();
+    return r.jsxs("div", {
+      style: { textAlign: "center" },
+      children: [
+        r.jsx("div", {
+          style: { display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 },
+          children: ["원래대로", "방법 1", "방법 2", "방법 3"].map((nm, k) =>
+            r.jsx("button", {
+              type: "button",
+              onClick: () => run(k),
+              style: { minHeight: 0, padding: "8px 0", borderRadius: 12, fontSize: 12, fontWeight: 900, background: sel === k ? "#1e3a8a" : "#fff", color: sel === k ? "#fff" : "#475569", border: "1px solid #e2cba0" },
+              children: nm,
+            }, k),
+          ),
+        }),
+        r.jsx("div", { style: { marginTop: 4, fontSize: 10, color: "#a59a8c" }, children: `화면 맞춤 시험 ${sel} · ih${innerHeight} root${Math.round(rr?.height ?? 0)}` }),
+      ],
+    });
+  }
   function K3({
     update: t,
     say: e,
@@ -33691,6 +33736,7 @@ Error generating stack: ` +
             }
           })(),
         }),
+        isAdmin() && r.jsx(ScreenFitTest, {}) /* 임시: 화면 높이 원인 찾기 */,
         /* 버전 표시: index.html 의 app.js?v=N 을 100으로 나눠 v1.88 처럼 보여 줌 */
         r.jsx("p", {
           className: "font-sans",

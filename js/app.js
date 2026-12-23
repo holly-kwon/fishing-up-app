@@ -31920,7 +31920,7 @@ Error generating stack: ` +
     let out = [], top = Math.min(50, v.lv ?? 1),
       txt = (s, pre) => {
         let t = `${pre} ${s.c.replace(/ \(열린 뒤\)$/, "")}`, val = storyVal(v, s), g = storyGoal(s);
-        if (g > 1 && !["combo", "bobberLv", "rod", "house"].includes(s.d.t)) t += ` (${Math.min(val, g)}/${g})`;
+        if (g > 1 && !["bobberLv", "rod", "house"].includes(s.d.t)) t += ` (${Math.min(val, g)}/${g})`;
         return fits3(t) ? t : `${pre} ${STORY_CH[s.ch - 1]?.zone ?? ""} 이야기`;
       };
     let n = storyClaimN(v);
@@ -31933,7 +31933,12 @@ Error generating stack: ` +
         let s = storyCur(v, L);
         if (s && !storyOk(v, s)) { pick = s; break; }
       }
-    if (pick && !storyOk(v, pick) && (!fishOnly || ST_FISHING.includes(pick.d.t))) out.push(txt(pick, "진행 스토리:"));
+    if (pick && !storyOk(v, pick) && (!fishOnly || ST_FISHING.includes(pick.d.t))) {
+      /* 그 마을에서만 세는 미션인데 다른 마을에 있으면 (2026-12-23) */
+      let zn = STORY_CH[pick.ch - 1]?.zone ?? "";
+      if ([...STORY_ZT, "fcnt", "fcm", "fall", "fany", "fsum"].includes(pick.d.t) && (v.zone ?? 1) !== pick.ch) out.push(`${zn} 스토리 하는 중이야! ${zn}에 가야 진행돼`);
+      else out.push(txt(pick, "진행 스토리:"));
+    }
     return out;
   }
   /* 스토리 경험치: 배율 없이 그대로 (만렙 바퀴 처리는 Yr 와 같음) */

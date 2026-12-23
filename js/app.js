@@ -14939,9 +14939,11 @@ Error generating stack: ` +
      마스터 계정만 들어가서 볼 수 있다(구매 버튼은 전부 '정식 오픈 후' 안내). 정식 오픈은 PEARL_ON = true */
   var PEARL_NAV = true,
     pearlOpen = () => PEARL_ON || isAdmin();
-  /* 스토브 무료 출시 (2026-12-22): 우편함 없음(MAIL_ON), 이벤트 마을(산타·새해) 없음(EVENTS_ON).
-     주간 랭킹 보상(왕관 프레임·특수 미끼)은 우편 대신 정산 때 바로 지급한다. 다시 켜려면 true 로 */
-  var MAIL_ON = false,
+  /* 스토브 무료 출시 (2026-12-22): 이벤트 마을(산타·새해) 없음(EVENTS_ON).
+     우편함(MAIL_ON)은 2026-12-23 다시 켬: 주간 랭킹 보상(왕관 프레임·특수 미끼)을 점수와 함께 우편으로 받는다.
+     모두에게 가는 공지·업데이트 우편(MAIL_LIST)은 스토브 버전에서는 안 보냄(MAIL_PUBLIC) */
+  var MAIL_ON = true,
+    MAIL_PUBLIC = false,
     EVENTS_ON = false;
   /* 자동 낚시 보조: AI가 하는 계정(꼬봉·미피·로드)만. 화면을 보고 누르는 지연 때문에 계속 Miss가 나서,
      입질이 오면 알아서 당기고 게이지는 초록 칸 가운데에서 알아서 멈춘다(보스 공격 포함). 다른 계정은 그대로. */
@@ -21397,6 +21399,8 @@ Error generating stack: ` +
       bigMail: null,
       bigLastWeek: null,
       bigLastPos: null,
+      rankLastScore: null /* 주간 보스 점수 (정산 우편에 씀) */,
+      bigLastCm: null /* 주간 대어 기록 cm (정산 우편에 씀) */,
       weeklyCombo: 0,
       weeklyRankWeek: currentRankWeek(),
       emperorFrame: !1,
@@ -22267,6 +22271,8 @@ Error generating stack: ` +
         staleTime: 45000,
       }),
       curLvRank = rankQ.data?.players?.find((p) => p.is_me)?.rank ?? null,
+      /* 내 이번 주 보스 점수 (서버 랭킹 기준). 정산 우편에 '몇 점으로 몇 위'를 쓰려고 순위와 함께 저장 */
+      curLvScore = rankQ.data?.players?.find((p) => p.is_me)?.boss_score ?? null,
       /* 주간 대어 대회 내 순위 (기록이 있을 때만) */
       bigQ = Ys({
         queryKey: ["ranking", "big"],
@@ -22276,6 +22282,7 @@ Error generating stack: ` +
       }),
       bigMe = bigQ.data?.players?.find((p) => p.is_me),
       curBigRank = bigMe && Number(bigMe.big_cm) > 0 ? bigMe.rank : null,
+      curBigCm = bigMe && Number(bigMe.big_cm) > 0 ? Number(bigMe.big_cm) : null,
       [rankChanged, setRankChanged] = H.useState(!1);
     H.useEffect(() => {
       if (e) {
@@ -22310,13 +22317,13 @@ Error generating stack: ` +
       } catch {}
       if (e) {
         let wk = currentRankWeek();
-        if (e.rankLastWeek !== wk || e.rankLastLvPos !== curLvRank) {
+        if (e.rankLastWeek !== wk || e.rankLastLvPos !== curLvRank || (curLvScore != null && e.rankLastScore !== curLvScore)) {
           let settledWin = e.rankLastWeek != null && e.rankLastWeek < wk && e.rankLastLvPos >= 1 && e.rankLastLvPos <= 3,
             settledLose = e.rankLastWeek != null && e.rankLastWeek < wk && !(e.rankLastLvPos >= 1 && e.rankLastLvPos <= 3);
           Dt((Z) => {
             if (settledWin) {
               /* 왕관 프레임은 우편으로 지급: 우편함에서 받으면 이번 주 동안 사용 (우편함이 없으면 바로 지급) */
-              if (MAIL_ON) Z.rankMail = { week: wk, pos: e.rankLastLvPos };
+              if (MAIL_ON) Z.rankMail = { week: wk, pos: e.rankLastLvPos, score: e.rankLastScore ?? null };
               else ((Z.rankCrown = !0), (Z.rankCrownWeek = wk));
             } else if (settledLose) {
               Z.rankCrown = !1;
@@ -22324,29 +22331,31 @@ Error generating stack: ` +
             }
             Z.rankLastWeek = wk;
             Z.rankLastLvPos = curLvRank;
+            if (curLvScore != null) Z.rankLastScore = curLvScore;
             return Z;
           });
-          if (settledWin) Se(MAIL_ON ? `🏆 주간 보스 랭킹 ${e.rankLastLvPos}위! 우편함에서 랭킹 왕관 프레임을 받아요` : `🏆 주간 보스 랭킹 ${e.rankLastLvPos}위! 랭킹 왕관 프레임을 받았어요 (프로필 프레임에서 착용)`);
+          if (settledWin) Se(MAIL_ON ? `🏆 주간 보스 랭킹 ${e.rankLastLvPos}위${e.rankLastScore != null ? ` (${e.rankLastScore}점)` : ""}! 우편함에서 랭킹 왕관 프레임을 받아요` : `🏆 주간 보스 랭킹 ${e.rankLastLvPos}위! 랭킹 왕관 프레임을 받았어요 (프로필 프레임에서 착용)`);
           if (settledLose && e.rankCrown) Se("👑 보스 랭킹 4위 이하로 밀려 랭킹 왕관 프레임이 잠겼어요");
         }
       }
-    }, [curLvRank, l, e?.weeklyBossScore]);
+    }, [curLvRank, curLvScore, l, e?.weeklyBossScore]);
     /* 주간 대어 대회 정산: 지난주 마지막으로 본 순위가 1~3위면 이번 주 우편으로 특수 미끼 */
     H.useEffect(() => {
       if (!e || !bigQ.isSuccess) return;
       let wk = currentRankWeek();
-      if (e.bigLastWeek === wk && e.bigLastPos === curBigRank) return;
+      if (e.bigLastWeek === wk && e.bigLastPos === curBigRank && (curBigCm == null || e.bigLastCm === curBigCm)) return;
       let win = e.bigLastWeek != null && e.bigLastWeek < wk && e.bigLastPos >= 1 && e.bigLastPos <= 3,
         pos = e.bigLastPos;
       Dt((Z) => {
-        if (win && MAIL_ON) Z.bigMail = { week: wk, pos };
+        if (win && MAIL_ON) Z.bigMail = { week: wk, pos, cm: e.bigLastCm ?? null };
         else if (win) Z.specialBait = (Z.specialBait ?? 0) + (BIG_PRIZE[pos - 1] ?? 0) /* 우편함 없음: 바로 지급 */;
         Z.bigLastWeek = wk;
         Z.bigLastPos = curBigRank;
+        Z.bigLastCm = curBigCm;
         return Z;
       });
-      if (win) Se(MAIL_ON ? `🐟 주간 대어 대회 ${pos}위! 우편함에서 특수 미끼를 받아요` : `🐟 주간 대어 대회 ${pos}위! 특수 미끼 ${BIG_PRIZE[pos - 1] ?? 0}개를 받았어요`);
-    }, [bigQ.isSuccess, curBigRank, !!e]);
+      if (win) Se(MAIL_ON ? `🐟 주간 대어 대회 ${pos}위${e.bigLastCm ? ` (${e.bigLastCm}cm)` : ""}! 우편함에서 특수 미끼를 받아요` : `🐟 주간 대어 대회 ${pos}위! 특수 미끼 ${BIG_PRIZE[pos - 1] ?? 0}개를 받았어요`);
+    }, [bigQ.isSuccess, curBigRank, curBigCm, !!e]);
     /* 피싱상자(만렙 뒤 1바퀴마다) 받으면 알림 */
     const boxSeen = H.useRef(null);
     H.useEffect(() => {
@@ -28555,7 +28564,7 @@ Error generating stack: ` +
     return {
       id: "rank_crown_" + rm.week,
       title: `🏆 주간 보스 랭킹 ${rm.pos}위 달성!`,
-      desc: `지난주(${md(wkStart - 7 * 86400000)}~${md(wkStart - 86400000).replace(/^\d+월 /, "")}) 주간 보스 랭킹 ${rm.pos}위를 달성했어요.\n축하 선물로 랭킹 왕관 프레임을 보내드려요.`,
+      desc: `지난주(${md(wkStart - 7 * 86400000)}~${md(wkStart - 86400000).replace(/^\d+월 /, "")}) 주간 보스 랭킹 ${rm.score != null ? `${rm.score}점으로 ` : ""}${rm.pos}위를 달성했어요.\n축하 선물로 랭킹 왕관 프레임을 보내드려요.`,
       untilLabel: `${md(wkStart + 6 * 86400000)}(일)까지`,
       untilMs: kstDayEnd(wkStart + 6 * 86400000),
       crownWeek: rm.week,
@@ -28570,7 +28579,7 @@ Error generating stack: ` +
     return {
       id: "rank_big_" + rm.week,
       title: `🐟 주간 대어 대회 ${rm.pos}위 달성!`,
-      desc: `지난주(${md(wkStart - 7 * 86400000)}~${md(wkStart - 86400000).replace(/^\d+월 /, "")}) 대어 대회(${bf.name})에서 ${rm.pos}위를 했어요.\n축하 선물로 특수 미끼 ${n}개를 보내드려요.`,
+      desc: `지난주(${md(wkStart - 7 * 86400000)}~${md(wkStart - 86400000).replace(/^\d+월 /, "")}) 대어 대회(${bf.name})에서 ${rm.cm ? `${rm.cm}cm로 ` : ""}${rm.pos}위를 했어요.\n축하 선물로 특수 미끼 ${n}개를 보내드려요.`,
       untilLabel: `${md(wkStart + 6 * 86400000)}(일)까지`,
       untilMs: kstDayEnd(wkStart + 6 * 86400000),
       specialBait: n,
@@ -28600,7 +28609,7 @@ Error generating stack: ` +
     let md = new Date(Date.now() + 32400000).toISOString().slice(5, 10),
       hr = Number(new Date(Date.now() + 32400000).toISOString().slice(11, 13)),
       /* fromHour: 첫날 이 시각(한국 시간)부터 보임 */
-      l = MAIL_LIST.filter((m) => md >= m.from && md <= m.until && !(m.fromHour && md === m.from && hr < m.fromHour));
+      l = (MAIL_PUBLIC ? MAIL_LIST : []).filter((m) => md >= m.from && md <= m.until && !(m.fromHour && md === m.from && hr < m.fromHour));
     if (t?.bigMail && t.bigMail.week === currentRankWeek()) l = [bigPrizeMail(t.bigMail), ...l];
     return t?.rankMail && t.rankMail.week === currentRankWeek() ? [rankCrownMail(t.rankMail), ...l] : l;
   }

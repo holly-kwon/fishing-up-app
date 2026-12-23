@@ -23690,14 +23690,14 @@ Error generating stack: ` +
                       style: { position: "relative", zIndex: 10, gap: 2, maxWidth: bdayBuff ? 262 : 224 },
                       children: [
                         r.jsxs("div", {
-                          className: "flex items-center gap-1.5",
+                          className: "relative flex items-center", style: { gap: 4 } /* 책 칩까지 통발 버튼과 안 겹치게 좁힘 */,
                           children: [
                             r.jsxs("button", {
                           "aria-label": "낚시터 이동",
                           onClick: () => s("spot"),
                           className:
-                            "flex min-h-0 items-center gap-1.5 rounded-full py-1.5 pr-3 pl-2 text-left text-white",
-                          style: { ...na },
+                            "flex min-h-0 items-center gap-1 rounded-full py-1.5 text-left text-white",
+                          style: { ...na, paddingLeft: 6, paddingRight: 8 },
                           children: [
                             r.jsxs("svg", {
                               viewBox: "0 0 24 24",
@@ -23713,7 +23713,7 @@ Error generating stack: ` +
                             }),
                             r.jsx("span", {
                               className:
-                                "min-w-0 flex-1 truncate text-[15px] font-bold",
+                                "min-w-0 flex-1 truncate text-[14px] font-bold",
                               /* Jua 글꼴은 위로 떠 보여서 살짝 내림 */
                               style: { lineHeight: 1, paddingTop: 3 },
                               children: qr.name,
@@ -23735,9 +23735,9 @@ Error generating stack: ` +
                                 "aria-label": "스토리 보기",
                                 onClick: () => s("story"),
                                 className: `relative flex min-h-0 shrink-0 items-center rounded-full text-white ${cl ? "animate-pulse" : ""}`,
-                                style: { ...na, gap: 3, padding: "4px 9px 4px 5px" },
+                                style: { ...na, gap: 2, padding: "4px 7px 4px 4px" },
                                 children: [
-                                  r.jsx("img", { src: "assets/story/book.webp", alt: "", style: { width: 22, height: 22, objectFit: "contain" } }),
+                                  r.jsx("img", { src: "assets/story/book.webp", alt: "", style: { width: 20, height: 20, objectFit: "contain" } }),
                                   r.jsx("span", { className: "text-[13px] font-bold", style: { lineHeight: 1, paddingTop: 3 }, children: `${dn}/${list.length}` }),
                                   cl && r.jsx("span", { style: { position: "absolute", top: -2, right: -2, width: 10, height: 10, borderRadius: 999, background: "#ef4444", border: "1.5px solid #fff" } }),
                                 ],
@@ -23750,7 +23750,7 @@ Error generating stack: ` +
                                 "aria-label": "생일 버프 보기",
                                 onClick: () => setBdayPop(!0),
                                 className: "flex min-h-0 shrink-0 items-center justify-center rounded-full",
-                                style: { width: 32, height: 32, fontSize: 24, lineHeight: 1, background: "transparent", border: "none", filter: "drop-shadow(0 1px 2px rgba(0,0,0,.45))", animation: "bounce 0.9s infinite" },
+                                style: { position: "absolute", left: -10, top: -14, width: 26, height: 26, fontSize: 19, lineHeight: 1, background: "transparent", border: "none", filter: "drop-shadow(0 1px 2px rgba(0,0,0,.45))", animation: "bounce 0.9s infinite" } /* 책 칩이 생겨 자리가 없어서 마을 칩 왼쪽 위에 얹음 */,
                                 children: "🎂",
                               }),
                           ],
@@ -31589,13 +31589,18 @@ Error generating stack: ` +
               className: "flex shrink-0 flex-col items-center",
               style: { width: 64 },
               children: [
-                r.jsx("img", { src: `assets/story/${STORY_NPC[ch - 1]}.webp`, alt: STORY_WHO[ch - 1], style: { width: 60, height: 60, borderRadius: 999, background: "#fff7e6", border: "2px solid #e8c88a", objectFit: "cover" } }),
+                /* 얼굴: 원 배경 위에 그림을 자르지 않고 올림 (몸이 원에 잘리지 않게) */
+                r.jsxs("div", { style: { position: "relative", width: 64, height: 64 }, children: [
+                  r.jsx("div", { style: { position: "absolute", left: 4, right: 4, bottom: 0, top: 8, borderRadius: 999, background: "#fff7e6", border: "2px solid #e8c88a" } }),
+                  r.jsx("img", { src: `assets/story/${STORY_NPC[ch - 1]}.webp`, alt: STORY_WHO[ch - 1], style: { position: "absolute", left: 0, bottom: 0, width: 64, height: 64, objectFit: "contain" } }),
+                ] }),
                 r.jsx("div", { style: { marginTop: 3, fontSize: 10, fontWeight: 900, color: "#7a5a2a", textAlign: "center", lineHeight: 1.15, wordBreak: "keep-all" }, children: STORY_WHO[ch - 1] }),
               ],
             }),
             r.jsx("div", {
               className: "relative flex-1 rounded-2xl bg-white",
-              style: { padding: "10px 12px", border: "1px solid #eadfc8", fontSize: 13.5, fontWeight: 700, color: "#3b2f1e", lineHeight: 1.45, wordBreak: "keep-all", boxShadow: "0 1px 0 rgba(120,90,40,.12)" },
+              /* 대사: 얼굴 높이에 맞춰 세로 가운데 */
+              style: { display: "flex", alignItems: "center", minHeight: 64, padding: "9px 12px", border: "1px solid #eadfc8", fontSize: 13.5, fontWeight: 700, color: "#3b2f1e", lineHeight: 1.4, wordBreak: "keep-all", boxShadow: "0 1px 0 rgba(120,90,40,.12)" },
               children: storyLine(t, lineS),
             }),
           ],

@@ -16215,7 +16215,7 @@ Error generating stack: ` +
     /* 진주 조개 펫 (2026-12-22, 진주템): 펫 상점 목록(Li)에는 없음 — 상점 코디 > 진주템에서만. 진주템이라 능력치 효과 없음 */
     PEARL_PET = { id: "pearl_clam", name: "진주 조개", emoji: "\uD83E\uDDAA", color: "#f9a8d4", cost: 0, bonus: "", expBonus: 0, sellBonus: 0, rareBonus: 0 },
     petById = (id) => Li.find((v) => v.id === id) ?? (id === PEARL_PET.id ? PEARL_PET : void 0),
-    Gi = "골든애플스네일",
+    Gi = "물고기대마왕",
     /* 레벨업 필요 경험치: Lv.20까지 1.42배씩, 그 뒤로는 1.12배씩(우주마을 뒤로 새 마을이 없어서 완만하게) */
     /* 레벨 1칸에 필요한 경험치 (2026-12-20). 마을 구간마다 고정: 그 마을 물고기 평균 경험치 × 낚시 횟수
        (1렙당 초보 40 · 재용 80 · 하영 120 · 예리 160 · 우주 220 · 유령 320 · 토이 440번, 잡동사니·놓침 감안 0.765).

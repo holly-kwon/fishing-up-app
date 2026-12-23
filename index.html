@@ -32,11 +32,9 @@
           var w = window.innerWidth, h = window.innerHeight, key;
           /* 홈 화면 앱(iOS, 상태바 투명): 화면은 맨 위(상태바 밑)부터 그리는데 innerHeight 는 "화면 - 상태바"(예 874 → 812)로 알려 줘서
              아래 상태바 높이만큼이 비었다 (2026-12-22 진단: ih812 sh874 sat62). 세로 화면이고 차이가 나면 실제 화면 높이로 채운다 */
-          /* 2026-12-23: 같은 홈 화면 앱인데 열 때마다 innerHeight 가 꽉 찬 값/짧은 값으로 달라서 화면 길이가 들쭉날쭉했다
-             → 세로 홈 화면 앱이면 innerHeight 를 믿지 않고 늘 실제 화면 높이(screen)로 채운다 */
           if (standalone && w < 500) {
             var sh = Math.max(screen.width, screen.height), sw = Math.min(screen.width, screen.height);
-            if (w <= sw + 1) {
+            if (w <= sw + 1 && sh > h + 20) {
               h = sh;
               de.style.setProperty("--app-h", sh + "px");
             } else de.style.removeProperty("--app-h");
@@ -75,12 +73,6 @@
         fit();
         window.addEventListener("resize", fit);
         window.addEventListener("orientationchange", fit);
-        /* 앱으로 돌아올 때·늦게 값이 바뀔 때도 다시 맞춤 (--vh 도 다시 넣게 last 초기화) */
-        function refit() { last = ""; fit(); }
-        window.addEventListener("pageshow", refit);
-        document.addEventListener("visibilitychange", function () { if (!document.hidden) refit(); });
-        setTimeout(refit, 400);
-        setTimeout(refit, 1500);
         /* 아이폰 웹앱(홈 화면): 키보드가 닫힌 뒤 화면이 위로 밀린 채 남으면, 보이는 자리와 눌리는 자리가 어긋난다
            (설정 누르면 특수 미끼가 켜지는 식). 키보드가 닫히거나 앱으로 돌아올 때마다 스크롤을 0으로 되돌린다 */
         function unshift() {
@@ -133,7 +125,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/sound.js?v=27"></script>
     <script src="js/online.js?v=102"></script>
-    <script src="js/app.js?v=393"></script>
+    <script src="js/app.js?v=394"></script>
     <!-- 새 버전 자동 반영: 사파리가 예전 index.html을 들고 있어도, version.json(캐시 안 씀)을 보고
          버전이 바뀌었으면 즉시 강제 업데이트(차단 오버레이 + 자동 새로고침). 배포할 때 version.json 의 v 를 app.js?v= 와 같은 숫자로 올릴 것 -->
     <script>

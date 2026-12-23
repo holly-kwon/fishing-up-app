@@ -33668,6 +33668,24 @@ Error generating stack: ` +
         r.jsx(SoundToggles, {}),
         r.jsx(ChatBlockList, { say: e }),
         r.jsx(LegalLinks, { say: e }),
+        /* 화면 진단 (2026-12-23 임시): 홈 화면 앱 화면 길이가 들쭉날쭉한 원인 찾기용 숫자 */
+        r.jsx("p", {
+          className: "font-sans",
+          style: { margin: "2px 0 0", textAlign: "center", fontSize: 10, lineHeight: "13px", color: "#a59a8c", wordBreak: "break-all" },
+          children: (() => {
+            try {
+              let de = document.documentElement, cs = getComputedStyle(de), root = document.querySelector("[data-generated-space-root]"),
+                pr = document.createElement("div");
+              pr.style.cssText = "position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden";
+              document.body.appendChild(pr);
+              let pcs = getComputedStyle(pr), sat = pcs.paddingTop, sab = pcs.paddingBottom;
+              pr.remove();
+              return `화면 ih${innerHeight} iw${innerWidth} sh${screen.height} sw${screen.width} vv${Math.round(visualViewport?.height ?? 0)} root${Math.round(root?.getBoundingClientRect().height ?? 0)} apph${cs.getPropertyValue("--app-h") || "-"} vh${cs.getPropertyValue("--vh") || "-"} z${de.style.zoom || 1} st${de.classList.contains("app-standalone") ? 1 : 0} sat${sat} sab${sab}`;
+            } catch (x) {
+              return "화면 진단 실패";
+            }
+          })(),
+        }),
         /* 버전 표시: index.html 의 app.js?v=N 을 100으로 나눠 v1.88 처럼 보여 줌 */
         r.jsx("p", {
           className: "font-sans",

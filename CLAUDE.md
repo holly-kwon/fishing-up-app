@@ -11,7 +11,7 @@
   설정 화면: 계정(닉네임·외형 변경·로그아웃), 효과음/배경음악, 처음부터 다시 시작.
 - 랭킹: DB 함수 get_ranking(`supabase/ranking.sql`), 레벨·물고기·최고 콤보·도감 순위.
 - 명예의 전당: 랭킹 탭(주간 보스·콤보·대어) 맨 위에 역대 1위 한 명 고정. DB 함수 get_hall_of_fame + 표 hall_of_fame(`supabase/hall_of_fame.sql`).
-  누가 탭을 열 때 지금 1위(본인·마스터·AI 제외)가 기록보다 높으면 바뀐다. 함수가 없으면 카드만 안 보인다.
+  누가 탭을 열 때 지금 1위(AI 제외, 본인 줄은 마스터만)가 기록보다 높으면 바뀐다. 함수가 없으면 카드만 안 보인다.
 - 마스터는 캐릭터가 아니라 계정 권한: DB `profiles.is_admin`. 코드에서는 `isAdmin()`.
   마스터 혜택: 펫 전부·전 아이템 보유. (디자인 시트·착용 테스트 메뉴는 설정에서 뺐다. 코드는 남아 있음)
 - DB 구조·보안 규칙은 `supabase/schema.sql`(Supabase SQL Editor에서 실행). 표: profiles, saves.

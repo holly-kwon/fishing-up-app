@@ -12,7 +12,7 @@
 - 랭킹: DB 함수 get_ranking(`supabase/ranking.sql`), 레벨·물고기·최고 콤보·도감 순위.
 - 핫타임: 초보마을을 빼고 냇가마을부터 돎. 냇가마을을 못 연 사람은 핫타임 없음(`hotCycZone`).
 - 통발: 마을은 고르지 않고 늘 연 마을 중 가장 높은 마을(`openTopZone`). Lv.5부터 기본 통발이 설치 없이 늘 적용(`trapBase`). 미끼 통발이 비거나 미끼를 수거하면 기본 통발로 돌아감. 쌓이는 건 게임 밖에 있을 때만. 기본 통발 상태에서 바로 미끼를 설치할 수 있고, 잡힌 게 있으면 자동으로 먼저 수확. 통발 창: 그림은 제목 옆, 미끼 5칸씩, 수확·설치 버튼은 줄 안.
-- 수족관 이웃(예전 '단골'): 이웃 목록에 '서로 이웃' 표시, 서로 이웃끼리 1:1 대화(`DmSheet`, `FDm`). 이웃 마실가기는 '이웃' 탭이 먼저, '추천이웃' 탭. 1:1은 수족관의 '💬 1:1 대화' 버튼 → 목록(`DmListSheet`, 서로 이웃만, 마지막 대화 최신순: get_dm_list 의 last_at, 서버 SQL 실행 전에는 새 메시지 있는 사람 먼저). 하단 펫·수족관 뱃지 = 안 읽은 1:1 개수 + 수족관 알림이 있으면 1. DB `supabase/direct_chat.sql`(get_dm_list 등)은 서버에 실행됨. `chat_safety.sql` 을 다시 실행하면 `direct_chat.sql` 도 다시 실행. `privacy.html` 에 1:1 대화 항목·30일 보관 안내.
+- 수족관 이웃(예전 '단골'): 이웃 목록에 '서로 이웃' 표시, 서로 이웃끼리 1:1 대화(`DmSheet`, `FDm`). 이웃 마실가기는 '이웃' 탭이 먼저, '추천이웃' 탭(이미 이웃·서로 이웃인 사람은 뺌: 화면에서 거르고, `supabase/aquarium_visit.sql` 의 get_aquarium_visits 가 fav_ids 를 빼고 5명을 고름. SQL은 서버에 따로 실행해야 함). 1:1은 수족관의 '💬 1:1 대화' 버튼 → 목록(`DmListSheet`, 서로 이웃만, 마지막 대화 최신순: get_dm_list 의 last_at, 서버 SQL 실행 전에는 새 메시지 있는 사람 먼저). 하단 펫·수족관 뱃지 = 안 읽은 1:1 개수 + 수족관 알림이 있으면 1. DB `supabase/direct_chat.sql`(get_dm_list 등)은 서버에 실행됨. `chat_safety.sql` 을 다시 실행하면 `direct_chat.sql` 도 다시 실행. `privacy.html` 에 1:1 대화 항목·30일 보관 안내.
 - 주간 콤보 1~3위 보상: 도감 미끼 20/12/6을 월요일 오전 9시 정산 우편으로(`COMBO_PRIZE`, `comboMail`, `comboPrizeMail`). 랭킹 위 안내 문구는 탭마다 다름(`RankSub`), 대어 카드에는 보상 문구 없음.
 - 명예의 전당: 랭킹 탭(주간 보스·콤보·대어) 맨 위에 역대 1위 한 명 고정. DB 함수 get_hall_of_fame + 표 hall_of_fame(`supabase/hall_of_fame.sql`).
   누가 탭을 열 때 지금 1위(AI 제외, 본인 줄은 마스터만)가 기록보다 높으면 바뀐다. 함수가 없으면 카드만 안 보인다.

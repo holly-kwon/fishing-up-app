@@ -31569,7 +31569,7 @@ Error generating stack: ` +
           className: "relative overflow-hidden rounded-2xl",
           style: { height: 92, border: "2px solid #e8c88a", background: "#2a3c5e" },
           children: [
-            r.jsx("img", { src: zoneBg(Math.min(10, ch)), alt: "", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%" } }),
+            r.jsx("img", { src: zoneBg(Math.min(10, ch)), alt: "", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 74%" } }) /* 물 부분 */,
             r.jsx("div", { style: { position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(20,30,55,0) 30%,rgba(20,30,55,.78) 100%)" } }),
             r.jsxs("div", {
               style: { position: "absolute", left: 12, bottom: 9, color: "#fff" },

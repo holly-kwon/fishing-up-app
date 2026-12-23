@@ -21882,7 +21882,8 @@ Error generating stack: ` +
       if (e.rankDex !== n) Dt((v) => ((v.rankDex = n), v));
     }, [!!e, e?.lv, e?.dex?.length]);
     /* 1:1 대화 새 글: 1분마다 + 화면으로 돌아왔을 때 */
-    let dmNew = dmUnread(useDm());
+    let dmList0 = useDm(),
+      dmNew = DM_ON ? dmUnread(dmList0) : 0;
     H.useEffect(() => {
       if (!e) return;
       let go = () => !document.hidden && FDm.load();
@@ -27604,6 +27605,8 @@ Error generating stack: ` +
    * 1:1 대화 (2026-12-23): 서로 이웃끼리만 — supabase/direct_chat.sql
    * FDm.list = 서로 이웃 [{ id, unread }]. SQL 을 아직 안 돌렸거나 체험 계정이면 null 이고 버튼·표시가 안 나온다
    * ============================================================ */
+  /* 1:1 대화 메뉴 끔 (2026-12-24): 목록 버튼·💬 버튼·새 글 배지를 숨김. 서로 이웃 표시는 그대로 */
+  var DM_ON = false;
   const FDm = {
     list: null,
     async load() {
@@ -27628,7 +27631,7 @@ Error generating stack: ` +
   /* 💬 버튼: 서로 이웃이 아니면 흐리게, 누르면 이유를 알려 줌 */
   function DmBtn({ id, name, say, onOpen, style }) {
     let list = useDm();
-    if (!list) return null;
+    if (!DM_ON || !list) return null;
     let m = list.find((x) => x.id === id);
     return r.jsxs("button", {
       type: "button",
@@ -28493,7 +28496,7 @@ Error generating stack: ` +
                     style: { position: "relative", minHeight: 0, padding: "7px 13px", borderRadius: 999, background: "rgba(13,42,80,.82)", border: "1px solid rgba(253,186,116,.75)", boxShadow: "0 0 10px rgba(251,146,60,.55)", color: "#fed7aa", fontSize: 12.5, fontWeight: 900, lineHeight: 1 },
                     children: "🏘️ 이웃 마실가기",
                   }, "v"),
-                  dmAll && r.jsx("button", {
+                  DM_ON && dmAll && r.jsx("button", {
                     type: "button",
                     "aria-label": "1:1 대화 목록",
                     onClick: () => (setDrawer(null), setDmListOpen(!0)),
@@ -29551,7 +29554,9 @@ Error generating stack: ` +
       l = (MAIL_PUBLIC ? MAIL_LIST : []).filter((m) => md >= m.from && md <= m.until && !(m.fromHour && md === m.from && hr < m.fromHour) && mailBorn(t) <= mailSentAt(m)); /* 보낸 뒤에 만든 캐릭터는 못 받음 (2026-12-23) */
     if (t?.bigMail && t.bigMail.week === currentRankWeek()) l = [bigPrizeMail(t.bigMail), ...l];
     if (t?.comboMail && t.comboMail.week === currentRankWeek()) l = [comboPrizeMail(t.comboMail), ...l];
-    return t?.rankMail && t.rankMail.week === currentRankWeek() ? [rankCrownMail(t.rankMail), ...l] : l;
+    if (t?.rankMail && t.rankMail.week === currentRankWeek()) l = [rankCrownMail(t.rankMail), ...l];
+    /* 유저가 지운 우편 (받은 것만 지울 수 있음) */
+    return l.filter((m) => !(t?.mailDel ?? []).includes(m.id));
   }
   function unclaimedMailCount(t) {
     if (!MAIL_ON) return 0;
@@ -29563,7 +29568,20 @@ Error generating stack: ` +
       got = [...new Set([...(t?.mailClaimed ?? []), ...readLocalClaimedMails()])],
       unclaimed = list.filter((m) => !got.includes(m.id)).length,
       [picked, setPicked] = H.useState(null),
-      pickedClaimed = picked ? got.includes(picked.id) : !1;
+      pickedClaimed = picked ? got.includes(picked.id) : !1,
+      /* 우편 지우기 (2026-12-24): 선물을 받은 우편만 */
+      delMail = (m) => {
+        if (!got.includes(m.id)) return;
+        Snd("tap");
+        update((v) => {
+          if ((v.mailDel ?? []).includes(m.id)) return v;
+          v.mailDel = [...(v.mailDel ?? []), m.id].slice(-50);
+          if (window.FOnline?.user) window.FOnline.putSave(JSON.stringify(v));
+          return v;
+        });
+        setPicked(null);
+        say("우편을 삭제했어요");
+      };
     return r.jsxs("div", {
       style: { minHeight: "calc(var(--vh) * 46)", display: "flex", flexDirection: "column", gap: 8 },
       children: [
@@ -29584,7 +29602,7 @@ Error generating stack: ` +
           }),
         list.map((m) => {
           let claimed = got.includes(m.id);
-          return r.jsxs(
+          let row = r.jsxs(
             "button",
             {
               type: "button",
@@ -29613,6 +29631,20 @@ Error generating stack: ` +
             },
             m.id,
           );
+          if (!claimed) return row;
+          return r.jsxs("div", {
+            style: { display: "flex", alignItems: "center", gap: 6 },
+            children: [
+              r.jsx("div", { style: { flex: 1, minWidth: 0 }, children: row }),
+              r.jsx("button", {
+                type: "button",
+                "aria-label": `${m.title} 삭제`,
+                onClick: () => delMail(m),
+                style: { flexShrink: 0, padding: "9px 11px", borderRadius: 14, background: "#fff", border: "1.5px solid #cbd5e1", color: "#475569", fontSize: 12, fontWeight: 800 },
+                children: "삭제",
+              }),
+            ],
+          }, m.id);
         }),
         picked &&
           r.jsx("div", {
@@ -29675,11 +29707,10 @@ Error generating stack: ` +
                   ],
                 }),
                 r.jsx(Qt, {
-                  ariaLabel: `${picked.title} 수령하기`,
-                  disabled: pickedClaimed,
+                  ariaLabel: `${picked.title} ${pickedClaimed ? "삭제" : "수령하기"}`,
                   className: "mt-3.5 w-full py-2.5 text-[14px]",
                   onClick: () => {
-                    if (pickedClaimed) return;
+                    if (pickedClaimed) return delMail(picked);
                     Snd("reward");
                     saveLocalClaimedMail(picked.id);
                     update((v) => {
@@ -29703,7 +29734,7 @@ Error generating stack: ` +
                     );
                     setPicked(null);
                   },
-                  children: pickedClaimed ? "수령 완료 ✓" : "선물 받기",
+                  children: pickedClaimed ? "우편 삭제" : "선물 받기",
                 }),
               ],
             }),

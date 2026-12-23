@@ -16250,13 +16250,13 @@ Error generating stack: ` +
         "타점의 달인": "🎯",
         "피버 마스터": "🔥",
         "구역 정복자": "🗺️",
-        "우주 정복자": "🚀",
-        "유령 퇴치사": "👻",
-        "토이 마스터": "🧸",
-        "미식가": "🍳",
-        "지옥 탈출러": "😈",
+        "우주 탐험대장": "🚀",
+        "도깨비 친구": "👻",
+        "태엽 장인": "🧸",
+        "진수성찬 미식가": "🍳",
+        "염라대왕의 손님": "😈",
         "만렙 낚시왕": "🏅",
-        "보석 감정사": "💎",
+        "왕관 감정사": "💎",
         "장비 장인": "⚒️",
         "신화의 목격자": "🐉",
         "피싱업체 마스터": "👑",
@@ -16267,6 +16267,16 @@ Error generating stack: ` +
         "부자 낚시꾼": "💰",
         "가족 낚시단": "👨‍👩‍👧",
         마린: "⛵",
+        "등대 불 지킴이": "🗼",
+        "냇가의 보물찾기꾼": "📦",
+        "꿈 편지 배달부": "💌",
+        "크라켄의 친구": "🐙",
+        "꿀떡이 구조대": "🛸",
+        "등불 지킴이": "🏮",
+        "태엽 축제 영웅": "🎠",
+        "진수성찬 챔피언": "🍲",
+        "왕관 수호자": "👑",
+        "끓는 바다 해결사": "🔥",
       }[t] ??
       (String(t).includes("상어")
         ? "🦈"
@@ -16305,16 +16315,21 @@ Error generating stack: ` +
         { id: "보스 사냥꾼", cond: "보스 30번 처치", ok: adm || (t.bossKills ?? 0) >= 30, prog: [Math.min(t.bossKills ?? 0, 30), 30], sell: 0.04, label: "판매가 +4%" },
         { id: "천 마리 낚시꾼", cond: "물고기 누적 1,000마리", ok: adm || totalCatch >= 1000, prog: [Math.min(totalCatch, 1000), 1000], gauge: 1.2, label: "초록 칸 +1.2" },
         { id: "신화의 목격자", cond: "신화 등급 물고기 2종 이상 획득", ok: adm || myth >= 2, prog: [Math.min(myth, 2), 2], sell: 0.04, label: "판매가 +4%" },
-        { id: "우주 정복자", cond: "우주마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(5), prog: [(t.dexRewards ?? []).includes(5) ? 1 : 0, 1], rare: 0.04, label: "대어 확률 +4%" },
-        { id: "유령 퇴치사", cond: "유령마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(6), prog: [(t.dexRewards ?? []).includes(6) ? 1 : 0, 1], rare: 0.04, label: "대어 확률 +4%" },
-        { id: "토이 마스터", cond: "토이마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(7), prog: [(t.dexRewards ?? []).includes(7) ? 1 : 0, 1], sell: 0.05, label: "판매가 +5%" },
-        { id: "미식가", cond: "요리마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(8), prog: [(t.dexRewards ?? []).includes(8) ? 1 : 0, 1], exp: 0.05, label: "경험치 +5%" },
-        { id: "보석 감정사", cond: "보석마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(9), prog: [(t.dexRewards ?? []).includes(9) ? 1 : 0, 1], rare: 0.05, label: "대어 확률 +5%" },
-        { id: "지옥 탈출러", cond: "지옥마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(10), prog: [(t.dexRewards ?? []).includes(10) ? 1 : 0, 1], gauge: 1.5, label: "초록 칸 +1.5" },
+        { id: "우주 탐험대장", cond: "우주마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(5), prog: [(t.dexRewards ?? []).includes(5) ? 1 : 0, 1], rare: 0.04, label: "대어 확률 +4%" },
+        { id: "도깨비 친구", cond: "유령마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(6), prog: [(t.dexRewards ?? []).includes(6) ? 1 : 0, 1], rare: 0.04, label: "대어 확률 +4%" },
+        { id: "태엽 장인", cond: "토이마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(7), prog: [(t.dexRewards ?? []).includes(7) ? 1 : 0, 1], sell: 0.05, label: "판매가 +5%" },
+        { id: "진수성찬 미식가", cond: "요리마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(8), prog: [(t.dexRewards ?? []).includes(8) ? 1 : 0, 1], exp: 0.05, label: "경험치 +5%" },
+        { id: "왕관 감정사", cond: "보석마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(9), prog: [(t.dexRewards ?? []).includes(9) ? 1 : 0, 1], rare: 0.05, label: "대어 확률 +5%" },
+        { id: "염라대왕의 손님", cond: "지옥마을 도감 100% 완성", ok: adm || (t.dexRewards ?? []).includes(10), prog: [(t.dexRewards ?? []).includes(10) ? 1 : 0, 1], gauge: 1.5, label: "초록 칸 +1.5" },
         { id: "신화의 어신", cond: "레벨 30 달성", ok: adm || t.lv >= 30, prog: [Math.min(t.lv, 30), 30], exp: 0.05, rare: 0.02, label: "경험치 +5% · 대어 +2%" },
         /* 레벨 40 칭호 (2026-12-22) */
         { id: "바다의 지배자", cond: "레벨 40 달성", ok: adm || t.lv >= 40, prog: [Math.min(t.lv, 40), 40], rare: 0.04, gauge: 1, label: "대어 확률 +4% · 초록 칸 +1" },
         { id: "만렙 낚시왕", cond: "레벨 50 달성 (만렙)", ok: adm || t.lv >= 50, prog: [Math.min(t.lv, 50), 50], sell: 0.05, rare: 0.03, label: "판매가 +5% · 대어 +3%" },
+        /* 스토리 칭호 (2026-12-23): 마을 이야기를 끝내면 받음. 효과 없는 기념 칭호 */
+        ...STORY_TITLES.map((nm, k) => {
+          let ok = storyChDone(t, k + 1);
+          return { id: nm, cond: `${k + 1}장 ${STORY_CH[k]?.zone ?? ""} 이야기 완료`, ok: adm || ok, prog: [ok ? 1 : 0, 1], story: 1, label: "스토리 기념 칭호" };
+        }),
       ];
     },
     calcTitleBonus = (t) => {
@@ -21659,6 +21674,9 @@ Error generating stack: ` +
           if (!M.grow) v.grow = { n: v.lv >= 10 ? 10 : 0 };
           /* 스토리 (2026-12-23, 한 번만): 지금 레벨보다 아래 스토리는 보상 없이 완료, 지금 레벨부터 진행 */
           if (!M.story) v.story = { done: STORY.filter((x) => x.lv < (v.lv ?? 1)).map(storyKey), b: {} };
+          /* 칭호 이름 바꿈 (2026-12-23 스토리 연결): 장착 중이던 예전 이름은 새 이름으로 */
+          if (TITLE_RENAME[v.titleOverride]) v.titleOverride = TITLE_RENAME[v.titleOverride];
+          if (TITLE_RENAME[v.title]) v.title = TITLE_RENAME[v.title];
           /* 모자 있는 코디는 항상 모자 착용 */
           for (let O of Object.keys(v.coordiEquip ?? {})) {
             let X = v.coordiEquip[O];
@@ -23736,7 +23754,7 @@ Error generating stack: ` +
                             }),
                           ],
                         }),
-                            /* 스토리 칩: 마을 칩 바로 옆. 지금 레벨 스토리 진행 수, 받을 보상 있으면 빨간 점 */
+                            /* 스토리 칩: 마을 칩 바로 옆, 크림색 금테로 눈에 띄게. 받을 보상 있으면 책이 통통 + 빨간 점. */
                             (() => {
                               let L = Math.min(50, e.lv ?? 1),
                                 list = storyOfLv(L),
@@ -23746,10 +23764,10 @@ Error generating stack: ` +
                                 type: "button",
                                 "aria-label": "스토리 보기",
                                 onClick: () => s("story"),
-                                className: `relative flex min-h-0 shrink-0 items-center rounded-full text-white ${cl ? "animate-pulse" : ""}`,
-                                style: { ...na, gap: 3, height: 32, padding: "0 9px 0 7px" } /* 마을 칩과 같은 높이 */,
+                                className: "relative flex min-h-0 shrink-0 items-center rounded-full",
+                                style: { gap: 3, height: 32, padding: "0 10px 0 7px", background: "linear-gradient(180deg,#fffaf0 0%,#f3e6cc 100%)", border: "1.5px solid #e8c88a", boxShadow: "0 2px 8px rgba(10,30,60,.25)", color: "#6b4a1e" } /* 마을 칩과 같은 높이 */,
                                 children: [
-                                  r.jsx("img", { src: "assets/story/book.webp", alt: "", style: { width: 16, height: 16, objectFit: "contain" } }),
+                                  r.jsx("img", { src: "assets/story/book.webp", alt: "", style: { width: 17, height: 17, objectFit: "contain", animation: cl ? "storyHop 1s ease-in-out infinite" : "none" } }),
                                   r.jsx("span", { className: "text-[14px] font-bold", style: { lineHeight: 1, paddingTop: 2 }, children: `${dn}/${list.length}` }),
                                   cl && r.jsx("span", { style: { position: "absolute", top: -2, right: -2, width: 10, height: 10, borderRadius: 999, background: "#ef4444", border: "1.5px solid #fff" } }),
                                 ],
@@ -25947,6 +25965,7 @@ Error generating stack: ` +
                     r.jsxs("div", { className: "mt-2.5 flex flex-wrap justify-center gap-1.5", children: [
                       r.jsx("span", { style: { fontSize: 12.5, fontWeight: 900, padding: "4px 11px", borderRadius: 999, background: "#e6f2fb", color: "#1e5a8a" }, children: `경험치 +${Rt(storyPop.xp)}` }),
                       storyPop.item && r.jsx("span", { style: { fontSize: 12.5, fontWeight: 900, padding: "4px 11px", borderRadius: 999, background: "#fff1d6", color: "#9a5b10" }, children: storyPop.item }),
+                      storyPop.chEnd && r.jsx("span", { style: { fontSize: 12.5, fontWeight: 900, padding: "4px 11px", borderRadius: 999, background: "#fde2d6", color: "#b4462a" }, children: `칭호 '${STORY_TITLES[storyPop.s.ch - 1]}'` }),
                     ] }),
                     r.jsx("div", { className: "mt-3.5 flex justify-center", children: r.jsx(Qt, { tone: "blue", onClick: () => setStoryPop(null), style: { minWidth: 120 }, children: "확인" }) }),
                   ],
@@ -31566,6 +31585,14 @@ Error generating stack: ` +
 {"lv": 50, "i": 2, "ch": 10, "c": "마을 10곳 도감 100%", "d": {"t": "zfull", "n": 10}, "l": "\"모든 바다의 물고기를 아는 자만이 바다를 다스릴 수 있다.\""},
 {"lv": 50, "i": 3, "ch": 10, "c": "피싱상자 1개 받기", "d": {"t": "box", "n": 1}, "l": "\"만렙 너머의 바다도 보고 오너라.\""},
 {"lv": 50, "i": 4, "ch": 10, "c": "칭호 '바다의 지배자' 장착", "d": {"t": "titleIs", "v": "바다의 지배자", "n": 1}, "l": "\"끓는 바다는 멈췄다. 왕관은 네 것이다, 바다의 지배자여. 등대 할아버지가 등대에 불이 켜졌다고 전하라더구나.\""}];
+  /* 예전 칭호 이름 → 스토리에 맞춘 새 이름 (2026-12-23). 서버 SQL은 저장 값 글자를 그대로 읽어서 따로 고칠 것 없음 */
+  var TITLE_RENAME = {"우주 정복자": "우주 탐험대장", "유령 퇴치사": "도깨비 친구", "토이 마스터": "태엽 장인", "미식가": "진수성찬 미식가", "보석 감정사": "왕관 감정사", "지옥 탈출러": "염라대왕의 손님"},
+    /* 마을 이야기(장)를 끝내면 받는 칭호, 1장~10장 */
+    STORY_TITLES = ["등대 불 지킴이", "냇가의 보물찾기꾼", "꿈 편지 배달부", "크라켄의 친구", "꿀떡이 구조대", "등불 지킴이", "태엽 축제 영웅", "진수성찬 챔피언", "왕관 수호자", "끓는 바다 해결사"];
+  function storyChDone(v, ch) {
+    let last = STORY.filter((x) => x.ch === ch).pop();
+    return !!last && (v?.story?.done ?? []).includes(storyKey(last));
+  }
   const zoneBg = (z) => `assets/bg-${["chobo", "jaeyong", "hayoung", "yeri", "space", "ghost", "toy", "food", "jewel", "hell"][z - 1] ?? "chobo"}.webp`,
     STORY_NPC = ["lighthouse", "yeoul", "starpost", "captain", "luna", "kkambak", "toto", "chef", "banjjak", "yeomra"],
     STORY_WHO = ["등대지기 할아버지", "여울", "별배달부", "고래수염 선장", "루나", "깜빡이", "토토 아저씨", "냄비 셰프", "반짝 할머니", "염라대왕"],
@@ -32128,7 +32155,7 @@ Error generating stack: ` +
     return ((cache[src] = res), res);
   }
   function rankTitleOk(p) {
-    let t = p?.title;
+    let t = TITLE_RENAME[p?.title] ?? p?.title;
     if (!t || isCostumeTitle(t)) return null;
     /* cb = 영구 최고 콤보(look.bestCombo). best_combo 칸은 이번 주 콤보라 칭호 검사에 쓰면 안 됨.
      * ranking.sql 을 다시 실행하기 전(look.bestCombo 없음)엔 콤보 칭호 검사를 건너뜀 (2026-12-21) */

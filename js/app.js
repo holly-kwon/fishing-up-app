@@ -27302,7 +27302,7 @@ Error generating stack: ` +
             style: { background: "#fff", borderRadius: 16, border: "1.5px solid #ecd9b4", boxShadow: "0 2px 0 #e2cfa6", padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 },
             children: [
               r.jsx("div", {
-                /* 날개·코디는 조각교환 날개 카드처럼 큰 착용 미리보기 (118x104) */
+                /* 날개·코디는 교환조각 날개 카드처럼 큰 착용 미리보기 (118x104) */
                 style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: PEARL_THUMB_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
                 children: p.suit && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
@@ -31471,14 +31471,14 @@ Error generating stack: ` +
     H.useEffect(() => {
       if (n === "coordi" && storyOpenNeed(t, "coordi")) e((v) => stInc(v, "op_coordi"));
     }, [n]);
-    /* 상점 탭 (2026-12-22 스토브): 미끼 / 코디 / 효과(낚시·배경 토글) / 조각교환.
+    /* 상점 탭 (2026-12-22 스토브): 미끼 / 코디 / 효과(낚시·배경 토글) / 교환조각.
        효과 탭은 안쪽 값으로 예전 그대로 fx_fish · fx_bg 를 쓴다 */
     let [wsKind, setWsKind] = H.useState("wing") /* 날개/슈트 탭 안 토글 */;
     let l = [
         ["bait", "미끼"],
         ["coordi", "코디"],
         ["fx", "효과"],
-        ["piece", "조각교환"],
+        ["piece", "교환조각"],
       ],
       s = t.equip[t.char],
       o = zt.find((y) => y.key === t.char)?.name,

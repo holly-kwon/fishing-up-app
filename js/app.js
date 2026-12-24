@@ -21646,7 +21646,7 @@ Error generating stack: ` +
       [aquaVisit, setAquaVisit] = H.useState(!1) /* 스토리 바로가기: 수족관을 열 때 마실가기 창까지 바로 엶 */,
       [bdayPop, setBdayPop] = H.useState(!1),
       /* 생일 버프: 지정한 유저만, 한국 시간 그날 하루 판매가 +20% · 경험치 +30% */
-      bdayBuff = window.FOnline?.user?.id === "3b92fe58-64e6-4824-9da0-e87389dc545f" && new Date(Date.now() + 32400000).toISOString().slice(5, 10) === "12-20",
+      bdayBuff = !1 /* 스토브 버전: 라이브 유저 생일 버프 없음 (2026-12-24) */,
       [aquaNewCmt, setAquaNewCmt] = H.useState(!1),
       [topMenu, setTopMenu] = H.useState(!1),
       [chatMode, setChatMode] = H.useState(0) /* 채팅 2단계: 0 접기 · 2 열기(펼침). 기본 접힘 (2026-12-22) */,
@@ -34029,23 +34029,6 @@ Error generating stack: ` +
             }),
           ],
         }),
-        /* 채팅 상단 고정 공지 (KST 날짜가 맞는 날만) */
-        new Date(Date.now() + 32400000).toISOString().slice(5, 10) === "12-20" &&
-          r.jsx("div", {
-            style: {
-              flexShrink: 0,
-              padding: "3px 8px",
-              borderRadius: 8,
-              background: "rgba(236, 72, 153, 0.32)",
-              border: "1px solid rgba(249, 168, 212, 0.75)",
-              color: "#fff",
-              fontSize: 11.5,
-              fontWeight: 800,
-              textAlign: "center",
-              wordBreak: "keep-all",
-            },
-            children: "🎉 12월 20일 문지빵님 생일 축하해요! 🎂🎉",
-          }),
         viewMode > 0 &&
           r.jsx("div", {
             ref: listRef,

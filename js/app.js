@@ -14936,9 +14936,10 @@ Error generating stack: ` +
      진주상점 코드는 그대로 두었다. 다시 열려면 true 로 */
   var PEARL_ON = false;
   /* 진주상점 미리보기 (2026-12-22): 하단 메뉴에는 '진주상점' 칸을 보여 주되, 일반 유저는 눌러도 '준비 중' 안내만.
-     마스터 계정만 들어가서 볼 수 있다(구매 버튼은 전부 '정식 오픈 후' 안내). 정식 오픈은 PEARL_ON = true */
-  var PEARL_NAV = true,
-    pearlOpen = () => PEARL_ON || isAdmin();
+     마스터 계정만 들어가서 볼 수 있다(구매 버튼은 전부 '정식 오픈 후' 안내). 정식 오픈은 PEARL_ON = true
+     2026-12-24: 진주상점은 일단 뺌(하단 메뉴 5칸). 다시 보이려면 PEARL_NAV = true */
+  var PEARL_NAV = false,
+    pearlOpen = () => PEARL_ON || (PEARL_NAV && isAdmin()); /* 뺀 동안은 마스터에게도 진주템·진주 조각 카드 안 보임 */
   /* 스토브 무료 출시 (2026-12-22): 이벤트 마을(산타·새해) 없음(EVENTS_ON).
      우편함(MAIL_ON)은 2026-12-23 다시 켬: 주간 랭킹 보상(왕관 프레임·특수 미끼)을 점수와 함께 우편으로 받는다.
      모두에게 가는 공지·업데이트 우편(MAIL_LIST)은 스토브 버전에서는 안 보냄(MAIL_PUBLIC) */

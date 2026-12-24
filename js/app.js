@@ -32146,10 +32146,6 @@ Error generating stack: ` +
                   }),
                 ],
               }),
-              r.jsxs("p", {
-                className: "text-[12px] font-bold text-slate-500",
-                children: ["보유 교환조각 ", t.pieces, "개 · 일일 미션 완료·보스 처치로 획득"],
-              }),
               wsKind === "wing" && fs.filter((y) => !y.pearl) /* 진주 날개는 코디 > 진주템에서 */.map((y) => {
                 let soon = !1,
                   z = !soon && u(y.id),
@@ -34144,7 +34140,7 @@ Error generating stack: ` +
       return () => window.removeEventListener("shop-tab", f);
     }, []);
     if (k !== "piece") return null;
-    return r.jsx("span", { style: { display: "inline-flex", alignItems: "center", height: 24, background: "rgba(13,34,74,.72)", border: "1px solid rgba(186,230,253,.45)", borderRadius: 999, padding: "0 10px", fontSize: 10.5, fontWeight: 700, lineHeight: 1, color: "#e0f2fe", whiteSpace: "nowrap" }, children: "교환한 날개·슈트는 모든 캐릭터가 함께 써요" });
+    return r.jsx("span", { style: { display: "inline-flex", alignItems: "center", height: 24, background: "rgba(13,34,74,.72)", border: "1px solid rgba(186,230,253,.45)", borderRadius: 999, padding: "0 10px", fontSize: 10.5, fontWeight: 700, lineHeight: 1, color: "#e0f2fe", whiteSpace: "nowrap" }, children: "교환한 날개·슈트는 모든 캐릭터가 함께 입어요" });
   }
   /* 랭킹 창 제목 옆 보상 안내: 고른 탭에 맞춰 바뀜 (Z3 이 rank-tab 이벤트로 알려 줌) */
   var rankTabNow = "boss_score";

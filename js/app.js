@@ -16478,8 +16478,8 @@ Error generating stack: ` +
       strokeLinejoin: "round",
     };
   function PetGiftBox({ size: e = 40 }) {
-    /* 펫 선물: 빨간 복주머니 그림 (2026-12-22 새 그림, 예전 svg 상자 대신) */
-    return pt.jsx("img", { src: "assets/design/pet_gift.webp", alt: "", draggable: !1, style: { width: e, height: e, display: "block", objectFit: "contain" } });
+    /* 펫 선물: 파란 선물상자 그림 (2026-12-24 교체, 예전 빨간 복주머니) */
+    return pt.jsx("img", { src: "assets/design/pet_gift.webp?v=2", alt: "", draggable: !1, style: { width: e, height: e, display: "block", objectFit: "contain" } });
   }
 
   function BossHeart({ on: t, size: e = 18, lose: a }) {

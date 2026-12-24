@@ -22276,7 +22276,76 @@ Error generating stack: ` +
       children,
     });
   }
-  function ShopCard({ thumb, name, chip, own, on: worn, price, icon, soon, buy = "구매", disabled, label, onClick, onTry, trying, tryText = "입어보기", wornText = "벗기" }) {
+  /* 주간 할인 (2026-12-25): 매주 월요일 오전 9시(랭킹과 같은 때)에 코디 2(하나는 6만 이상)·표정 1·효과 1 이 10% 할인. 모두에게 같음.
+     섞어 둔 순서를 주차 번호대로 돌아서, 한 바퀴 다 돌기 전에는 같은 상품이 다시 안 나옴 */
+  const SALE_OFF = 0.1;
+  const weekSale = (() => {
+    let memo = null;
+    let mix = (k) => { let h = 2166136261; for (let i = 0; i < k.length; i++) h = Math.imul(h ^ k.charCodeAt(i), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); return (h ^ (h >>> 13)) >>> 0; };
+    return () => {
+      let wk = currentRankWeek();
+      if (memo?.wk === wk) return memo;
+      let turn = (arr) => (arr.length ? [...arr].sort((a, b) => mix(a.key) - mix(b.key))[wk % arr.length] : null),
+        co = ds.filter((y) => y.ready && !y.pearl && nd(y) > 0).map((y) => ({ key: "co:" + y.id, kind: "wear", id: y.id, name: y.name, cost: nd(y), it: y })),
+        fa = FACES.filter((x) => x[2] > 0).map((x) => ({ key: "fa:" + x[0], kind: "face", id: x[0], name: x[1], cost: x[2] })),
+        fx = Pf.filter((y) => y.ready && !y.mst && !y.pearl && y.cost > 0).map((y) => ({ key: "fx:" + y.id, kind: y.cat === "ambiance" ? "fx_bg" : "fx_fish", id: y.id, name: y.name, cost: y.cost, it: y })),
+        items = [turn(co.filter((x) => x.cost >= 60000)), turn(co.filter((x) => x.cost < 60000)), turn(fa), turn(fx)].filter(Boolean);
+      return (memo = { wk, items, keys: items.map((x) => x.key) });
+    };
+  })();
+  const onSale = (key) => weekSale().keys.includes(key);
+  /* 상점 실제 값 */
+  const shopNow = (key, p) => { return p > 0 && onSale(key) ? Math.round(p * (1 - SALE_OFF)) : p; };
+  /* 주간 할인이 끝나는 날까지 (한국 날짜 기준) */
+  const saleDday = () => {
+    let day = (ms) => Math.floor((ms + 32400000) / 86400000),
+      left = day((currentRankWeek() + 1) * 604800000 - 3 * 86400000) - day(Date.now());
+    return left > 0 ? `D-${left}` : "D-DAY";
+  };
+  /* 할인 표시: 원래 값에 줄 긋고 -N% (할인이 없으면 아무것도 안 그림). part: "was" 줄 그은 값만, "badge" 는 -N% 만 */
+  function CutTag({ was, now, unit = "", part, dday }) {
+    if (!(now < was)) return null;
+    return r.jsxs("span", {
+      style: { display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap", lineHeight: 1.15 },
+      children: [
+        part !== "badge" && r.jsx("span", { style: { fontSize: 11, fontWeight: 700, color: "#94a3b8", textDecoration: "line-through" }, children: Rt(was) + unit }),
+        part !== "was" && r.jsx("span", { style: { fontSize: 10, fontWeight: 900, color: "#fff", background: "#e5484d", borderRadius: 6, padding: "2px 4px" }, children: `-${Math.round((1 - now / was) * 100)}%${dday ? ` · ${dday}` : ""}` }),
+      ],
+    });
+  }
+  /* 미끼 탭 아래 '이번 주 할인' 칸: 누르면 그 상품이 있는 탭으로 */
+  function SaleBox({ t, has, go }) {
+    return r.jsxs("div", {
+      className: "rounded-2xl bg-white p-3 ds-card",
+      children: [
+        r.jsxs("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }, children: [
+          r.jsx("span", { style: { fontSize: 14, fontWeight: 900, color: "#1e293b" }, children: "이번 주 할인" }),
+          r.jsx("span", { style: { fontSize: 11, fontWeight: 700, color: "#64748b" }, children: `월요일 오전 9시에 바뀌어요 · ${saleDday()}` }),
+        ] }),
+        r.jsx("div", { style: { display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }, children: weekSale().items.map((x) => {
+          let now = shopNow(x.key, x.cost), own = has(x);
+          return r.jsxs("button", {
+            type: "button",
+            "aria-label": `${x.name} ${own ? "보유 중" : `${Rt(now)}코인`} 보러 가기`,
+            onClick: () => go(x),
+            style: { border: 0, background: "none", padding: 0, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 },
+            children: [
+              r.jsxs("div", { style: { position: "relative", width: 66, height: 66 }, children: [
+                r.jsx("div", { style: { width: 66, height: 66, borderRadius: 12, overflow: "hidden", background: "#bfe3f5" }, children:
+                  x.kind === "wear" ? r.jsx(ShopThumb, { src: Ta(x.id, t.char, !!x.it.hatName), w: 66, h: 66, body: !0, label: x.name })
+                  : x.kind === "face" ? r.jsx("div", { style: { position: "relative", width: 66, height: 66 }, children: r.jsx(FaceThumb, { char: t.char, face: "face_" + x.id, size: 66 }) })
+                  : r.jsx("div", { style: { width: 76, transform: "scale(.87)", transformOrigin: "0 0" }, children: r.jsx(Sg, { item: x.it }) }) }),
+                !own && r.jsx("div", { style: { position: "absolute", left: -3, top: -4, zIndex: 2, display: "flex" }, children: r.jsx(CutTag, { was: x.cost, now, part: "badge" }) }),
+              ] }),
+              r.jsx("div", { style: { fontSize: 11, fontWeight: 900, color: "#1e293b", lineHeight: 1.2, wordBreak: "keep-all", textAlign: "center" }, children: x.name }),
+              own ? r.jsx("span", { style: { fontSize: 11, fontWeight: 900, color: "#047857" }, children: "보유" }) : r.jsx("span", { style: { fontSize: 11.5, fontWeight: 900, color: "#8a5a10" }, children: Rt(now) }),
+            ],
+          }, x.key);
+        }) }),
+      ],
+    });
+  }
+  function ShopCard({ thumb, name, chip, own, on: worn, price, was, now, dday, icon, soon, buy = "구매", disabled, label, onClick, onTry, trying, tryText = "입어보기", wornText = "벗기" }) {
     let tag = (txt, bg, col) => r.jsx("span", { style: { fontSize: 10, fontWeight: 900, padding: "2px 6px", borderRadius: 8, background: bg, color: col, lineHeight: 1.15, wordBreak: "keep-all", display: "inline-block" }, children: txt });
     return r.jsxs("div", {
       className: "bg-white ds-card",
@@ -22285,12 +22354,14 @@ Error generating stack: ` +
         r.jsxs("div", {
           style: { display: "flex", gap: 8, alignItems: "center", minWidth: 0 },
           children: [
-            r.jsx("div", { style: { flexShrink: 0 }, children: thumb }),
+            /* 카드가 좁아서 할인율은 그림 왼쪽 위에, 줄 그은 원래 값은 값 위에 */
+            r.jsxs("div", { style: { flexShrink: 0, position: "relative" }, children: [thumb, !soon && !own && r.jsx("div", { style: { position: "absolute", left: -2, top: -3, zIndex: 2, display: "flex" }, children: r.jsx(CutTag, { was, now, dday, part: "badge" }) })] }),
             r.jsxs("div", {
               style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 5 },
               children: [
                 r.jsx("div", { style: { fontSize: 13, fontWeight: 900, color: "#1e293b", lineHeight: 1.2, wordBreak: "keep-all" }, children: name }),
                 chip && tag(chip, "#ede9fe", "#6d28d9"),
+                !soon && !own && r.jsx(CutTag, { was, now, part: "was" }),
                 !soon &&
                   (own
                     ? tag("보유", "#d1fae5", "#047857")
@@ -31987,14 +32058,14 @@ Error generating stack: ` +
       if (!y.ready) return;
       let z = u(y.id),
         G = f[y.cat] === y.id;
-      if (!z && t.coins < y.cost) {
-        a(`코인이 ${Rt(y.cost - t.coins)}개 더 필요해요`);
+      if (!z && t.coins < shopNow("fx:" + y.id, y.cost)) {
+        a(`코인이 ${Rt(shopNow("fx:" + y.id, y.cost) - t.coins)}개 더 필요해요`);
         return;
       }
       (e((q) => {
         if (!q.fxEquip) q.fxEquip = { jaeyong: {}, hayoung: {}, yeri: {} };
         if (!z) {
-          q.coins -= y.cost;
+          q.coins -= shopNow("fx:" + y.id, y.cost);
           if (!q.ownedBy) q.ownedBy = { jaeyong: [], hayoung: [], yeri: [] };
           if (!q.ownedBy[q.char]) q.ownedBy[q.char] = [];
           if (!q.ownedBy[q.char].includes(y.id)) q.ownedBy[q.char].push(y.id);
@@ -32016,7 +32087,7 @@ Error generating stack: ` +
     }
     function w(y, z) {
       let G = j(y),
-        q = nd(y);
+        q = shopNow("co:" + y.id, nd(y));
       if (!G && t.coins < q) {
         a(`코인이 ${Rt(q - t.coins)}개 더 필요해요`);
         return;
@@ -32098,7 +32169,8 @@ Error generating stack: ` +
     let C = d ? Ta(d.id, t.char, d.hat) : void 0,
       A = d ? Mg(d.id) : void 0;
     /* 표정 사기·끼기: 캐릭터별. 활짝 웃음은 처음부터 있음 */
-    function faceDo([id2, nm2, cost2], own2, on2) {
+    function faceDo([id2, nm2, cost0], own2, on2) {
+      let cost2 = shopNow("fa:" + id2, cost0);
       if (!own2 && t.coins < cost2) {
         a(`코인이 ${Rt(cost2 - t.coins)}개 더 필요해요`);
         return;
@@ -32183,7 +32255,7 @@ Error generating stack: ` +
         }),
         /* 탭 · 토글 · 미리보기를 한 덩어리로 위에 고정 (2026-12-24) */
         r.jsxs("div", {
-          style: { position: "sticky", top: 0, zIndex: 6, background: "#f8f0e0", boxShadow: "0 -5px 0 #f8f0e0", margin: "0 -4px 6px", padding: "2px 4px 5px" },
+          style: { position: "sticky", top: -2 /* 위쪽 1px 틈으로 카드가 비치지 않게 */, zIndex: 6, background: "#f8f0e0", boxShadow: "0 -5px 0 #f8f0e0", margin: "0 -4px 6px", padding: "4px 4px 5px" },
           children: [
         r.jsx("div", {
           className: "mb-2 flex gap-1",
@@ -32512,13 +32584,30 @@ Error generating stack: ` +
                   }),
                 ],
               }),
+              r.jsx(SaleBox, {
+                t,
+                has: (x) => (x.kind === "wear" ? j(x.it) : x.kind === "face" ? c || mineIds.includes("face_" + x.id) : u(x.id)),
+                go: (x) => {
+                  let tab = x.kind === "wear" || x.kind === "face" ? "coordi" : "fx",
+                    lock = featLock(t, tab);
+                  if (lock) return a(lock);
+                  if (tab === "coordi") setCoKind(x.kind);
+                  i(tab === "coordi" ? "coordi" : x.kind);
+                  /* 효과는 종류별로 나뉘어 아래쪽에 있을 수 있어서 그 카드까지 내려감 */
+                  window.setTimeout(() => {
+                    let card = [...document.querySelectorAll(".ds-card button")].filter((b2) => (b2.getAttribute("aria-label") ?? "").startsWith(x.name + " ")).pop();
+                    card?.closest(".ds-card")?.scrollIntoView({ block: "end" });
+                  }, 150);
+                },
+              }),
             ],
           }),
         n === "coordi" && coKind === "face" &&
           r.jsx("div", {
             style: SHOP_GRID,
-            children: FACES.map((x2) => {
-              let [id2, nm2, cost2] = x2,
+            children: [...FACES].sort((a, b) => (b[0] === "smile") - (a[0] === "smile") || onSale("fa:" + b[0]) - onSale("fa:" + a[0])).map((x2) => {
+              let [id2, nm2, cost0] = x2,
+                cost2 = shopNow("fa:" + id2, cost0),
                 own2 = c || id2 === "smile" || mineIds.includes("face_" + id2),
                 on2 = faceOk(f.face) === id2;
               return r.jsx(ShopCard, {
@@ -32527,6 +32616,9 @@ Error generating stack: ` +
                 own: own2,
                 on: on2,
                 price: Rt(cost2),
+                was: cost0,
+                now: cost2,
+                dday: onSale("fa:" + id2) ? saleDday() : "",
                 wornText: id2 === "smile" ? "착용 중" : void 0,
                 disabled: (id2 === "smile" && on2) || (!own2 && t.coins < cost2),
                 label: `${nm2.endsWith("표정") ? nm2 : nm2 + " 표정"} ${on2 ? (id2 === "smile" ? "착용 중" : "벗기") : own2 ? "착용" : `구매 ${Rt(cost2)}코인`}`,
@@ -32542,13 +32634,13 @@ Error generating stack: ` +
             style: SHOP_GRID,
             children: [
               /* 싼 것부터 (준비 중은 맨 뒤) */
-              [...ds].sort((a, b) => !a.ready - !b.ready || nd(a) - nd(b)).map((y) => {
+              [...ds].sort((a, b) => !a.ready - !b.ready || onSale("co:" + b.id) - onSale("co:" + a.id) || nd(a) - nd(b)).map((y) => {
                 let z = j(y),
                   G = d?.id === y.id,
                   /* 모자 있는 코디는 항상 모자까지 같이 착용 (모자 쓰기 토글 없음) */
                   q = !!y.hatName,
                   at = y.ready ? Ta(y.id, t.char, q) : void 0,
-                  jt = nd(y);
+                  jt = shopNow("co:" + y.id, nd(y));
                 return r.jsx(
                   ShopCard,
                   {
@@ -32560,6 +32652,9 @@ Error generating stack: ` +
                     on: G,
                     soon: !y.ready,
                     price: Rt(jt),
+                    was: nd(y),
+                    now: jt,
+                    dday: onSale("co:" + y.id) ? saleDday() : "",
                     disabled: !G && !z && t.coins < jt,
                     label: `${y.name} 코디 ${G ? "벗기" : z ? "착용" : `구매 ${Rt(jt)}코인`}`,
                     onClick: () => (tryOff("coordi", "suit"), G ? E(y) : w(y, q)),
@@ -32594,7 +32689,7 @@ Error generating stack: ` +
                       }),
                       r.jsx("div", { style: SHOP_GRID, children: Pf.filter((q) => q.cat === y && (!q.mst || isAdmin()))
                         /* 싼 것부터 (준비 중은 맨 뒤). 배경효과는 낮 장면 먼저, 화면이 밤이 되는 장면은 뒤 (2026-12-24) */
-                        .sort((a, b) => !a.ready - !b.ready || NIGHT_SCENE.includes(a.scene) - NIGHT_SCENE.includes(b.scene) || (a.cost ?? 0) - (b.cost ?? 0))
+                        .sort((a, b) => !a.ready - !b.ready || onSale("fx:" + b.id) - onSale("fx:" + a.id) || NIGHT_SCENE.includes(a.scene) - NIGHT_SCENE.includes(b.scene) || (a.cost ?? 0) - (b.cost ?? 0))
                         .map((q) => {
                         let at = q.ready && u(q.id),
                           jt = f[q.cat] === q.id;
@@ -32607,9 +32702,12 @@ Error generating stack: ` +
                             own: at,
                             on: jt,
                             soon: !q.ready,
-                            price: Rt(q.cost),
-                            disabled: !at && t.coins < q.cost,
-                            label: `${q.name} ${at ? (jt ? "벗기" : "착용하기") : `구매 ${Rt(q.cost)}코인`}`,
+                            price: Rt(shopNow("fx:" + q.id, q.cost)),
+                            was: q.cost,
+                            now: shopNow("fx:" + q.id, q.cost),
+                            dday: onSale("fx:" + q.id) ? saleDday() : "",
+                            disabled: !at && t.coins < shopNow("fx:" + q.id, q.cost),
+                            label: `${q.name} ${at ? (jt ? "벗기" : "착용하기") : `구매 ${Rt(shopNow("fx:" + q.id, q.cost))}코인`}`,
                             onClick: () => (tryOff(q.cat), m(q)),
                             trying: pv[q.cat] === q.id,
                             onTry: () => tryOn(q.cat, q.id),

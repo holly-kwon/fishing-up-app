@@ -22377,7 +22377,7 @@ Error generating stack: ` +
     let a = Ff.hayoung,
       b = WING_BOX[g0.body] ?? [0.015, 0.015, 0.985, 0.985],
       g = { ...g0, rootX: Math.max(g0.rootX, b[0]) } /* 몸이 없으니 양쪽 날개가 가운데서 붙게 */,
-      z = Math.min((w - 18) / (2 * (b[2] - g.rootX) * g.aspect), (h - 18) / (b[3] - b[1])) /* 날개 그림 높이 */,
+      z = Math.min((w - 18) / (2 * (b[2] - g.rootX) * g.aspect), (h - 12) / (b[3] - b[1])) /* 날개 그림 높이 */,
       boxH = z / ((g.heightPct * a.scale) / 100),
       boxW = boxH * we.hayoung.aspect,
       rootTop = h / 2 + (g.rootY - (b[1] + b[3]) / 2) * z;
@@ -27872,13 +27872,13 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 /* 날개·코디는 교환조각 날개 카드처럼 큰 착용 미리보기 (118x104) */
-                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: PEARL_THUMB_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: p.wing ? 84 : 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: PEARL_THUMB_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
                 children: p.suit && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
                   : p.coordi && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${nm(p)} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${nm(p)} 미리보기`, coordi: { img: Ta(p.coordi, sv.char, !0), hat: !0, pad: Yn(p.coordi, sv.char, !0) } }) })
                   : p.wing && sv
-                  ? r.jsx(WingLive, { wing: Wf(p.wing), w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 그림` })
+                  ? r.jsx(WingLive, { wing: Wf(p.wing), w: 118, h: 84, bg: PEARL_THUMB_BG, label: `${p.name} 그림` })
                   : r.jsx("img", { src: p.id === "l_frame" ? "assets/frame/frame_pearl.webp" : p.pet ? td[p.pet] : PEARL_ICON, alt: "", style: p.id === "l_frame" ? { width: 40, height: 40 } /* 진주 프레임 90% */ : { width: 44, height: 44 } }),
               }),
               r.jsxs("div", {
@@ -32823,7 +32823,7 @@ Error generating stack: ` +
                               }),
                             ],
                           })
-                        : r.jsx(WingLive, { wing: y, w: 118, h: 104, label: `${y.name} 그림` }),
+                        : r.jsx(WingLive, { wing: y, w: 118, h: 74, label: `${y.name} 그림` }),
                       r.jsxs("div", {
                         className: "relative min-w-0 flex-1",
                         children: [

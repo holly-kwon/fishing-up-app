@@ -27872,7 +27872,7 @@ Error generating stack: ` +
             children: [
               r.jsx("div", {
                 /* 날개·코디는 교환조각 날개 카드처럼 큰 착용 미리보기 (118x104) */
-                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: p.wing ? 84 : 104, flexShrink: 0 } : { width: 52, height: 52, borderRadius: 12, background: PEARL_THUMB_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+                style: (p.wing || p.coordi || p.suit) && sv ? { width: 118, height: p.wing ? 84 : p.suit ? 134 : 122, flexShrink: 0, borderRadius: 12, background: PEARL_THUMB_BG, paddingTop: p.wing ? 0 : 11, boxSizing: "border-box", overflow: "hidden" } /* 왕관·낚싯대 끝·꼬리가 분홍 칸 밖으로 안 나가게 위 11, 아래 7(코디)·19(인어) 더 큼 */ : { width: 52, height: 52, borderRadius: 12, background: PEARL_THUMB_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
                 children: p.suit && sv
                   ? r.jsx(id, { char: sv.char, w: 118, h: 104, bg: PEARL_THUMB_BG, label: `${p.name} 착용 미리보기`, children: r.jsx(sn, { char: sv.char, equip: {}, alt: `${p.name} 미리보기`, coordi: { img: Hn[p.suit]?.[sv.char], hat: !0 } }) })
                   : p.coordi && sv

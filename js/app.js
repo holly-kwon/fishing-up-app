@@ -17252,8 +17252,9 @@ Error generating stack: ` +
         particle: "assets/wing/particle_feather.webp",
         particleKind: "fall",
         color: "#ffd97a",
-        rootX: 0.045,
-        rootY: 0.575 /* 날개 이음새 (그림 안 위치) */,
+        /* 어깨 이음새를 다른 날개와 같은 자리로 (2026-12-25, 예전 0.045·0.575 는 엉덩이 쪽으로 처짐) */
+        rootX: 0.095,
+        rootY: 0.627 /* 날개 이음새 (그림 안 위치) */,
         turn: 0.97 /* 3/4 방향: 오른쪽 날개 아주 살짝 좁게 */,
         heightPct: 105.3,
         aspect: 0.6425925925925926,

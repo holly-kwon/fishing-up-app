@@ -23470,6 +23470,10 @@ Error generating stack: ` +
   /* ============================================================
    * 메인 화면 — 낚시 동작(던지기·입질·멈추기), 보스전, 펫 말풍선, HUD, 하단 메뉴
    * ============================================================ */
+  /* 하단 메뉴 바탕 (2026-12-27 사용자가 고른 시안): 남색 + 위쪽 둥근 금테. 금테 부분(NAV_LIP)은 배경 그림 위로 10px 겹침.
+     둥글기를 10px 보다 높게 하면 모서리 뒤가 비어 보이므로 세로는 10px 까지만 */
+  const NAV_BG = "linear-gradient(#1f4d85 0, #143a6b 24px, #0a2447 100%)",
+    NAV_LIP = { position: "absolute", left: 0, right: 0, top: -10, height: 10.5, zIndex: 5, pointerEvents: "none", boxSizing: "border-box", borderRadius: "18px 18px 0 0 / 10px 10px 0 0", background: "linear-gradient(#265a95, #1f4d85)", borderTop: "2.5px solid #e8c88a", boxShadow: "inset 0 1.5px 0 rgba(255,255,255,.22), 0 -4px 10px rgba(5,18,40,.3)" };
   function Bg() {
     let t = Ys({ queryKey: ["save"], queryFn: () => pr.getSave({}) }),
       [e, a] = H.useState(null),
@@ -28871,20 +28875,22 @@ Error generating stack: ` +
             "game-nav grid bg-[#0d2a50] pb-safe text-white",
           /* 6칸 (진주상점 추가). grid-cols-6 은 컴파일된 css 에 없어서 인라인으로 */
           style: {
+            position: "relative",
+            background: NAV_BG,
             gridTemplateColumns: `repeat(${PEARL_ON || PEARL_NAV ? 6 : 5}, minmax(0, 1fr))`,
             ...(window.navigator.standalone ||
             window.matchMedia?.("(display-mode: standalone)").matches
               ? { paddingBottom: "max(6px, calc(env(safe-area-inset-bottom) - 12px))" } /* 화면 끝까지 채우니 홈 막대(34px)와 안 겹치게 */
               : {}),
           },
-          children: [
+          children: [r.jsx("i", { "aria-hidden": !0, style: NAV_LIP }, "lip"), ...[
             ["dex", "도감", Ot.dex],
             ["gear", "강화", Ot.gear],
             ["pet", "펫·수족관", Ot.pet],
             ["spot", "낚시터", Ot.spot],
             ["shop", "상점", Ot.shop],
             ["pearl", "진주상점", Ot.pearl],
-          ].filter(([v]) => PEARL_ON || PEARL_NAV || v !== "pearl").map(([v, M, O]) =>
+          ].filter(([v]) => PEARL_ON || PEARL_NAV || v !== "pearl").map(([v, M, O], navI) =>
             r.jsxs(
               "button",
               {
@@ -28903,18 +28909,21 @@ Error generating stack: ` +
                       (B) => ((B.dexSeen = B.dex.length + B.junkDex.length), B),
                     );
                 },
-                /* 하단 메뉴 (2026-12-22): 아이콘 28px, 글씨 12px, 위 12 · 아래 4px (아이콘이 위에 붙어 보여서 아래로 내림) */
+                /* 하단 메뉴 (2026-12-27): 아이콘 32px, 글씨 12px, 위 0(둥근 금테 10px 바로 아래) · 아래 12px. 전체 높이 58px 은 그대로라 배경 위치가 안 바뀜 */
                 className: "relative flex flex-col items-center",
-                style: { gap: 2, paddingTop: 12, paddingBottom: 4, ...(l === v ? { background: "#1f7fc4" } : {}) },
+                style: { gap: 2, paddingTop: 0, paddingBottom: 12 },
                 children: [
+                  navI > 0 && r.jsx("i", { "aria-hidden": !0, style: { position: "absolute", left: 0, top: 4, bottom: 13, width: 1, background: "rgba(232,200,138,.28)" } }),
+                  l === v && r.jsx("i", { "aria-hidden": !0, style: { position: "absolute", left: 4, right: 4, top: -3, bottom: 6, zIndex: 5, borderRadius: 12, background: "#1f7fc4" } }) /* 열린 메뉴 */,
                   r.jsxs("span", {
                     className: "relative",
+                    style: { zIndex: 6 },
                     children: [
                       r.jsx("img", {
                         src: O,
                         alt: "",
                         className: "object-contain",
-                        style: { width: 28, height: 28, ...(featLock(e, v) ? { opacity: 0.4, filter: "grayscale(1)" } : {}) } /* 아이콘 26→28px (2026-12-22) */,
+                        style: { width: 32, height: 32, ...(featLock(e, v) ? { opacity: 0.4, filter: "grayscale(1)" } : {}) },
                       }),
                       featLock(e, v) ? r.jsx(LockMark, {}) : r.jsx(ld, { count: Ig[v] ?? 0 }),
                       v === "pearl" &&
@@ -28927,14 +28936,14 @@ Error generating stack: ` +
                   }),
                   r.jsx("span", {
                     className: "leading-none font-bold",
-                    style: { fontSize: 12 },
+                    style: { fontSize: 12, position: "relative", zIndex: 6 },
                     children: M,
                   }),
                 ],
               },
               M,
             ),
-          ),
+          )],
         }),
         l &&
           l !== "design" &&

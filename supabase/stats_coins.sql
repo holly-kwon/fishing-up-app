@@ -1,6 +1,6 @@
 -- 레벨별 코인 현황 (읽기 전용 조회, 아무것도 바꾸지 않음)
 -- Supabase 대시보드 → SQL Editor 에 붙여 넣고 Run. 진주상점 가격·코인 경제 조정용.
--- AI 계정(꼬봉·미피·로드·티니핑)과 마스터 계정은 뺀다.
+-- AI 계정(꼬봉·미피·로드·티니핑·낚시하는김대리·한명회)과 마스터 계정은 뺀다.
 with s as (
   select
     (sv.data->>'lv')::int as lv,
@@ -10,7 +10,7 @@ with s as (
   from public.saves sv
   join public.profiles p on p.id = sv.user_id
   where coalesce(p.is_admin, false) = false
-    and p.nickname not in ('꼬봉', '미피', '로드', '티니핑')
+    and p.nickname not in ('꼬봉', '미피', '로드', '티니핑', '낚시하는김대리', '한명회')
 )
 select
   case

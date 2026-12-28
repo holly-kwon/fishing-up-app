@@ -11,6 +11,7 @@ with s as (
   join public.profiles p on p.id = sv.user_id
   where coalesce(p.is_admin, false) = false
     and p.nickname not in ('꼬봉', '미피', '로드', '티니핑', '낚시하는김대리', '한명회')
+    and p.id <> 'f9d9bc25-c719-4316-8a86-52ef5135126f'
 )
 select
   case

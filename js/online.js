@@ -169,7 +169,7 @@
     "box-shadow:0 8px 28px rgba(10,30,60,.35)}" +
     ".fo-title{font-size:28px;color:#0d2a50;margin:0}" +
     ".fo-legal{margin:8px 0 0;font-size:11px;line-height:1.5;color:#64748b;font-family:system-ui,sans-serif}.fo-legal a{color:#1f7fc4;text-decoration:underline}" +
-    ".fo-logo{display:block;width:230px;max-width:75%;height:auto;margin:0 auto 4px}" +
+    ".fo-logo{display:block;width:243px;max-width:79%;height:auto;margin:0 auto 4px}" +
     ".fo-sub{margin:4px 0 16px;font-size:14px;color:#64748b}" +
     ".fo-input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px 14px;border-radius:14px;" +
     "border:1.5px solid #c9d8e6;background:#fff;font:inherit;font-size:16px;color:#0d2a50;outline:none}" +
@@ -232,7 +232,7 @@
     var signup = mode === "signup";
     var allowClose = !!(opts && opts.allowClose);
     show(
-      '<img class="fo-logo" src="assets/logo.webp?v=2" alt="피싱업체">' +
+      '<img class="fo-logo" src="assets/logo.webp?v=3" alt="피싱업체">' +
         '<p class="fo-sub">' +
         (allowClose
           ? "회원가입하면 지금까지 잡은 기록이 저장돼요"

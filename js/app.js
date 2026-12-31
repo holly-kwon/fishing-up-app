@@ -25015,7 +25015,8 @@ Error generating stack: ` +
     /* 버튼·판정·알약 글씨 그림도 미리 받아 둠 (처음 뜰 때 늦게 나오지 않게) */
     H.useEffect(() => {
       preImg.current = [
-        ...Object.values(TITLE_IMG).concat(Object.values(JUDGE_IMG)).map((v) => `assets/title/${v[0]}.webp?v=1`),
+        ...Object.values(TITLE_IMG).map((v) => `assets/title/${v[0]}.webp?v=2`),
+        ...Object.values(JUDGE_IMG).map((v) => `assets/title/${v[0]}.webp?v=1`),
         ...["fish", "cast_dim", "wait_dim", "pull", "stop", "atk"].map((v) => `assets/btn/full_${v}.webp?v=3`),
       ].map((v) => Object.assign(new Image(), { src: v }));
       /* 물고기 이름 글꼴은 미리 받아 둠 (첫 카드에서 글씨가 바뀌어 보이지 않게) */

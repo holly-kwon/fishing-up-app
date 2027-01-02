@@ -16602,7 +16602,7 @@ Error generating stack: ` +
         "용왕의 라이벌": "🐲",
         "천상어의 벗": "☁️",
         "시간 여행자": "🕰️",
-        "5분 지각생": "⏰",
+        "시간의 끝자락": "⏳",
         "왕관 감정사": "💎",
         "장비 장인": "⚒️",
         "신화의 목격자": "🐉",
@@ -16615,7 +16615,7 @@ Error generating stack: ` +
         "가족 낚시단": "👨‍👩‍👧",
         마린: "⛵",
         "등대 불 지킴이": "🗼",
-        "냇가 보물사냥꾼": "📦",
+        "냇가 보물사냥꾼": "🪙",
         "꿈 편지 배달부": "💌",
         "크라켄의 친구": "🐙",
         "꿀떡이 구조대": "🐷",
@@ -16623,7 +16623,7 @@ Error generating stack: ` +
         "태엽 축제 영웅": "🎠",
         "진수성찬 챔피언": "🍲",
         "왕관 수호자": "👑",
-        "끓는 바다 해결사": "🔥",
+        "끓는 바다 해결사": "🌋",
         "하늘문 지킴이": "😇",
       }[t] ??
       (String(t).includes("상어")
@@ -36544,9 +36544,9 @@ Error generating stack: ` +
     STORY.splice(0, STORY.length, ...keep, ...TM_STORY);
     STORY_CH.push(TM_CH);
   }
-  var TITLE_RENAME = {"천 마리 낚시꾼": "오천 마리 낚시꾼", "우주 정복자": "우주 탐험대장", "유령 퇴치사": "도깨비 친구", "토이 마스터": "태엽 장인", "미식가": "진수성찬 미식가", "보석 감정사": "왕관 감정사", "지옥 탈출러": "염라대왕의 손님", "만렙 낚시왕": "용왕의 라이벌"},
+  var TITLE_RENAME = {"5분 지각생": "시간의 끝자락", "천 마리 낚시꾼": "오천 마리 낚시꾼", "우주 정복자": "우주 탐험대장", "유령 퇴치사": "도깨비 친구", "토이 마스터": "태엽 장인", "미식가": "진수성찬 미식가", "보석 감정사": "왕관 감정사", "지옥 탈출러": "염라대왕의 손님", "만렙 낚시왕": "용왕의 라이벌"},
     /* 마을 이야기(장)를 끝내면 받는 칭호, 1장~10장 */
-    STORY_TITLES = ["등대 불 지킴이", "냇가 보물사냥꾼", "꿈 편지 배달부", "크라켄의 친구", "꿀떡이 구조대", "등불 지킴이", "태엽 축제 영웅", "진수성찬 챔피언", "왕관 수호자", "끓는 바다 해결사", ...(HEAVEN_OPEN ? ["하늘문 지킴이"] : []), ...(TIME_OPEN ? ["5분 지각생"] : [])];
+    STORY_TITLES = ["등대 불 지킴이", "냇가 보물사냥꾼", "꿈 편지 배달부", "크라켄의 친구", "꿀떡이 구조대", "등불 지킴이", "태엽 축제 영웅", "진수성찬 챔피언", "왕관 수호자", "끓는 바다 해결사", ...(HEAVEN_OPEN ? ["하늘문 지킴이"] : []), ...(TIME_OPEN ? ["시간의 끝자락"] : [])];
   function storyChDone(v, ch) {
     let last = STORY.filter((x) => x.ch === ch).pop();
     return !!last && (v?.story?.done ?? []).includes(storyKey(last));
@@ -37271,14 +37271,14 @@ Error generating stack: ` +
   }
   /* 시간마을 스토리 물고기가 사는 시간대 (도감과 같은 표시, 빅뱅어는 늘 나와서 없음, 2027-01-02) */
   const storyEras = (s) => (s.ch === 12 && s.d.f ? [...new Set(s.d.f.map((nm) => FISH_ERA[storyFish(nm)?.id]))].filter((k) => k < 3).sort() : []);
-  function StoryRow({ v, s, onClaim, onGo, locked }) {
+  function StoryRow({ v, s, onClaim, onGo, locked, now }) {
     let done = storyDone(v, s),
       val = Math.min(storyVal(v, s), storyGoal(s)),
       ok = !done && !locked && val >= storyGoal(s),
       it = storyItem(s),
       showNum = storyGoal(s) > 1 && !["bobberLv", "rod", "house", "fcm"].includes(s.d.t);
     return r.jsxs("div", {
-      "data-story-ok": ok ? 1 : void 0,
+      "data-story-ok": ok ? 1 : void 0, "data-story-now": now ? "" : void 0,
       className: "flex items-center gap-2.5 rounded-2xl p-3",
       style: { background: done ? "#f1ece0" : "#fff", border: ok ? "2px solid #ef7d55" : "1px solid #eadfc8", opacity: done ? 0.6 : 1, boxShadow: ok ? "0 0 0 3px rgba(239,125,85,.15)" : "0 1px 0 rgba(120,90,40,.12)" },
       children: [
@@ -37355,9 +37355,9 @@ Error generating stack: ` +
       Snd("reward");
       onDone?.({ s, xp, coin: cn, item: it?.label, line: storyLine(t, s), chEnd: s.lv === Math.max(...STORY.filter((x) => x.ch === s.ch).map((x) => x.lv)) && storyLast(s) });
     };
-    /* 보상 받을 스토리가 화면 가운데 오게 스크롤 (2026-12-27): 창을 열 때는 바로, 받은 뒤 다음 보상이 또 있으면 부드럽게. 보상이 없으면 맨 위 그대로 */
+    /* 보상 받을 스토리가 화면 가운데 오게 스크롤 (2026-12-27): 창을 열 때는 바로, 받은 뒤 다음 보상이 또 있으면 부드럽게. 보상이 없으면 창을 열 때 지금 진행 중인 스토리로 (2027-01-02) */
     H.useLayoutEffect(() => {
-      let row = wrap.current?.querySelector("[data-story-ok]"),
+      let row = wrap.current?.querySelector("[data-story-ok]") ?? wrap.current?.querySelector("[data-story-now]"),
         box = wrap.current?.closest(".overflow-y-auto"),
         first = !shown.current;
       shown.current = !0;
@@ -37419,7 +37419,7 @@ Error generating stack: ` +
           r.jsx("div", { style: { fontSize: 14, fontWeight: 700, color: "#2a3c5e" }, children: `Lv.${lv} 스토리` }),
           r.jsx("div", { style: { fontSize: 12, fontWeight: 700, color: "#8a7a5c" }, children: `${list.filter((x) => storyDone(t, x)).length} / ${list.length}` }),
         ] }),
-        list.map((x, k) => r.jsx(StoryRow, { v: t, s: x, onClaim: claim, onGo, locked: firstOpen >= 0 && k > firstOpen }, storyKey(x))),
+        list.map((x, k) => r.jsx(StoryRow, { v: t, s: x, onClaim: claim, onGo, locked: firstOpen >= 0 && k > firstOpen, now: k === firstOpen }, storyKey(x))),
         foldList(upper, openUp, setOpenUp, "다음 레벨 스토리"),
         /* 다음 스토리가 아직 안 연 마을이면 초대 편지로 연결 */
         nextLv && nextLv <= (t.lv ?? 1) && storyShut(t, nextLv) ? r.jsx("button", { type: "button", onClick: () => (Snd("tap"), onGo?.({ ch: storyOfLv(nextLv)[0].ch, d: { t: "catch" } })), className: "rounded-2xl active:scale-95", style: { minHeight: 44, padding: "10px 12px", background: "#fff1d6", border: "1px solid #f0d29a", color: "#9a5b10", fontSize: 13.5, fontWeight: 700 }, children: `💌 ${os.find((o) => o.id === storyOfLv(nextLv)[0].ch).name}을 열면 새 스토리가 시작돼요` }) :
